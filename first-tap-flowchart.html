@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Tap Flow</title>
+<style>
+:root{--bg:#F5F9FB;--card:#fff;--ink:#0B2540;--ink2:#4A6177;--line:#DCE7EE;--acc:#0A9CC7;--good:#12A150;--warn:#C77700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:28px 16px 60px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:26px;letter-spacing:-.02em}
+.sub{color:var(--ink2);margin-top:6px;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px;overflow-x:auto}
+h2{font-size:16px;margin-bottom:10px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px}
+.rule b{display:block;font-size:14px}.rule span{font-size:13px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+ul{padding-left:18px;font-size:14px;color:var(--ink2)}li{margin:4px 0}li b{color:var(--ink)}
+.mermaid{min-width:860px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bottle tap flow: one bottle, one user at a time</h1>
+  <p class="sub">Every tap on the bottle's NFC mark, from the very first one to the everyday sip. Everyone is treated as a genuine user: a bottle that was gifted or passed on moves to the new person straight away, with no approval and no waiting.</p>
+
+  <div class="card">
+    <h2>The five rules this chart follows</h2>
+    <div class="rules">
+      <div class="rule"><b>Join instantly</b><span>A new person verifies their mobile and the bottle is theirs. No owner approval.</span></div>
+      <div class="rule"><b>One user at a time</b><span>A bottle is linked to one account. Moving it unlinks the previous user.</span></div>
+      <div class="rule"><b>Warranty stays with the bottle</b><span>Same start and end dates, whoever holds it. Invoice checked only at claim time.</span></div>
+      <div class="rule"><b>Every bottle starts with free Premium</b><span>Basics are free forever. Offers are paid in Premium months, not bottle discounts.</span></div>
+      <div class="rule"><b>Nothing is lost</b><span>The previous user keeps their history, points and streak, and can still add water by hand.</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Flowchart</h2>
+    <div class="legend"><span><i style="background:#E0F4FA;border:1px solid #0A9CC7"></i>Screen</span><span><i style="background:#FFF3DC;border:1px solid #C77700"></i>Decision made by the server</span><span><i style="background:#E3F6EA;border:1px solid #12A150"></i>Success</span><span><i style="background:#F1F4F7;border:1px solid #8DA0B2"></i>Other person / side path</span></div>
+<pre class="mermaid">
+flowchart TD
+  A([Person taps the NFC mark on the bottle]) --> B{App installed?}
+  B -- No --> W[Web page: Get the app<br/>bottle is remembered through install]
+  W --> C
+  B -- Yes --> C{Genuine Boldstuff tag?}
+  C -- No --> X[Could not verify this bottle<br/>Track by hand, or buy a genuine one<br/>on boldstuff.in]
+  C -- Yes --> SI{Signed in on this phone?}
+
+  SI -- "Yes: every normal day" --> S2{Who has this bottle now?}
+  S2 -- You --> LOG([Sip logged<br/>no mobile number, no OTP])
+  S2 -- Nobody yet --> Y3[New bottle added in one tap, no OTP<br/>warranty starts, its free Premium months<br/>are added on top, own sip size]
+  S2 -- Another account --> Q
+  Y3 --> HOME
+  LOG --> HOME
+
+  SI -- "No: first time, new phone,<br/>reinstalled or logged out" --> F[Bottle found, with party poppers<br/>real model and colour shown]
+  F --> M[Enter mobile number]
+  M --> O[OTP, auto-filled from SMS]
+  O --> S{Who has this bottle now?}
+
+  S -- Nobody yet --> Y[It's yours!<br/>Warranty starts<br/>Free Premium starts: 3 months Amazon,<br/>6 months Shopify, 12 months corporate]
+  S -- This same number --> R[Welcome back<br/>bottle already linked to you]
+  S -- Another account --> Q[This bottle is with Rahul<br/>Make it yours?]
+
+  Q -- Make it mine --> T[Bottle moves to you instantly<br/>warranty continues, same dates]
+  Q -- Not now --> N[Use the app without a bottle<br/>7 days Premium, shop link:<br/>buy a bottle, get 6 months]
+  T --> Y2[It's yours!<br/>remaining warranty shown<br/>1 month Premium free]
+  T -.-> P1[Previous user gets a notice:<br/>Your bottle is now with Priya<br/>+1 Premium month as a thank-you]
+  P1 -.-> P2[They keep history, points and streak<br/>Offer: next bottle on boldstuff.in<br/>comes with 6 months Premium]
+  P2 -.-> P3[If they tap the bottle later:<br/>Now with Priya. Take it back?]
+  P3 -. Take it back .-> P4[Bottle returns to them<br/>that tap is logged as a sip]
+  P3 -. Not now .-> P5[Nothing changes<br/>no sip logged]
+
+  Y --> K[First time only:<br/>Consent + 18 or older<br/>optional tick: offers on WhatsApp]
+  Y2 --> K
+  N --> K
+  K --> H1[First time only:<br/>How tapping works, choose sip size]
+  H1 --> HOME([Home: tap bottle to log a sip])
+  R --> HOME
+  HOME -.-> UP[About 2 weeks before free Premium ends:<br/>offer the yearly plan, ₹1,499<br/>basics stay free either way]
+
+  classDef screen fill:#E0F4FA,stroke:#0A9CC7,color:#0B2540;
+  classDef decide fill:#FFF3DC,stroke:#C77700,color:#0B2540;
+  classDef good fill:#E3F6EA,stroke:#12A150,color:#0B2540;
+  classDef side fill:#F1F4F7,stroke:#8DA0B2,color:#0B2540;
+  class W,F,M,O,Q,K,H1,R screen;
+  class B,C,S,S2,SI decide;
+  class Y,Y2,Y3,T,HOME,LOG good;
+  class X,N,P1,P2,P3,P4,P5,UP side;
+</pre>
+  </div>
+
+  <div class="card">
+    <h2>How the gift and sharing cases play out</h2>
+    <ul>
+      <li><b>Gifted bottle:</b> the receiver taps, verifies their mobile, taps "Make it mine" once. Done. The giver just sees a notice with the receiver's first name.</li>
+      <li><b>Passed to a family member or friend:</b> exactly the same single step. If the bottle goes back, the first person taps it, confirms "Take it back", and it is theirs again.</li>
+      <li><b>Tapped by mistake</b> (wrong bottle at the gym): the "Make it yours?" question is the only guard. "Not now" changes nothing.</li>
+      <li><b>Everyday tap:</b> the owner is already signed in, so the tap logs a sip with no mobile number and no OTP. An OTP is sent only at first sign-in, on a new phone, or after a reinstall or logout.</li>
+      <li><b>Existing user, second bottle or gift:</b> already signed in, so a new bottle is added in one tap, and a gifted one needs only "Make it mine".</li>
+      <li><b>Same person, new phone:</b> same mobile number, so the bottle is already theirs. They skip straight to Home.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Decided</h2>
+    <ul>
+      <li><b>One bottle, one mobile number:</b> a bottle is linked to exactly one owner's number at a time. Two people can never log with the same bottle at once.</li>
+      <li><b>One user, many bottles:</b> a person can own several bottles (for example one for the office and one for the gym). Taps from any of them count towards the same daily goal.</li>
+      <li><b>Sip size is per bottle:</b> each bottle keeps its own sip size, from 50 to 250 ml. A new bottle starts with the person's current size, which they can change.</li>
+      <li><b>Free Premium adds up:</b> every extra bottle adds its own free months on top (3 for Amazon, 6 for Shopify, 12 for corporate).</li>
+      <li><b>Phones without NFC:</b> no fallback. Support activates the warranty by hand.</li>
+      <li><b>Warranty with no matching order:</b> starts on the claim date until an invoice is added.</li>
+      <li><b>No limit on moves:</b> every move needs a person signed in with their own verified mobile number and one "Make it yours?" confirmation, so no daily limit is needed.</li>
+      <li><b>Names:</b> notices and the question show the full first name (Rahul, Priya), not a masked initial.</li>
+      <li><b>Previous user taps again:</b> they see "Now with Priya. Take it back?". One tap returns the bottle and logs that sip. "Not now" changes nothing and logs nothing.</li>
+    </ul>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js" integrity="sha512-6a80OTZVmEJhqYJUmYd5z8yHUCDlYnj6q9XwB/gKOEyNQV/Q8u+XeSG59a2ZKFEHGTYzgfOQKYEBtrZV7vBr+Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'base',themeVariables:{fontFamily:'-apple-system,Segoe UI,Roboto,sans-serif',fontSize:'14px',lineColor:'#6B8296',primaryColor:'#E0F4FA',primaryBorderColor:'#0A9CC7'},flowchart:{curve:'basis',nodeSpacing:40,rankSpacing:46,htmlLabels:true}});</script>
+</body>
+</html>
