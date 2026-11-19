@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Rules</title>
+<style>
+:root{--bg:#F5F9FB;--card:#fff;--ink:#0B2540;--ink2:#4A6177;--line:#DCE7EE;--acc:#0A9CC7;--good:#12A150;--good-s:#E3F6EA;--sug:#0A7FA8;--sug-s:#E0F4FA;--open:#B86E00;--open-s:#FFF3DC;--chg:#7A3FB8;--chg-s:#F1E8FB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:28px 16px 60px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:26px;letter-spacing:-.02em}
+.sub{color:var(--ink2);margin-top:6px;max-width:75ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.legend button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.legend button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.toc a{font-size:12.5px;color:var(--acc);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+h2{font-size:17px;margin-bottom:4px}
+.why{font-size:13px;color:var(--ink2);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+td.id{width:58px;color:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.st{width:150px}
+td small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.d{background:var(--good-s);color:var(--good)}.s{background:var(--sug-s);color:var(--sug)}.o{background:var(--open-s);color:var(--open)}.c{background:var(--chg-s);color:var(--chg)}
+tr.hide{display:none}
+.note{font-size:12.5px;color:var(--ink2);margin-top:20px}
+@media (max-width:640px){td.st{width:auto}td{display:block;border-top:0;padding:4px 0}tr{display:block;border-top:1px solid var(--line);padding:8px 0}td.id{width:auto}}
+@media print{.legend,.toc{display:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hydration Care: business rules decided so far</h1>
+  <p class="sub">Every rule agreed in our work up to 18 Nov 2026, in one place. Each rule has a status, so you can see which ones you chose, which ones I suggested and built, and which ones are still open. Use the numbers (for example R-12) when you want to change one.</p>
+  <div class="legend" id="lg">
+    <button data-f="all" class="on">All</button>
+    <button data-f="d"><span class="chip d">Decided</span> you said or confirmed it</button>
+    <button data-f="s"><span class="chip s">Suggested</span> my proposal, built in the mockup, not confirmed by you on its own</button>
+    <button data-f="c"><span class="chip c">Changed</span> replaced an earlier rule</button>
+    <button data-f="o"><span class="chip o">Open</span> needs your decision</button>
+  </div>
+  <div class="toc">
+    <a href="#pos">Positioning</a><a href="#own">Bottle and ownership</a><a href="#hand">Gifts and hand-over</a><a href="#sign">Sign-in and consent</a><a href="#war">Warranty</a><a href="#sip">Sips and logging</a><a href="#lvl">Water in bottle</a><a href="#goal">Daily goal and profile</a><a href="#free">Free vs Premium</a><a href="#fp">Free Premium periods</a><a href="#price">Price and payment</a><a href="#off">Offers</a><a href="#ch">Sales channels</a><a href="#corp">Corporate</a><a href="#cont">Content</a><a href="#feel">App feel</a><a href="#kpi">What we measure</a>
+  </div>
+
+  <section id="pos"><h2>1. Positioning</h2><p class="why">What Boldstuff is selling.</p><table>
+    <tr data-s="d"><td class="id">R-01</td><td>Boldstuff sells a <b>hydration habit</b>, not only a bottle: bottle + app, with an optional Premium subscription.<small>Goal: habit building made fun. Product name: Hydration Care by Boldstuff.</small></td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-02</td><td>The app should feel <b>premium</b>: educational, nutritionist-backed, fun (Myth or Fact, daily line).</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-03</td><td>Today: most sales on <b>Amazon</b>, 10–15% on <b>Shopify</b> (boldstuff.in). Aim: move more buyers to Shopify.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-04</td><td>Bottle prices ₹1,000 to ₹4,000+, margin about <b>₹200–300 per bottle</b>. So offers must not cut into the bottle price.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+  </table></section>
+
+  <section id="own"><h2>2. Bottle and ownership</h2><table>
+    <tr data-s="d"><td class="id">R-05</td><td><b>NFC only.</b> No QR code. One NTAG213 on-metal tag on the front of the bottle body, below the label, with a printed NFC mark.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-06</td><td><b>One bottle = one mobile number at a time.</b> Two people can never log with the same bottle at once.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-07</td><td><b>One person can own many bottles</b> (office, gym…). Taps from all of them count towards one daily goal.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-08</td><td><b>Everyone is treated as a genuine user.</b> No owner approval and no waiting when a bottle changes hands.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-09</td><td>A tag that is not a genuine Boldstuff tag shows "Could not verify this bottle", with track by hand or buy a genuine one on boldstuff.in.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-10</td><td><b>Phones without NFC:</b> no fallback in the app. Support activates the warranty by hand.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-11</td><td>No limit on how often a bottle can move: every move needs a verified mobile and one confirmation.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+  </table></section>
+
+  <section id="hand"><h2>3. Gifts and hand-over</h2><table>
+    <tr data-s="d"><td class="id">R-12</td><td>When a bottle belongs to someone else, the new person sees <b>"This bottle is with Rahul. Make it yours?"</b> One tap moves it instantly. "Not now" changes nothing.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-13</td><td><b>Full first names</b> are shown (Rahul, Priya), not masked initials.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-14</td><td>The <b>previous owner</b> gets a notice ("Your bottle is now with Priya"), <b>+1 free Premium month</b> as a thank-you, and keeps their history, points and streak. They can still add water by hand.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-15</td><td>If the previous owner taps the bottle later: <b>"Now with Priya. Take it back?"</b> Yes returns it and logs that sip. Not now logs nothing.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-16</td><td>Someone who says "Not now" uses the app <b>without a bottle</b>: 7 days Premium, plus "buy a bottle, get 6 months".</td><td class="st"><span class="chip d">Decided</span></td></tr>
+  </table></section>
+
+  <section id="sign"><h2>4. Sign-in and consent</h2><table>
+    <tr data-s="d"><td class="id">R-17</td><td>Sign-in is by <b>mobile number + OTP</b> (auto-filled from SMS). OTP only at first sign-in, new phone, reinstall or logout. <b>Signed-in users never get an OTP</b>; a tap just logs a sip.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-18</td><td>Same number on a new phone: the bottle is already theirs, so "Welcome back" and straight to Home.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-19</td><td>An already signed-in user tapping a <b>new, unclaimed bottle</b> adds it in one tap, no OTP. It gets its own sip size and its free Premium months.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-20</td><td>First time only: consent screen. <b>18 or older</b> and <b>Terms + Privacy</b> are required. <b>Offers on WhatsApp</b> is a separate optional tick, never pre-ticked (DPDP Act).</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-21</td><td>Users can download their data and delete their account (shown in the full app mockup).</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+  </table></section>
+
+  <section id="war"><h2>5. Warranty</h2><table>
+    <tr data-s="d"><td class="id">R-22</td><td>Warranty is <b>1 year</b> and <b>stays with the bottle</b>: same start and end dates whoever holds it.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-23</td><td>Warranty starts on the order date when the phone matches an order. With <b>no matching order</b>, it starts on the claim date until an invoice is added.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-24</td><td>The invoice is checked only when a warranty claim is made, not at activation.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+  </table></section>
+
+  <section id="sip"><h2>6. Sips and logging</h2><table>
+    <tr data-s="d"><td class="id">R-25</td><td><b>One tap = one sip.</b> Sip size is set by the user, <b>50 to 250 ml</b>, and kept <b>per bottle</b>. A new bottle starts with the person's current size.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-26</td><td>Water can always be <b>added by hand</b> (50–250 ml).</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="c"><td class="id">R-27</td><td><b>Two sips back to back are allowed.</b> A third within 45 seconds of the second waits, with a live 45-second counter. The same applies to adding by hand.<small>Replaces the old rule "taps within 45 seconds count once". Screen 11 "How tapping works" still shows the old wording; waiting on your OK to change that line.</small></td><td class="st"><span class="chip c">Changed</span></td></tr>
+    <tr data-s="s"><td class="id">R-28</td><td>Nutritionist safety limits, rolling: over <b>500 ml in 10 min</b> → saved but no points; over <b>750 ml in 30 min</b> → gentle note; over <b>1 L in 60 min</b> → caution; over <b>2 L in 3 hours</b> → stronger caution; more than <b>1.5× the daily goal</b> → stop counting points.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-29</td><td>Sips can be deleted for <b>today and yesterday only</b>. Every log message has Undo.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+  </table></section>
+
+  <section id="lvl"><h2>7. Water left in the bottle (Home B)</h2><p class="why">A second Home design. The tag can't measure water, so the level is always an estimate.</p><table>
+    <tr data-s="s"><td class="id">R-30</td><td>The bottle starts <b>full</b> (its model size, 1.7 to 4.0 L). Each tap lowers it by one sip size. Water added by hand does not lower it. Each bottle keeps its own level.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-31</td><td><b>Never block logging.</b> At about one sip left: a calm "About one sip left" card. At zero: "Is your bottle empty?" with <b>I refilled it</b> / <b>Still has water</b>. "Still has water" keeps about 2 sips in the bottle.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-32</td><td><b>Refill asks one question:</b> how much was left (Empty / A little / Half / Most), pre-picked from the estimate. Then Full or Half.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-33</td><td><b>Refill check:</b> after at least 3 taps, if the bottle and the taps differ by 100 ml or more, or the real sip differs by 20 ml or more, the app offers to correct today's total and change the sip size. The user decides; nothing changes on its own.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="d"><td class="id">R-34</td><td><b>No double-tap refill.</b> Tried and removed at your request.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="o"><td class="id">R-35</td><td>Does Home B replace the current Home, become an option, or stay a concept? Should a "Fresh water today?" nudge appear when the bottle hasn't been refilled for 24 hours?</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="goal"><h2>8. Daily goal and profile</h2><table>
+    <tr data-s="s"><td class="id">R-36</td><td><b>Goal = weight × 35 ml</b> (30 ml from age 56) <b>+ activity</b> (0 / 350 / 700 ml), kept between <b>1,800 and 4,000 ml</b>.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="d"><td class="id">R-37</td><td>The user can <b>change the goal from Home</b> (1,800–4,000 ml). The sip size follows the goal unless the user set their own.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-38</td><td>Profile asked after consent: <b>About you</b> (name, age, gender, weight, activity, city, health conditions) and <b>Your day</b> (wake time, first sip, home time, bed time, reminder interval).</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-39</td><td>Anyone with a health condition sees "check this amount with your doctor". Content says "General wellness guidance, not medical advice".</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="o"><td class="id">R-40</td><td>Ask everything during setup, or only the minimum (name, weight, activity) and the rest later?</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="free"><h2>9. Free vs Premium</h2><table>
+    <tr data-s="d"><td class="id">R-41</td><td><b>The basics are free forever</b> for bottle owners. Nobody's habit is blocked by a paywall.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-42</td><td><b>Always free:</b> tap-to-log, warranty and ownership, a basic daily goal, a simple reminder, today's line and today's Myth or Fact card, add by hand, sip size, community feed (read).</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-43</td><td><b>Premium:</b> smart goal (weather and activity), streaks, challenges and badges, full Myth or Fact library, weekly and monthly insights, redeemable rewards, family and team leaderboards, smart reminders.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-44</td><td>When free Premium ends, basics keep working. Premium screens stay visible but locked, with one-tap upgrade.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+  </table></section>
+
+  <section id="fp"><h2>10. Free Premium periods</h2><p class="why">No card asked for. Months add up.</p><table>
+    <tr data-s="d"><td class="id">R-45</td><td>Every new bottle starts with free Premium: <b>Amazon 3 months</b>, <b>Shopify 6 months</b>, <b>Corporate 12 months</b>.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-46</td><td>Passed-on bottle (new owner): <b>1 month</b>. Previous owner: <b>+1 month</b>. App with no bottle: <b>7 days</b>.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-47</td><td>An extra bottle adds <b>its own free months on top</b>.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="o"><td class="id">R-48</td><td>Are 3 months (Amazon) and 6 months (Shopify) the right lengths? (The plan lists this for review.)</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="price"><h2>11. Price and payment</h2><table>
+    <tr data-s="d"><td class="id">R-49</td><td><b>One plan only: ₹1,499 a year</b> (shown as about ₹125 a month). <b>No monthly plan.</b></td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-50</td><td>Cancelling keeps Premium until the end of the paid year.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-51</td><td><b>When to ask for money:</b> no selling in days 1–60; about 2 weeks before free Premium ends, show what they'd lose and offer the yearly plan; last 3 days, one reminder a day.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="o"><td class="id">R-52</td><td><b>App store billing:</b> in-app subscriptions generally must use Apple and Google billing (they keep 15–30%). Selling Premium on Shopify and unlocking it in the app needs a policy check.</td><td class="st"><span class="chip o">Open</span></td></tr>
+    <tr data-s="o"><td class="id">R-53</td><td>Review ₹1,499 after the first free-to-paid numbers. The levers are a lower yearly price or a monthly plan.</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="off"><h2>12. Offers and rewards</h2><p class="why">Paid in free Premium months or low-cost extras, never a percentage off the bottle.</p><table>
+    <tr data-s="d"><td class="id">R-54</td><td><b>No percentage discounts on bottles.</b> Offers are paid in Premium months.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-55</td><td>Festival exception: if Sales wants a bottle discount, it is a <b>fixed rupee amount below the margin</b>.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-56</td><td>Gift activated by the receiver → the <b>giver gets +1 Premium month</b>.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="d"><td class="id">R-57</td><td>Previous owner after a hand-over → <b>next bottle on boldstuff.in comes with 6 months Premium</b>.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="d"><td class="id">R-58</td><td>App user with no bottle → <b>buy on boldstuff.in, get 6 months Premium</b>.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-59</td><td>30-day streak → coupon for an <b>accessory</b> (lid, strap) on boldstuff.in.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-60</td><td>Two or more bottles in one Shopify order → <b>family challenge</b> unlocked, plus 6 months Premium on each.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-61</td><td>Yearly plan renewed → a free accessory or 3 bonus months.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-62</td><td>Referral: a friend who buys a bottle → <b>both get 2 Premium months</b>.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="o"><td class="id">R-63</td><td>Which accessories can be offered as rewards?</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="ch"><h2>13. Sales channels: Amazon to Shopify</h2><table>
+    <tr data-s="s"><td class="id">R-64</td><td>Bottle and box say only <b>"Tap to activate your warranty"</b>. No shop links, discount codes or review requests (Amazon rules).</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-65</td><td>All selling to Amazon buyers happens <b>inside the app</b>, and every offer points to boldstuff.in.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="o"><td class="id">R-66</td><td>Get the packaging wording confirmed in writing by <b>Amazon India seller support</b> before printing.</td><td class="st"><span class="chip o">Open</span></td></tr>
+    <tr data-s="o"><td class="id">R-67</td><td>How the app knows where a bottle was sold (needed for 3 vs 6 months): <b>separate tag batches per channel</b>, or the Shopify order match.</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="corp"><h2>14. Corporate gifting</h2><table>
+    <tr data-s="d"><td class="id">R-68</td><td>Corporate gifting is part of the plan.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-69</td><td>Package: bottles + <b>12 months Premium per employee</b> + a private team leaderboard. Bottles ship unclaimed; each employee taps and verifies their own mobile.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-70</td><td>HR sees only activations and team progress, <b>no individual health data</b>. Renewal offer at month 11. Optional company logo.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="o"><td class="id">R-71</td><td>Bulk price per bottle, minimum order size, and whether the HR summary is a web page or a monthly email.</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="cont"><h2>15. Content</h2><table>
+    <tr data-s="d"><td class="id">R-72</td><td><b>Myth or Fact</b>, one card a day: the user guesses, then sees the answer for <i>their</i> guess ("You said Fact, but this is a myth"). Neutral buttons, no red or green.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-73</td><td>Today's card is free. The full library is Premium. Starter set of 12 cards.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="s"><td class="id">R-74</td><td>A personal <b>daily line</b> tied to the person's day, instead of generic quotes.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+    <tr data-s="o"><td class="id">R-75</td><td>Medical wording to be reviewed by your nutritionist before launch.</td><td class="st"><span class="chip o">Open</span></td></tr>
+  </table></section>
+
+  <section id="feel"><h2>16. App feel</h2><table>
+    <tr data-s="d"><td class="id">R-76</td><td>Real, premium look: real bottle photos, live water, party poppers on <b>Bottle found</b>, green verified seal on screen 04. Nothing that looks basic or fake.</td><td class="st"><span class="chip d">Decided</span></td></tr>
+    <tr data-s="s"><td class="id">R-77</td><td>Never nag: few, kind reminders. Celebrate big moments (first claim, goal reached, streaks), not every sip. Free users get the same quality.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+  </table></section>
+
+  <section id="kpi"><h2>17. What we measure</h2><table>
+    <tr data-s="s"><td class="id">R-78</td><td>Five numbers: tap-to-claim rate, day 30 and day 60 active rate, free-to-paid rate, share of orders on Shopify (today 10–15%), gift and second-bottle rate.</td><td class="st"><span class="chip s">Suggested</span></td></tr>
+  </table></section>
+
+  <p class="note">Sources: hydration-care-nfc-flow.html, first-tap-flowchart.html, PRD-Single-NFC-Tag-v3.html and boldstuff-subscription-growth-plan.html. Where a rule appears in the PRD or plan, those files hold the full detail. The PRD does not yet include R-27, R-30 to R-35, R-37 and R-38.</p>
+</div>
+<script>
+document.getElementById('lg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#lg button').forEach(x => x.classList.toggle('on', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('tr[data-s]').forEach(r => r.classList.toggle('hide', f !== 'all' && r.dataset.s !== f));
+  document.querySelectorAll('section').forEach(s => s.style.display = s.querySelector('tr:not(.hide)') ? '' : 'none');
+});
+</script>
+</body>
+</html>

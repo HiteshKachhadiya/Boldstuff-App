@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Intake Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F9FC;--card:#fff;--ink:#0B2540;--ink2:#4A6177;--ink3:#7B8FA2;--line:#DCE7EE;--acc:#0A8FBF;--accs:#E3F5FB;--ok:#12A150;--oks:#E3F6EA;--mid:#B7791F;--mids:#FFF4DC;--weak:#C2410C;--weaks:#FFEDE3;--no:#B42318;--nos:#FDE7E5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 16px 80px}
+header{background:linear-gradient(135deg,#0B3D63 0%,#0A8FBF 100%);color:#fff;border-radius:24px;padding:34px 30px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.kick{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin-top:8px;max-width:22ch}
+header p{margin-top:12px;max-width:68ch;opacity:.9}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700}
+nav{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-top:20px}
+nav b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+nav ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px;margin-top:8px;padding-left:20px;font-weight:600;font-size:14.5px}
+nav a{color:var(--acc);text-decoration:none}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;margin-top:20px}
+h2{font-size:22px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h2 .n{width:32px;height:32px;border-radius:10px;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-size:15px;flex:none}
+h3{font-size:16px;margin-top:22px}
+p{margin-top:10px}
+.lead{color:var(--ink2)}
+ul{margin-top:10px;padding-left:20px}li{margin:6px 0}
+.tw{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+th{background:#F1F6F9;text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding:10px 12px}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+.t{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;vertical-align:1px}
+.ok{background:var(--oks);color:var(--ok)}.mid{background:var(--mids);color:var(--mid)}.weak{background:var(--weaks);color:var(--weak)}.no{background:var(--nos);color:var(--no)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.legend div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}
+.legend .t{margin-bottom:4px}
+.call{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+.call.info{background:var(--accs);border:1px solid #BFE6F3}
+.call.warn{background:var(--mids);border:1px solid #F3DFAE}
+.call.bad{background:var(--nos);border:1px solid #F5C6C1}
+.call b{display:block;margin-bottom:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#fff,#F7FBFD)}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--acc)}
+.kpi .l{font-size:13px;color:var(--ink2);font-weight:600}
+.verse{border-left:4px solid var(--acc);background:#F7FBFD;border-radius:0 12px 12px 0;padding:12px 16px;margin-top:12px;font-style:italic;color:var(--ink2)}
+.src{columns:2 320px;column-gap:28px;font-size:13.5px;padding-left:20px}
+.src li{break-inside:avoid}
+.src a{color:var(--acc);word-break:break-word}
+footer{color:var(--ink3);font-size:12.5px;text-align:center;margin-top:26px}
+@media (max-width:600px){h1{font-size:27px}header{padding:26px 20px}section{padding:20px 16px}}
+@media print{body{background:#fff}section,nav{break-inside:avoid-page}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kick">Hydration Care by Boldstuff · Research report</div>
+  <h1>How much water, how and when to drink it</h1>
+  <p>Daily water needs by sex, age and body weight, how and when to drink, and Ayurvedic advice, each fact-checked against its original source. It also checks the three myths used in the app.</p>
+  <div class="meta"><span>Prepared: 19 Nov 2026 · updated 19 Nov 2026</span><span>For: product, content and the future nutritionist</span><span>Status: needs nutritionist review before launch</span></div>
+</header>
+
+<nav>
+  <b>Contents</b>
+  <ol>
+    <li><a href="#how">How to read this report</a></li>
+    <li><a href="#key">Key takeaways</a></li>
+    <li><a href="#how-much">How much water</a></li>
+    <li><a href="#weight">By body weight</a></li>
+    <li><a href="#how-drink">How to drink</a></li>
+    <li><a href="#when">When to drink</a></li>
+    <li><a href="#ayur">Ayurveda vs science</a></li>
+    <li><a href="#more">More fact checks</a></li>
+    <li><a href="#sites">Health sites: extra facts and tips</a></li>
+    <li><a href="#app">Approved Myth or Fact wording</a></li>
+    <li><a href="#rec">Recommendations for the app</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<section id="how">
+  <h2><span class="n">1</span>How to read this report</h2>
+  <p class="lead">Every claim is labelled with how far it could be checked against its original source.</p>
+  <div class="legend">
+    <div><span class="t ok">✓ Confirmed</span><br>Read in the official or original source.</div>
+    <div><span class="t mid">◐ Partly confirmed</span><br>The source is reliable, but the full original couldn't be opened, so the figures come from summaries or excerpts.</div>
+    <div><span class="t weak">! Weak</span><br>Popular claim with weak or no scientific evidence.</div>
+    <div><span class="t no">✕ Wrong</span><br>The source says something different.</div>
+  </div>
+  <div class="call info"><b>Important</b>Official figures are "adequate intakes": what healthy, well-hydrated people usually take in. They are not minimums, and they include water from food (about 20%), so the part you need from drinks is lower.</div>
+</section>
+
+<section id="key">
+  <h2><span class="n">2</span>Key takeaways</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">~2 L</div><div class="l">From drinks per day for a healthy Indian adult (ICMR-NIN 2024)</div></div>
+    <div class="kpi"><div class="v">3.7 / 2.7 L</div><div class="l">Total water per day for men / women, US National Academies (food + drinks)</div></div>
+    <div class="kpi"><div class="v">2.5 / 2.0 L</div><div class="l">Total water per day for men / women, EFSA Europe</div></div>
+    <div class="kpi"><div class="v">0.8–1 L/hr</div><div class="l">The most healthy kidneys can clear. Drinking faster than this is risky.</div></div>
+  </div>
+  <ul>
+    <li><b>"8 glasses a day" has no scientific basis.</b> <span class="t ok">✓</span> It comes from a misread 1945 statement and a 1974 book.</li>
+    <li><b>Sip, don't gulp.</b> <span class="t ok">✓</span> Science (the kidney limit) and Ayurveda ("a little, often") agree. This is the strongest story for the app.</li>
+    <li><b>Tea and coffee count.</b> <span class="t ok">✓</span> In moderation they hydrate about as well as water. Soft drinks are not a substitute <span class="t ok">✓</span>.</li>
+    <li><b>Older adults shouldn't wait for thirst.</b> <span class="t ok">✓</span> Thirst weakens with age.</li>
+    <li><b>Water before meals</b> helped weight loss in one trial in older adults <span class="t ok">✓</span>. Ayurveda says the same ("before meals makes you thin").</li>
+    <li><b>Copper vessel:</b> kills germs in a lab study <span class="t ok">✓</span>. The wider health claims are unproven <span class="t weak">!</span>.</li>
+  </ul>
+</section>
+
+<section id="how-much">
+  <h2><span class="n">3</span>How much water a healthy person needs</h2>
+  <h3>By sex and age: total water per day (food + drinks)</h3>
+  <div class="tw"><table>
+    <tr><th>Group</th><th>US National Academies 2005</th><th>EFSA (Europe) 2010</th><th>Roughly from drinks</th></tr>
+    <tr><td>Adult men</td><td>3.7 L <span class="t ok">✓</span></td><td>2.5 L <span class="t ok">✓</span></td><td>~2.0–3.0 L</td></tr>
+    <tr><td>Adult women</td><td>2.7 L <span class="t ok">✓</span></td><td>2.0 L <span class="t ok">✓</span></td><td>~1.6–2.2 L</td></tr>
+    <tr><td>Pregnancy</td><td>3.0 L <span class="t mid">◐</span></td><td>+300 ml/day over normal <span class="t ok">✓</span></td><td></td></tr>
+    <tr><td>Breastfeeding</td><td>3.8 L <span class="t mid">◐</span></td><td>+700 ml/day over normal <span class="t ok">✓</span></td><td></td></tr>
+    <tr><td>Infants 6–12 months</td><td>0.8 L <span class="t mid">◐</span></td><td>0.8–1.0 L <span class="t ok">✓</span></td><td>Mostly milk</td></tr>
+    <tr><td>Children 1–3</td><td>1.3 L <span class="t mid">◐</span></td><td>1.3 L (ages 2–3) <span class="t ok">✓</span></td><td></td></tr>
+    <tr><td>Children 4–8</td><td>1.7 L <span class="t mid">◐</span></td><td>1.6 L <span class="t ok">✓</span></td><td></td></tr>
+    <tr><td>Age 9–13</td><td>Boys 2.4 L · Girls 2.1 L <span class="t mid">◐</span></td><td>Boys 2.1 L · Girls 1.9 L <span class="t ok">✓</span></td><td></td></tr>
+    <tr><td>Age 14–18</td><td>Boys 3.3 L · Girls 2.3 L <span class="t mid">◐</span></td><td>Same as adults <span class="t ok">✓</span></td><td></td></tr>
+    <tr><td>Older adults (60+)</td><td>Same as adults <span class="t ok">✓</span></td><td>Same as adults <span class="t ok">✓</span></td><td>Don't wait for thirst</td></tr>
+  </table></div>
+  <p><b>Plain water for young children (AAP):</b> 6–12 months: ½–1 cup a day (4–8 oz) · 12–24 months: 1–4 cups (8–32 oz) · 2–5 years: 1–5 cups (8–40 oz). <span class="t ok">✓</span> The rest of their fluid comes from milk and food.</p>
+  <p><b>Why the US and Europe differ:</b> the US figures are the average intake of well-hydrated people in surveys. EFSA's are lower and assume moderate activity and a moderate climate. Both are reasonable. Neither is a minimum.</p>
+
+  <h3>India: ICMR-NIN Dietary Guidelines for Indians (2024)</h3>
+  <ul>
+    <li>A normal healthy adult needs about <b>8 glasses (about 2 litres) a day, beverages included</b>. <span class="t mid">◐</span> This was seen in excerpts of the official PDF; the full file was too large to open.</li>
+    <li>Needs go up in <b>very hot weather and during vigorous activity</b>, because of sweat loss. <span class="t ok">✓</span></li>
+    <li>Synthetic soft drinks are <b>not substitutes</b> for water or fresh fruit. <span class="t ok">✓</span></li>
+  </ul>
+  <div class="call bad"><b>Misquoted online</b>Several Indian news and brand sites say ICMR recommends "3.7 L for men and 2.7 L for women". Those are the US National Academies figures, not ICMR's. <span class="t no">✕ Wrong</span></div>
+
+  <h3>The "8 glasses a day" rule</h3>
+  <p>Dr Heinz Valtin's 2002 review (<i>American Journal of Physiology</i>) found <b>no scientific studies supporting 8×8</b>. <span class="t ok">✓</span> The rule probably comes from:</p>
+  <ul>
+    <li>a 1945 US Food and Nutrition Board line, often read without the next sentence, which said most of this water is already in food</li>
+    <li>a 1974 book saying "6 to 8 glasses… including coffee, tea, milk, soft drinks"</li>
+  </ul>
+  <p>Over time it became "at least 8 glasses of plain water". Valtin's conclusion applies to healthy adults in a mild climate who aren't very active.</p>
+
+  <h3>What raises the need</h3>
+  <ul>
+    <li>Heat and humidity, and heavy sweating <span class="t ok">✓</span></li>
+    <li>Exercise: aim to lose no more than 2% of body weight as fluid <span class="t ok">✓</span></li>
+    <li>Pregnancy and breastfeeding <span class="t ok">✓</span></li>
+    <li>Fever, vomiting, diarrhoea: use oral rehydration salts (ORS) for diarrhoea, not only plain water</li>
+    <li>High altitude, and high-protein or high-fibre diets</li>
+  </ul>
+</section>
+
+<section id="weight">
+  <h2><span class="n">4</span>By body weight</h2>
+  <div class="call warn"><b>No official body gives a ml-per-kg figure for healthy adults</b>The popular "30–35 ml per kg" is a clinical rule of thumb used in hospitals and elderly care. It couldn't be traced to an official recommendation for healthy people, and ESPEN's 2019 geriatric guideline, which is often cited for it, didn't contain the figure in the parts reviewed. <span class="t weak">! Weak</span></div>
+  <p><b>The more scientific link is with energy:</b> EFSA relates water needs to calories burned, roughly 1 ml per kcal. Bigger and more active people burn more, so they need more.</p>
+  <div class="tw"><table>
+    <tr><th>Body weight</th><th>At 30 ml/kg</th><th>At 35 ml/kg</th><th>Note</th></tr>
+    <tr><td>50 kg</td><td>1.5 L</td><td>1.75 L</td><td>Close to EFSA for women</td></tr>
+    <tr><td>60 kg</td><td>1.8 L</td><td>2.1 L</td><td>Close to ICMR's ~2 L</td></tr>
+    <tr><td>70 kg</td><td>2.1 L</td><td>2.45 L</td><td></td></tr>
+    <tr><td>80 kg</td><td>2.4 L</td><td>2.8 L</td><td></td></tr>
+    <tr><td>100 kg+</td><td colspan="2">Cap it. Don't keep scaling up.</td><td>Fat tissue holds little water</td></tr>
+  </table></div>
+  <p>Use weight as an adjustment on top of the sex and age figures, not as the only factor, and always call the result an estimate.</p>
+</section>
+
+<section id="how-drink">
+  <h2><span class="n">5</span>How to drink water</h2>
+  <div class="tw"><table>
+    <tr><th>Advice</th><th>Verdict</th><th>Evidence</th></tr>
+    <tr><td>Don't drink a large amount in one go</td><td><span class="t ok">✓ Strong</span></td><td>Healthy kidneys clear only about <b>0.8–1 L an hour</b> at rest. In a controlled study, urine output peaked at about <b>778 ml an hour</b> and people gained weight when they drank faster. During hard exercise (for example a marathon) clearance can drop to about 100 ml an hour. Drinking faster than the kidneys can clear dilutes the salt in your blood (hyponatraemia).</td></tr>
+    <tr><td>Sip through the day rather than gulping</td><td><span class="t mid">◐ Plausible</span></td><td>Follows from the kidney limit. No strong trial directly comparing sipping with gulping was found.</td></tr>
+    <tr><td>Tea and coffee count towards your intake</td><td><span class="t ok">✓</span></td><td>Killer 2014: 3–6 cups of coffee a day hydrated as well as water (50 men who drink coffee regularly). Maughan 2016 beverage hydration index: tea and coffee similar to water. Keep caffeine under about 400 mg a day.</td></tr>
+    <tr><td>Soft drinks are not a substitute</td><td><span class="t ok">✓</span></td><td>ICMR-NIN 2024, directly.</td></tr>
+    <tr><td>Pale straw-coloured urine means you're well hydrated</td><td><span class="t mid">◐</span></td><td>The urine colour chart (Armstrong) is reasonably valid in athletes. It's affected by vitamins, food, lighting, container and age.</td></tr>
+    <tr><td>Drinking water with meals harms digestion</td><td><span class="t weak">! Weak</span></td><td>No good modern evidence. This is an Ayurvedic idea (see section 7).</td></tr>
+    <tr><td>Drink clean, safe water</td><td><span class="t ok">✓</span></td><td>Boiling or filtering removes germs. Copper storage also reduced germs in a lab study (section 7).</td></tr>
+  </table></div>
+</section>
+
+<section id="when">
+  <h2><span class="n">6</span>When to drink water</h2>
+  <div class="tw"><table>
+    <tr><th>Time</th><th>Verdict</th><th>Evidence</th></tr>
+    <tr><td>Before meals (about 500 ml, about 30 minutes before)</td><td><span class="t ok">✓ One trial</span></td><td>Dennis and Davy 2010 (<i>Obesity</i>): 48 adults aged 55–75 on a diet. The water group lost <b>about 2 kg more</b> over 12 weeks (44% more weight lost). One trial in older adults only.</td></tr>
+    <tr><td>Before, during and after exercise</td><td><span class="t ok">✓</span></td><td>ACSM 2007 position statement: start well hydrated, begin drinking several hours before, don't lose more than 2% of body weight, and plan fluids for each person. The often-quoted "5–7 ml/kg, 4 hours before" wasn't in the parts reviewed <span class="t mid">◐</span>.</td></tr>
+    <tr><td>On waking</td><td><span class="t weak">! Harmless</span></td><td>You lose water overnight, so a glass in the morning is sensible. Claims that it "flushes toxins" or "boosts metabolism" aren't proven.</td></tr>
+    <tr><td>When thirsty</td><td><span class="t ok">✓ Healthy adults</span></td><td>Valtin 2002: thirst works well in healthy adults. The idea that "thirst means you're already dehydrated" isn't supported.</td></tr>
+    <tr><td>Older adults: on a schedule, not only when thirsty</td><td><span class="t ok">✓</span></td><td>ESPEN: treat all older people as at risk of dehydration and encourage drinks. CDC heat advice: don't wait until you're thirsty.</td></tr>
+    <tr><td>In heat or when ill</td><td><span class="t ok">✓</span></td><td>ICMR, CDC and ACSM. For diarrhoea, use ORS.</td></tr>
+    <tr><td>Less in the last 1–2 hours before bed</td><td><span class="t mid">◐ Practical</span></td><td>Standard advice for night-time urination. No specific trial found.</td></tr>
+  </table></div>
+</section>
+
+<section id="ayur">
+  <h2><span class="n">7</span>Ayurveda: classical texts compared with modern science</h2>
+  <h3>The best overlap: "a little, often"</h3>
+  <div class="verse">"Atyambupānān na vipacyate annam, anambupānāc ca sa eva doṣaḥ; tasmān naro vahni-vivardhanāya muhur muhur vāri pibed abhūri."<br>Too much water stops food digesting, too little water causes the same problem, so to keep your digestion strong, drink water again and again, a little at a time.</div>
+  <p>This is a classical verse that is widely quoted. <span class="t mid">◐</span> The exact chapter wasn't found. It <b>agrees strongly with modern science</b>: healthy kidneys clear only about 0.8–1 L an hour. It's the best "Ayurveda + science" story for the app's sip-based design.</p>
+
+  <div class="tw"><table>
+    <tr><th>Ayurvedic teaching</th><th>Classical source</th><th>What modern science says</th></tr>
+    <tr><td>Water <b>before</b> a meal makes you thin and weak, <b>during</b> the meal keeps you balanced, <b>after</b> the meal makes you heavy</td><td>Ashtanga Hridaya, Sutrasthana chapter 5 <span class="t ok">✓</span> (English translation)</td><td>Partly agrees: water before meals helped weight loss (Dennis 2010). "After meals makes you fat" isn't supported.</td></tr>
+    <tr><td>Drink small amounts often; too much water weakens digestion</td><td>Classical verse above <span class="t mid">◐</span></td><td><b>Agrees</b> with the kidney limit. The idea that water "weakens digestion" isn't proven <span class="t weak">!</span></td></tr>
+    <tr><td><b>Warm or boiled water (ushnodaka)</b> helps digestion and balances kapha and vata</td><td>Classical, as quoted in journal papers <span class="t mid">◐</span></td><td>Boiling makes water safe <span class="t ok">✓</span>. Evidence that warm water helps digestion is weak <span class="t weak">!</span>.</td></tr>
+    <tr><td><b>Store water in a copper vessel (tamra jal)</b></td><td>Ayurvedic tradition</td><td>Sudha et al. 2012 lab study: water kept <b>16 hours in a copper pot</b> killed diarrhoea-causing bacteria (cholera, Shigella, E. coli, Salmonella), and copper (177 ppb) stayed within World Health Organization limits <span class="t ok">✓</span>. Lab study only. Claims about weight loss, immunity or "detox" are unproven <span class="t weak">!</span>.</td></tr>
+    <tr><td><b>Never hold back thirst</b> (thirst is a natural urge you shouldn't suppress)</td><td>Charaka Samhita <span class="t mid">◐</span></td><td>Agrees, especially for older adults.</td></tr>
+    <tr><td>Drink more in summer and autumn, less in cold seasons or when digestion is weak</td><td>Ashtanga Hridaya (seasonal guidance) <span class="t mid">◐</span></td><td>Agrees on heat: needs rise with sweating.</td></tr>
+    <tr><td><b>Sit down and sip; don't drink standing</b></td><td>Popular Ayurveda advice. No classical verse found <span class="t weak">!</span></td><td>No evidence. Claims that drinking standing harms joints or kidneys are myths.</td></tr>
+    <tr><td><b>Avoid ice-cold water</b></td><td>Popular Ayurveda advice <span class="t weak">!</span></td><td>No good evidence of harm to digestion. Cool water is absorbed fine and helps in heat.</td></tr>
+  </table></div>
+  <div class="call info"><b>How to use Ayurveda in the app</b>Use it as culture and story ("Ayurveda said this 1,500+ years ago, and science agrees"), not as medical claims. Pair each Ayurvedic tip with what science says, as in the table above.</div>
+</section>
+
+<section id="more">
+  <h2><span class="n">8</span>More fact checks (added for the app's Myth or Fact cards)</h2>
+  <p class="lead">Extra claims used in the app, researched and checked against their sources.</p>
+  <div class="tw"><table>
+    <tr><th>Claim</th><th>Verdict</th><th>Evidence</th></tr>
+    <tr><td>Cold weather reduces thirst</td><td><span class="t mid">◐</span></td><td>Kenefick et al. 2004 (<i>Medicine &amp; Science in Sports &amp; Exercise</i>): thirst drops by <b>up to 40%</b> in the cold, because the body narrows blood vessels to keep warm. Reported by the University of New Hampshire; the original paper's full text wasn't seen.</td></tr>
+    <tr><td>Dry air raises the water you lose through skin and breath</td><td><span class="t mid">◐</span></td><td>2006 study (<i>Journal of Physiological Anthropology</i>), 16 men resting for 2 hours: water lost through skin and breath was <b>115 ml an hour at 10% humidity</b>, compared with 90 ml at 50%. Small study. No study measured dehydration from air conditioning in real buildings, so don't claim "AC dehydrates you".</td></tr>
+    <tr><td>You need less water in winter or in AC</td><td><span class="t ok">✓ Myth</span></td><td>Based on the two rows above: you still lose water, and you may feel less thirsty in the cold.</td></tr>
+    <tr><td>Your kidneys remove waste from your blood</td><td><span class="t ok">✓</span></td><td>NIDDK (US National Institutes of Health): the kidneys filter about 150 quarts of blood a day and remove wastes and extra fluid; only 1–2 quarts become urine.</td></tr>
+    <tr><td>Extra water "detoxes" or flushes out more toxins</td><td><span class="t weak">! Not proven</span></td><td>No evidence found that drinking more than you need cleans the body more. The kidneys do the cleaning.</td></tr>
+    <tr><td>Milk hydrates well</td><td><span class="t ok">✓</span></td><td>Maughan et al. 2016 (<i>American Journal of Clinical Nutrition</i>, 72 men, 13 drinks): <b>milk and ORS kept more fluid in the body than water</b> over 2 hours (hydration index about 1.5, against 1.0 for water). Tea and coffee were similar to water.</td></tr>
+    <tr><td>Buttermilk and coconut water hydrate</td><td><span class="t weak">! Not checked</span></td><td>Not tested in the studies above. Don't name them as proven.</td></tr>
+    <tr><td>Urine that's always clear can mean you drink more than you need</td><td><span class="t mid">◐</span></td><td>Urologists and health sites (Healthline) say pale yellow is the target and always-clear urine can mean too much water. Occasional clear urine is normal. Clear urine together with a lot of thirst or urination, without drinking much, needs a doctor.</td></tr>
+    <tr><td>For a workout under an hour, plain water is enough</td><td><span class="t mid">◐</span></td><td>Guidance from ACSM and the American Academy of Pediatrics (AAP), reported by Ohio State University Extension and the US Army: sports drinks are needed only for activity over about 60 minutes. Heavy sweaters and very hot or intense sessions may need electrolytes sooner.</td></tr>
+  </table></div>
+</section>
+
+<section id="sites">
+  <h2><span class="n">9</span>Health sites: extra facts and tips</h2>
+  <p class="lead">Missing points added from 5 health websites you shared: Mayo Clinic, Gundersen Health, Better Health Channel (Victoria State Government, Australia), Healthline and MedicineNet. These sites are trusted, but they mostly don't cite the original studies, so their claims are labelled ◐ unless the report already confirms them from an official or original source.</p>
+  <div class="call info"><b>How each site was read</b>Better Health, Healthline and MedicineNet: read directly. Mayo Clinic: blocks automated readers, so it was read through its official Mayo Clinic Care Network copy (Koc University Hospital). Gundersen: also blocked, so only search-result excerpts were seen.</div>
+
+  <h3>9.1 Why water matters</h3>
+  <ul>
+    <li><b>Water is about 50–70% of body weight</b> (Mayo Clinic). Better Health says 50–80%, depending on how lean you are. Men have more body water than women, and it falls with age. <span class="t mid">◐</span></li>
+    <li>The body <b>can't store water</b>, so it needs fresh supplies every day. You can live weeks without food but only days without water. <span class="t mid">◐</span></li>
+    <li><b>What water does:</b> keeps body temperature normal through sweat, removes waste through urine, sweat and bowel movements, cushions joints, protects the spine and other tissues, makes saliva and digestive juices, carries nutrients and oxygen to cells, and helps prevent constipation (Mayo Clinic, CDC as quoted by Healthline, Better Health). <span class="t mid">◐</span></li>
+    <li>Even <b>mild dehydration can drain energy and make you tired</b> (Mayo Clinic). <span class="t mid">◐</span></li>
+    <li>Claims made <b>without a study cited</b> (Better Health): water "supports memory and mood", "helps prevent urinary tract infections", "moisturises the skin" and "reduces fluid retention". <span class="t weak">! Not checked</span> Don't use them as app facts until they've been checked against studies.</li>
+  </ul>
+
+  <h3>9.2 Where your water comes from</h3>
+  <div class="tw"><table>
+    <tr><th>Source</th><th>Share of daily water</th><th>Note</th></tr>
+    <tr><td>Drinks</td><td>About 70%</td><td>Better Health <span class="t mid">◐</span></td></tr>
+    <tr><td>Food</td><td>About 20%</td><td>Mayo Clinic and Better Health. Matches the report's earlier figure <span class="t ok">✓</span></td></tr>
+    <tr><td>Water made by the body while digesting food</td><td>About 10%</td><td>Better Health <span class="t mid">◐</span></td></tr>
+  </table></div>
+  <ul>
+    <li><b>Watermelon and spinach are almost 100% water by weight</b> (Mayo Clinic). Other high-water foods: cucumber, green pepper, berries, cauliflower, radish, celery (Healthline). <span class="t mid">◐</span></li>
+    <li><b>Milk is about 90% water</b> (Better Health). Juice and herbal tea are mostly water (Mayo Clinic). <span class="t mid">◐</span></li>
+    <li>Coffee and soda count towards your daily water (Mayo Clinic). Matches section 5 <span class="t ok">✓</span>.</li>
+  </ul>
+
+  <h3>9.3 Drinks only, by age (Australia's official figures)</h3>
+  <p>Better Health gives the Australian government's "adequate intake" for <b>drinks only</b> (not food). It's useful because it's closer to what the app should count.</p>
+  <div class="tw"><table>
+    <tr><th>Group</th><th>Drinks per day</th><th>Cups (250 ml)</th></tr>
+    <tr><td>Babies 0–6 months</td><td>0.7 L</td><td>Breastmilk or formula only</td></tr>
+    <tr><td>Babies 7–12 months</td><td>0.6 L from drinks (0.8 L total)</td><td></td></tr>
+    <tr><td>Children 1–3</td><td>1.0 L</td><td>About 4</td></tr>
+    <tr><td>Children 4–8</td><td>1.2 L</td><td>About 5</td></tr>
+    <tr><td>Girls 9–13 · Boys 9–13</td><td>1.4 L · 1.6 L</td><td>About 5–6 · About 6</td></tr>
+    <tr><td>Girls 14–18 · Boys 14–18</td><td>1.6 L · 1.9 L</td><td>About 6 · About 7–8</td></tr>
+    <tr><td>Women 19+</td><td>2.1 L</td><td>About 8</td></tr>
+    <tr><td>Men 19+</td><td>2.6 L</td><td>About 10</td></tr>
+    <tr><td>Pregnant (14–18 · 19+)</td><td>1.8 L · 2.3 L</td><td>About 7 · About 9</td></tr>
+    <tr><td>Breastfeeding (14–18 · 19+)</td><td>2.3 L · 2.6 L</td><td>About 9 · About 10</td></tr>
+  </table></div>
+  <p>Source: Better Health Channel <span class="t ok">✓</span> (Victoria State Government, read directly).</p>
+  <p><b>US drinks-only figures</b> (Healthline, quoting the US National Academies 2005): men about 3 L (13 cups) and women about 2.2 L (9 cups) from drinks. During pregnancy about 10 cups and breastfeeding about 13 cups. <span class="t mid">◐</span></p>
+  <div class="call info"><b>Three official views, side by side (drinks only, adult women / men)</b>India (ICMR) about 2 L for adults · Australia 2.1 / 2.6 L · US about 2.2 / 3.0 L. All three agree on roughly 2–3 L from drinks for adults, more for men, more in heat and exercise.</div>
+
+  <h3>9.4 What changes how much you need</h3>
+  <div class="tw"><table>
+    <tr><th>Need more</th><th>May need less</th></tr>
+    <tr><td style="font-weight:400">
+      <ul style="margin-top:0">
+        <li>Exercise and sweating (Mayo Clinic) <span class="t ok">✓</span></li>
+        <li>Hot or humid weather (Mayo Clinic) <span class="t ok">✓</span></li>
+        <li><b>High altitude</b>, for example above about 2,500 m / 8,200 ft (Mayo Clinic, Healthline) <span class="t mid">◐</span></li>
+        <li>Fever, vomiting or diarrhoea; a doctor may suggest ORS (Mayo Clinic) <span class="t ok">✓</span></li>
+        <li><b>Bladder infections and urinary stones</b> (Mayo Clinic) <span class="t mid">◐</span></li>
+        <li>Pregnancy and breastfeeding <span class="t ok">✓</span></li>
+        <li>High-protein or high-fibre diets (Better Health) <span class="t mid">◐</span></li>
+        <li><b>Flying:</b> about 1.5 L lost on a 3-hour flight (Better Health; no study cited) <span class="t mid">◐</span></li>
+      </ul></td><td>
+      <ul style="margin-top:0">
+        <li>Eating lots of water-rich food <span class="t mid">◐</span></li>
+        <li>Being mostly inactive <span class="t mid">◐</span></li>
+        <li>Cool surroundings. Careful: thirst also drops in the cold (section 8) <span class="t mid">◐</span></li>
+        <li><b>Kidney, heart or liver disease:</b> follow your doctor's fluid advice, which may be less (Better Health) <span class="t ok">✓</span></li>
+      </ul></td></tr>
+  </table></div>
+
+  <h3>9.5 Signs you're drinking enough, and signs you're not</h3>
+  <ul>
+    <li><b>Enough</b> (Mayo Clinic): you rarely feel thirsty, and your urine is colourless or light yellow. <span class="t ok">✓</span></li>
+    <li><b>Dehydration, adults:</b> strong thirst, tiredness, headache, dark urine, peeing less often, dry lips and mouth, dizziness, irritability, slow reactions, fast heartbeat, confusion (Better Health, Healthline). <span class="t mid">◐</span></li>
+    <li><b>Dehydration, children and babies:</b> dry mouth and tongue, no tears when crying, fewer wet nappies, lethargy, cold skin and a sunken soft spot on a baby's head. Babies and children can dehydrate fast with vomiting, fever or diarrhoea, and it can be life-threatening, so go to hospital emergency straight away (Better Health; MedlinePlus as quoted by Healthline). <span class="t mid">◐</span></li>
+    <li><b>Older adults:</b> dehydration can lead to falls, confusion, loss of everyday abilities and stroke. Risks include weaker kidneys, less thirst, water pills (diuretics) and laxatives, and limited mobility (Better Health). <span class="t mid">◐</span></li>
+    <li><b>Who is most at risk:</b> babies, children, older adults, athletes, people with long-term illness, and unfit or overweight people while exercising (Better Health). <span class="t mid">◐</span></li>
+  </ul>
+
+  <h3>9.6 Too much water (hyponatraemia): symptoms and who is at risk</h3>
+  <ul>
+    <li><b>Rare in healthy adults</b>, and it takes many litres in a short time (Mayo Clinic, Better Health, Healthline). <span class="t ok">✓</span></li>
+    <li><b>Symptoms:</b> headache, nausea or vomiting, confusion, tiredness, irritability, cramps or muscle weakness, blurred vision, and in severe cases seizures, brain swelling, coma or death (Healthline, Better Health). <span class="t mid">◐</span></li>
+    <li><b>Higher risk:</b> endurance athletes such as marathon runners, people with small bodies and children who drink large amounts quickly, babies fed formula mixed with too much water, and some people with certain illnesses (Healthline, Better Health). <span class="t mid">◐</span></li>
+  </ul>
+
+  <h3>9.7 Exercise timing (American Council on Exercise, quoted by Healthline)</h3>
+  <ul>
+    <li>About <b>500–600 ml (17–20 oz) 2–3 hours before</b> exercise, about <b>250 ml (8 oz) just before</b>, and about 250 ml after. More for workouts over an hour. <span class="t mid">◐</span></li>
+    <li>Choose an electrolyte sports drink only for long or very hard workouts. <span class="t mid">◐</span> Matches section 8.</li>
+  </ul>
+
+  <h3>9.8 Choosing drinks</h3>
+  <ul>
+    <li><b>Make water your main drink</b> (Mayo Clinic). Gundersen suggests at least <b>half your daily fluid as plain water</b>. <span class="t mid">◐</span></li>
+    <li><b>Limit sugary drinks:</b> soft drinks, energy and sports drinks, fruit drinks and vitamin waters add sugar and calories. They're linked to weight gain and tooth decay (Mayo Clinic, Better Health, Healthline). <span class="t ok">✓</span> ICMR says the same about soft drinks.</li>
+    <li><b>Whole fruit is better than juice:</b> it has fibre and no extra sugar (Better Health). <span class="t mid">◐</span></li>
+    <li><b>Mineral water contains salt:</b> limit it, or choose brands with under 30 mg sodium per 100 ml, especially if you have high blood pressure (Better Health). <span class="t mid">◐</span></li>
+    <li><b>Fluoride:</b> fluoridated tap water helps prevent tooth decay, and bottled water usually has little fluoride (Better Health, about Australia). <span class="t mid">◐</span> Check the Indian situation before using this in the app.</li>
+    <li><b>Babies 6–12 months:</b> give cooled boiled water (Better Health). <span class="t mid">◐</span></li>
+  </ul>
+
+  <h3>9.9 Practical tips to drink more (combined from all five sites)</h3>
+  <div class="tw"><table>
+    <tr><th>Tip</th><th>From</th></tr>
+    <tr><td>Carry a water bottle everywhere: work, gym, travel</td><td>Healthline, Better Health</td></tr>
+    <tr><td>Drink a glass with each meal and between meals</td><td>Mayo Clinic, Healthline, Better Health</td></tr>
+    <tr><td>Drink before, during and after exercise</td><td>Mayo Clinic</td></tr>
+    <tr><td>Drink when you feel thirsty</td><td>Mayo Clinic, Healthline</td></tr>
+    <tr><td>Add flavour naturally: lemon or lime, mint, cucumber, berries, raspberries; fruit ice cubes</td><td>Healthline, Better Health, Gundersen</td></tr>
+    <tr><td>Count milk, tea, broth and water-rich food</td><td>Healthline, Mayo Clinic</td></tr>
+    <tr><td>Order water when eating out: it saves money and calories</td><td>Healthline</td></tr>
+    <tr><td>Swap sugary drinks for water</td><td>Healthline, Better Health</td></tr>
+  </table></div>
+  <p>These are common-sense habit tips, not health claims, so they're fine to use in app reminders and onboarding. <span class="t ok">✓ Safe to use</span></p>
+
+  <h3>9.10 Water and skin</h3>
+  <ul>
+    <li><b>Drinking water and skin:</b> Healthline cites a 2018 systematic review (Akdeniz et al.). The evidence that drinking more water improves skin is <b>limited</b>; it may help mainly people who drink little. <span class="t mid">◐</span> Don't promise "glowing skin" in the app.</li>
+    <li><b>The MedicineNet page is about eczema and water on the skin, not drinking water:</b> use lukewarm (not hot) water, keep showers to 15 minutes or less, soak hands briefly in warm (not hot) water before bed, then apply moisturiser to lock moisture in. <span class="t mid">◐</span> It's outside the app's topic and makes no drinking-water claim.</li>
+  </ul>
+
+  <h3>9.11 Where the sites differ from this report</h3>
+  <div class="call warn"><b>"8 glasses a day"</b>Mayo Clinic calls 8 glasses "easy to remember and a reasonable goal", and says most healthy people stay hydrated by drinking when thirsty. Healthline says the rule "isn't based on solid, well-researched information". Both agree with this report: there's no science behind the exact number, but as a simple target it's not harmful. The app's card ("No study backs 8 glasses") stays correct.</div>
+  <div class="call warn"><b>Better Health vs India</b>Better Health says "about 2 litres (8 cups)" for women in its summary but 2.1 L in its table. The small difference doesn't matter. Use the table.</div>
+</section>
+
+<section id="app">
+  <h2><span class="n">10</span>Approved Myth or Fact wording for the app</h2>
+  <p class="lead">This is the source of truth. All Myth or Fact cards and proofs in the app must use only this wording, or wording backed by this report.</p>
+  <h3>Myth or Fact library (12 cards)</h3>
+  <div class="tw"><table>
+    <tr><th>#</th><th>Statement</th><th>Answer</th><th>Explanation shown in the app</th><th>Backed by</th></tr>
+    <tr><td>1</td><td>Everyone needs 8 glasses of water a day.</td><td>Myth</td><td>No study backs "8 glasses". Needs vary with body size, activity and weather, and food gives about 20% of your water.</td><td>Valtin 2002 · National Academies <span class="t ok">✓</span></td></tr>
+    <tr><td>2</td><td>Tea and coffee count towards your water.</td><td>Fact</td><td>In moderation they hydrate about as well as water. Keep caffeine under about 400 mg a day.</td><td>Killer 2014 · Maughan 2016 <span class="t ok">✓</span></td></tr>
+    <tr><td>3</td><td>If you feel thirsty, it's already too late.</td><td>Myth</td><td>For healthy adults, thirst is a reliable signal. In heat, during exercise and as you get older, drink by routine too.</td><td>Valtin 2002 · ESPEN · CDC <span class="t ok">✓</span></td></tr>
+    <tr><td>4</td><td>Pale yellow urine means you're well hydrated.</td><td>Fact</td><td>Pale straw is a good sign and dark means drink more. Vitamins and food can change the colour too.</td><td>Armstrong urine colour chart <span class="t mid">◐</span></td></tr>
+    <tr><td>5</td><td>More water is always better.</td><td>Myth</td><td>Your kidneys clear only about 0.8 to 1 litre an hour. Too much too fast can dilute the salt in your blood.</td><td>Peak urine output study · Scientific American <span class="t ok">✓</span></td></tr>
+    <tr><td>6</td><td>Drinking water with meals harms digestion.</td><td>Myth</td><td>There is no good scientific evidence for this. Water with meals is fine.</td><td>Section 5 <span class="t ok">✓</span></td></tr>
+    <tr><td>7</td><td>Fruit, dal and soups add to your water intake.</td><td>Fact</td><td>Food gives about 20% of your daily water. In one study, milk kept more water in the body than plain water.</td><td>National Academies · Maughan 2016 <span class="t ok">✓</span></td></tr>
+    <tr><td>8</td><td>Cold water is bad for you.</td><td>Myth</td><td>There's no good evidence that cold water harms digestion. Cool water is absorbed fine and helps in hot weather.</td><td>Section 7 <span class="t ok">✓</span></td></tr>
+    <tr><td>9</td><td>You need less water in winter or in AC.</td><td>Myth</td><td>Cold can cut your thirst by up to 40%, and dry air raises the water you lose through skin and breath.</td><td>Kenefick 2004 · 2006 humidity study <span class="t mid">◐</span></td></tr>
+    <tr><td>10</td><td>Extra water flushes out more toxins.</td><td>Myth</td><td>Your kidneys remove waste from your blood. Drinking more than you need isn't proven to "detox" you.</td><td>NIDDK <span class="t ok">✓</span></td></tr>
+    <tr><td>11</td><td>For a workout under an hour, plain water is enough.</td><td>Fact</td><td>For most workouts under an hour, water is enough. Long, hot or very sweaty sessions may need electrolytes.</td><td>ACSM / AAP guidance <span class="t mid">◐</span></td></tr>
+    <tr><td>12</td><td>Older adults feel thirst less.</td><td>Fact</td><td>Thirst weakens with age, so drinking by routine works better than waiting to feel thirsty.</td><td>ESPEN · CDC <span class="t ok">✓</span></td></tr>
+  </table></div>
+  <h3>Full-screen myth on the 3rd sip within 45 seconds (3 cards, rotating)</h3>
+  <div class="tw"><table>
+    <tr><th>#</th><th>Statement (all myths)</th><th>The fact shown</th><th>Backed by</th></tr>
+    <tr><td>1</td><td>Drinking a lot of water in one go hydrates you faster.</td><td>Your kidneys can clear only about 0.8 to 1 litre an hour. Water drunk faster than that mostly passes straight out. Small sips spread through the day keep you better hydrated.</td><td>Peak urine output study · hydration review <span class="t ok">✓</span></td></tr>
+    <tr><td>2</td><td>If you are behind on your goal, catch up all at once.</td><td>Gulping a lot of water fast can dilute the salt in your blood. Steady sips through the day are safer.</td><td>Scientific American · hyponatraemia review <span class="t ok">✓</span></td></tr>
+    <tr><td>3</td><td>The more water in one sitting, the better.</td><td>Your kidneys handle water best a little at a time. Ayurveda said the same long ago: drink a little, often.</td><td>Kidney limit <span class="t ok">✓</span> · Ayurvedic verse <span class="t mid">◐</span></td></tr>
+  </table></div>
+  <div class="call warn"><b>Removed from the app</b>"A few sips every 15 to 20 minutes" (no source) · "can make you feel sick or dizzy" (symptoms not covered in this report) · "buttermilk and coconut water" (not tested) · "fully clear urine can mean more than you need" (only partly confirmed, so it's left out of the card).</div>
+</section>
+
+<section id="rec">
+  <h2><span class="n">11</span>Recommendations for the app</h2>
+  <ul>
+    <li><b>Daily goal:</b> start from sex and age figures. Use about 2 L from drinks for Indian adults, in line with ICMR. Then adjust for weight (capped), activity and hot weather, and always call it an estimate.</li>
+    <li><b>Show the source in the app:</b> "Based on ICMR-NIN 2024 and EFSA" builds trust.</li>
+    <li><b>Lead the content with "sip, don't gulp":</b> it's backed by science and Ayurveda and fits the tap-to-sip bottle.</li>
+    <li><b>Approved wording:</b> use only the wording in section 10 for Myth or Fact cards.</li>
+    <li><b>Myth or Fact content ideas:</b>
+      <ul>
+        <li>"8 glasses a day" (myth)</li>
+        <li>"coffee dehydrates you" (myth when moderate)</li>
+        <li>"thirst means you're already dehydrated" (myth for healthy adults)</li>
+        <li>"copper water cures everything" (myth; it does reduce germs)</li>
+        <li>"water before meals helps weight loss" (some evidence)</li>
+      </ul>
+    </li>
+    <li><b>Older users:</b> offer scheduled reminders, since thirst is less reliable with age.</li>
+    <li><b>Safety:</b> keep the existing over-drinking limits in the app (for example 1 L an hour). They match the kidney limit.</li>
+    <li><b>Disclaimer:</b> "General wellness guidance, not medical advice." People with kidney, heart or liver conditions should follow their doctor's fluid advice.</li>
+    <li><b>Review:</b> the nutritionist you hire should review all wording before launch.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2><span class="n">12</span>Sources</h2>
+  <ol class="src">
+    <li><a href="https://www.nationalacademies.org/news/report-sets-dietary-intake-levels-for-water-salt-and-potassium-to-maintain-health-and-reduce-chronic-disease-risk">US National Academies 2005, water report press release</a></li>
+    <li><a href="https://www.todaysdietitian.com/newarchives/images/pdf/CPE_Table_JJ22.pdf">Table of US National Academies 2005 values by age (Today's Dietitian)</a></li>
+    <li><a href="https://zendy.io/title/10.2903/j.efsa.2010.1459">EFSA 2010, scientific opinion on dietary reference values for water</a></li>
+    <li><a href="https://www.efsa.europa.eu/es/press/news/nda100326">EFSA press release on dietary reference values</a></li>
+    <li><a href="https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf">ICMR-NIN Dietary Guidelines for Indians 2024 (PDF)</a></li>
+    <li><a href="https://etvbharat.com/en/!health/synthetic-soft-drinks-are-not-substitutes-for-water-or-fresh-fruits-icmr-nin-enn24052104787">ICMR-NIN: soft drinks are not substitutes for water</a></li>
+    <li><a href="https://telanganatoday.com/why-the-8x8-water-rule-no-longer-applies-according-to-indian-nutrition-experts">Telangana Today on Indian water guidance (contains the misquote)</a></li>
+    <li><a href="https://jpmhh.org/archive/volume/11/issue/2/article/25633/pdf">Estimating daily water intake requirements by age in India</a></li>
+    <li><a href="https://geiselmed.dartmouth.edu/news/2002_h2/08aug2002_water.shtml">Valtin 2002, "8×8" review (Dartmouth release)</a></li>
+    <li><a href="https://www.pubmed.gov/30005900/">ESPEN guideline on nutrition and hydration in geriatrics, 2019</a></li>
+    <li><a href="https://ueaeprints.uea.ac.uk/id/eprint/67392/">ESPEN guideline, full text</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/11732457/">Peak rates of urine output during oral fluid overload (healthy humans)</a></li>
+    <li><a href="https://www.scientificamerican.com/article/strange-but-true-drinking-too-much-water-can-kill/">Scientific American: drinking too much water can kill</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10227416/">Review on hydration (kidney excretion 0.8–1 L an hour)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19661958/">Dennis et al. 2010, water before meals and weight loss</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3886980">Killer et al. 2014, coffee and hydration</a></li>
+    <li><a href="https://www.healthyfood.com/advice/does-coffee-dehydrate-you/">Summary of the beverage hydration index (Maughan 2016)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/17277604/">ACSM 2007 position stand: exercise and fluid replacement</a></li>
+    <li><a href="https://vtechworks.lib.vt.edu/handle/10919/81999">Urine colour validation in college athletes</a></li>
+    <li><a href="https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2022.997189/full">Urine colour and hydration in athletes, Frontiers in Nutrition 2022</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/22524115/">Sudha et al. 2012, copper pots kill diarrhoea-causing bacteria</a></li>
+    <li><a href="https://www.easyayurveda.com/ashtang-hriday-sutrasthan-5th-chapter-benefits-of-liquid-foods/">Ashtanga Hridaya Sutrasthana chapter 5 (English translation)</a></li>
+    <li><a href="https://www.easyayurveda.com/usage-of-water-as-per-ayurveda-complete-compilation/">Use of water in Ayurveda: compilation</a></li>
+    <li><a href="https://www.wisdomlib.org/uploads/journals/jahm/volume-11-issue-11-2023/1138-791-2567.pdf">Journal paper on water use in Ayurveda (jalapana vidhi, ushnodaka)</a></li>
+    <li><a href="https://www.carakasamhitaonline.com/index.php/Trishna_Chikitsa">Charaka Samhita online: Trishna Chikitsa (thirst)</a></li>
+    <li><a href="https://www.kuh.ku.edu.tr/mayo-clinic-care-network/mayo-clinic-health-information-library/first-aid/water-how-much-should-you-drink-every-day">Mayo Clinic: how much water should you drink every day</a></li>
+    <li><a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Recommended-Drinks-for-Young-Children-Ages-0-5.aspx">American Academy of Pediatrics (AAP): recommended drinks for children 0–5</a></li>
+    <li><a href="https://cdc.gov/nutrition/php/data-research/fast-facts-water-consumption.html">CDC: data on water consumption</a></li>
+    <li><a href="https://www.newswise.com/articles/why-we-feel-less-thirsty-in-the-cold">Why we feel less thirsty in the cold (Kenefick, University of New Hampshire)</a></li>
+    <li><a href="https://www.condair.co.uk/humidity-health-wellbeing/scientific-studies/physiological-and-subjective-responses-to-low-relative-humidity">Low humidity and insensible water loss, 2006 study summary</a></li>
+    <li><a href="https://niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work">NIDDK: your kidneys and how they work</a></li>
+    <li><a href="https://research.bangor.ac.uk/en/publications/a-randomized-trial-to-assess-the-potential-of-different-beverages/">Maughan et al. 2016, beverage hydration index</a></li>
+    <li><a href="https://www.mysportscience.com/post/2016/10/17/hydrating-properties-of-various-drinks">Summary of the beverage hydration index results</a></li>
+    <li><a href="https://www.healthline.com/health/urine-color-chart">Healthline: urine colour chart</a></li>
+    <li><a href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256">Mayo Clinic: Water, how much should you drink every day?</a> (read through the <a href="https://www.kuh.ku.edu.tr/mayo-clinic-care-network/mayo-clinic-health-information-library/first-aid/water-how-much-should-you-drink-every-day">official Mayo Clinic Care Network copy</a>)</li>
+    <li><a href="https://www.gundersenhealth.org/health-wellness/staying-healthy/6-easy-tips-to-drink-more-water-daily">Gundersen Health: 6 easy tips to drink more water daily</a></li>
+    <li><a href="https://www.gundersenhealth.org/health-wellness/be-well/hydrate">Gundersen Health: hydrate</a></li>
+    <li><a href="https://www.betterhealth.vic.gov.au/health/healthyliving/water-a-vital-nutrient">Better Health Channel (Victoria State Government): Water, a vital nutrient</a></li>
+    <li><a href="https://www.healthline.com/health/how-much-water-should-I-drink#tips">Healthline: how much water should I drink? (tips)</a></li>
+    <li><a href="https://www.medicinenet.com/skin_problems_treatments_easy_everyday_tips_for_ec/article.htm">MedicineNet: easy everyday tips for eczema</a></li>
+    <li><a href="https://livesmartohio.osu.edu/?p=6604">Ohio State Extension: sports drinks only for activity over 60 minutes</a></li>
+    <li><a href="https://www.army.mil/article/206428/sports_drink_what_are_you_really_putting_in_your_body">US Army: water is enough for exercise under an hour</a></li>
+  </ol>
+</section>
+
+<footer>General wellness research for product planning. Not medical advice. To be reviewed by a qualified nutritionist before use in the app.</footer>
+</div>
+</body>
+</html>

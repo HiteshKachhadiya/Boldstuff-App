@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy v2</title>
+<style>
+:root{--bg:#F5F9FB;--card:#fff;--ink:#0B2540;--ink2:#4A6177;--line:#DCE7EE;--acc:#0A9CC7;--acc-s:#E0F4FA;--good:#12A150;--good-s:#E3F6EA;--warn:#B86E00;--warn-s:#FFF3DC;--p2:#7A3FB8;--p2-s:#F1E8FB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding:28px 16px 70px;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--ink2);margin-top:6px;max-width:72ch}
+.meta{font-size:12.5px;color:var(--ink2);margin-top:8px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.toc a{font-size:12.5px;color:var(--acc);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
+h2{font-size:18px;margin-bottom:6px;letter-spacing:-.01em}
+h3{font-size:14.5px;margin:14px 0 4px}
+p,li{font-size:14.5px}
+p+p{margin-top:8px}
+ul{padding-left:20px}li{margin:4px 0}
+.lead{font-size:15.5px;color:var(--ink)}
+.muted{color:var(--ink2)}
+.hero{background:linear-gradient(135deg,#0B2540,#0A5F86);color:#fff;border:0}
+.hero h2{font-size:22px}.hero p{color:rgba(255,255,255,.85)}
+.hero .big{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:8px 0 6px;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.you{background:var(--good-s);color:var(--good)}.me{background:var(--acc-s);color:#0A7FA8}.ask{background:var(--warn-s);color:var(--warn)}.ph1{background:var(--good-s);color:var(--good)}.ph2{background:var(--p2-s);color:var(--p2)}
+.call{border-left:4px solid var(--acc);background:var(--acc-s);border-radius:0 12px 12px 0;padding:12px 14px;margin-top:12px;font-size:14px}
+.call.warn{border-color:var(--warn);background:var(--warn-s)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px}
+.box b{display:block;font-size:14.5px}.box span{font-size:13px;color:var(--ink2)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px}
+.flow span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.flow i{color:var(--ink2);font-style:normal}
+.src{font-size:12.5px;color:var(--ink2)}.src a{color:var(--acc)}
+@media (max-width:640px){td,th{padding:8px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hydration Care: strategy v2</h1>
+  <p class="sub">A fresh plan from 18 Nov 2026, built from your answers. Nothing here is final; we are still discussing. The earlier plan (<i>boldstuff-subscription-growth-plan.html</i>) and rules list stay as they are.</p>
+  <p class="meta">Labels: <span class="chip you">You decided</span> <span class="chip me">My recommendation</span> <span class="chip ask">Question for you</span> <span class="chip ph1">Phase 1</span> <span class="chip ph2">Phase 2</span></p>
+  <div class="toc"><a href="#idea">The idea</a><a href="#model">Bottle, app and trial</a><a href="#trial">Your 7-day idea</a><a href="#habit">"They won't need the app"</a><a href="#goal">Manual vs smart goal</a><a href="#points">Points and rewards</a><a href="#phases">Phase 1 and 2</a><a href="#look">Look and feel</a><a href="#countries">Countries</a><a href="#compete">Competitors</a><a href="#q">App name</a><a href="#sources">Sources</a></div>
+
+  <section class="hero" id="idea">
+    <h2>The idea in one line</h2>
+    <div class="big">"See what water does for you."</div>
+    <p>A hydration app that proves the benefit. Logging is effortless (tap the bottle, or one tap in the app), and Premium turns those sips into proof the person can feel: more energy, fewer afternoon slumps, better workouts. Competitors track water; we show what it changes.</p>
+  </section>
+
+  <section id="model"><h2>1. Bottle, app and free trial</h2>
+    <table>
+      <tr><th>Topic</th><th>Plan</th><th>Status</th></tr>
+      <tr><td>Who the app is for</td><td><b>Office workers first</b>, but anyone can use it.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>App without a bottle</td><td>A <b>proper, standalone app</b> with logging by hand. Bottle owners get a better experience: tap-to-log, the water-in-bottle view, warranty.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Free Premium with a bottle</td><td><b>2 months</b> complimentary, from the first tap.</td><td><span class="chip you">You decided</span><small>may change later</small></td></tr>
+      <tr><td>Free Premium without a bottle</td><td><b>7 days</b>.</td><td><span class="chip you">You decided</span><small>may change later</small></td></tr>
+      <tr><td>Plans</td><td><b>Yearly and Family</b> for now. Prices decided before launch.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Shop inside the app</td><td>A few bottles shown in the app. Tapping one opens the full catalogue on <b>boldstuff.in</b>.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Charity partner</td><td>No.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Kids line</td><td>No. Someone buying a ₹1,500–4,000 bottle is already serious about drinking water.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Points for Premium</td><td>Allowed, up to <b>3 Premium months a year</b>.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Nutrition content</td><td>Claude acts as the nutritionist for now. Every health line is marked for review by a hired nutritionist before launch.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Language</td><td><b>English only</b> at launch. Built so more languages can be added later.</td><td><span class="chip you">You decided</span></td></tr>
+      <tr><td>Where we sell</td><td>Today <b>India only</b> (boldstuff.in and Amazon.in). Selling abroad is to be thought through. The app is built ready for it from day one: ml and oz, regional prices.</td><td><span class="chip you">You decided</span></td></tr>
+    </table>
+  </section>
+
+  <section id="trial"><h2>2. Your idea: a 7-day trial, told only at the end</h2>
+    <p class="lead">I like the core of it, and it has a name: a <b>reverse trial</b>. The person gets full Premium from day one with no card and no paywall, then drops to the free app unless they subscribe. People get to feel Premium before they're asked to pay, which is the point.</p>
+    <p>Where I'd change it: <b>don't keep it completely secret</b>. If features suddenly disappear on day 8 with no warning, people feel tricked, and that shows up in app store reviews. Guides on reverse trials agree: set expectations from day one and remind people before the trial ends.</p>
+    <div class="call"><b>My recommendation: quiet, not secret.</b>
+      <ul>
+        <li><b>Day 1:</b> one calm line, "You have Premium free for 7 days." No sales screens.</li>
+        <li><b>Days 1–6:</b> Premium features carry a small Premium tag, so people learn what is Premium.</li>
+        <li><b>Day 6:</b> a short heads-up showing what they used: "Your insights, your 6-day streak, 14 Myth or Fact cards."</li>
+        <li><b>Day 8:</b> back to the free app. Nothing is deleted. Premium screens show a soft preview with "Unlock".</li>
+        <li><b>Bottle owners</b> get the same pattern over 2 months.</li>
+      </ul></div>
+    <p class="muted" style="margin-top:8px">Store rules: because no card is taken, this is not a store "free trial", so the strict auto-renewal disclosure rules don't apply. To confirm when we set up billing.</p>
+  </section>
+
+  <section id="habit"><h2>3. "Once the habit forms, they might not need the app"</h2>
+    <p class="lead">This is the most important risk you raised. You're right: if the app only counts water, people leave once they drink well on their own. Yearly plans help, because people pay once for 12 months. But to earn the renewal, Premium has to keep giving after the habit forms:</p>
+    <div class="grid">
+      <div class="box"><b>Proof that keeps coming</b><span>Monthly "what water did for you": energy, slumps, sleep, workouts. The story grows with more data.</span></div>
+      <div class="box"><b>Needs change through the year</b><span>Summer heat, travel, gym phases, fasting, illness. The smart goal adapts, so the app stays useful.</span></div>
+      <div class="box"><b>Social and family</b><span>Family plan and friend challenges. People stay because others are in it with them.</span></div>
+      <div class="box"><b>Points and rewards</b><span>Points they have saved up are a reason not to leave.</span></div>
+      <div class="box"><b>Learning that continues</b><span>New Myth or Fact cards and levels each month.</span></div>
+      <div class="box"><b>Habit maintenance mode</b><span>For people who drink well already: fewer reminders, weekly check-ins, keep the streak with less effort.</span></div>
+    </div>
+  </section>
+
+  <section id="goal"><h2>4. Manual goal and smart goal</h2>
+    <p class="lead">Your two-option idea is good. My suggestion:</p>
+    <ul>
+      <li><b>Manual goal: free.</b> The user picks a number (what we built: the goal sheet on Home).</li>
+      <li><b>Smart goal: Premium.</b> It starts from weight and activity (free), then adjusts each day for <b>heat and humidity</b> where the person is, <b>workouts</b> (Apple Health / Google Health Connect) and <b>caffeine</b>. It always explains itself: "+350 ml today: 38°C and a 40-minute workout."</li>
+      <li>The <b>default is the suggested goal</b>; "Set my own" switches to manual.</li>
+    </ul>
+    <div class="call warn"><b>A criticism:</b> a smart goal that changes without explaining why feels random and loses trust. Every change needs a one-line reason, and the person can always go back to manual.</div>
+  </section>
+
+  <section id="points"><h2>5. Points and rewards: "Drops"</h2>
+    <p class="lead">A mix of both, as you said: points can buy Premium months <i>and</i> real rewards.</p>
+    <table>
+      <tr><th>Earn</th><th>Drops</th><th>Rule</th></tr>
+      <tr><td>Sip logged</td><td>1</td><td>Up to the daily goal. Sips over the safety limits earn nothing.</td></tr>
+      <tr><td>Daily goal reached</td><td>10</td><td>Once a day</td></tr>
+      <tr><td>Streak milestones</td><td>50 / 150 / 500</td><td>7, 30 and 100 days</td></tr>
+      <tr><td>Myth or Fact answered</td><td>2</td><td>Today's card</td></tr>
+      <tr><td>Challenge won</td><td>25–100</td><td>Weekly challenges</td></tr>
+      <tr><td>Friend joins (referral)</td><td>200</td><td>When they activate</td></tr>
+    </table>
+    <table>
+      <tr><th>Redeem</th><th>Cost (example)</th><th>Why</th></tr>
+      <tr><td>1 month Premium</td><td>600 drops</td><td>Almost free for us. <b>Maximum 3 months a year</b>, so points never replace paying.</td></tr>
+      <tr><td>Streak freeze</td><td>100 drops</td><td>Protects a streak on a sick day. Keeps people from quitting.</td></tr>
+      <tr><td>Accessory coupon on boldstuff.in</td><td>1,000 drops</td><td>Lid, strap, sleeve. Brings people to Shopify.</td></tr>
+      <tr><td>Fixed rupee coupon on a new bottle</td><td>2,500 drops</td><td>With ₹400–500+ profit, a <b>fixed amount</b> (for example ₹200–300) is safe. Never a percentage.</td></tr>
+      <tr><td>Themes and bottle looks in the app</td><td>200–400 drops</td><td>Free for us, fun for them.</td></tr>
+    </table>
+    <p class="muted" style="margin-top:8px">Drops expire after 12 months of no activity. Numbers are starting points to tune later.</p>
+  </section>
+
+  <section id="phases"><h2>6. What goes in Phase 1 and Phase 2</h2>
+    <table>
+      <tr><th>Feature</th><th>Phase</th><th>Notes</th></tr>
+      <tr><td>Tap-to-log, bottle claim, warranty, hand-over (everything built so far)</td><td><span class="chip ph1">Phase 1</span></td><td>Already in the mockups</td></tr>
+      <tr><td>Standalone app with logging by hand</td><td><span class="chip ph1">Phase 1</span></td><td></td></tr>
+      <tr><td>Manual goal (free) + smart goal with weather and activity (Premium)</td><td><span class="chip ph1">Phase 1</span></td><td>Weather is easy. Workouts through Health / Health Connect.</td></tr>
+      <tr><td>Proof insights + 2-second energy check-in</td><td><span class="chip ph1">Phase 1</span></td><td>The main reason to pay. You liked it.</td></tr>
+      <tr><td>Myth or Fact + small learning levels</td><td><span class="chip ph1">Phase 1</span></td><td>Start small, grow later</td></tr>
+      <tr><td>Streaks, friend and family challenges</td><td><span class="chip ph1">Phase 1</span></td><td></td></tr>
+      <tr><td>Drops: earn and redeem</td><td><span class="chip ph1">Phase 1</span></td><td></td></tr>
+      <tr><td>Home screen widget</td><td><span class="chip ph1">Phase 1</span></td><td>Office workers glance at their phone all day</td></tr>
+      <tr><td>Shop: a few bottles, link to boldstuff.in</td><td><span class="chip ph1">Phase 1</span></td><td></td></tr>
+      <tr><td>Reverse trial, yearly + family plans</td><td><span class="chip ph1">Phase 1</span></td><td></td></tr>
+      <tr><td>Water in the bottle + refill check (Home B)</td><td><span class="chip ph1">Phase 1</span></td><td>Bottle owners only</td></tr>
+      <tr><td>AI nutritionist coach</td><td><span class="chip ph2">Phase 2</span></td><td>You decided</td></tr>
+      <tr><td>Special modes (fasting, pregnancy, period, travel)</td><td><span class="chip ph2">Phase 2</span></td><td>You will think about it</td></tr>
+      <tr><td>Watch app, lock screen live progress</td><td><span class="chip ph2">Phase 2</span></td><td></td></tr>
+      <tr><td>Yearly "Hydration Wrapped"</td><td><span class="chip ph2">Phase 2</span></td><td>Needs a year of data first</td></tr>
+      <tr><td>Corporate wellness: bulk bottles, 12 months Premium per employee, team leaderboard, simple HR summary (activations and team progress, no personal health data)</td><td><span class="chip ph1">Phase 1</span></td><td>You decided. Keep the company side small at first: one web page for HR, not a full dashboard.</td></tr>
+    </table>
+  </section>
+
+  <section id="look"><h2>7. Look and feel: my view</h2>
+    <p class="lead">I agree with "serious". My recommendation is <b>calm premium, like Apple Health, Oura or Calm, with water as our signature</b>. No mascot or cartoon characters.</p>
+    <div class="grid">
+      <div class="box"><b>Keep</b><span>Lots of white space, one blue accent, big clear numbers, real bottle photos, soft motion.</span></div>
+      <div class="box"><b>Our signature</b><span>Living water: the globe, the water in the bottle, ripples on every tap. Nobody else owns this look.</span></div>
+      <div class="box"><b>Fun without being childish</b><span>Fun comes from rewards, Myth or Fact, challenges and celebrations at big moments, not from characters.</span></div>
+      <div class="box"><b>Avoid</b><span>Cartoon llamas and plants (Waterllama, Plant Nanny already own that), busy dashboards, guilt messages.</span></div>
+      <div class="box"><b>Dark mode</b><span>Office workers use phones in the evening. Water looks beautiful on dark.</span></div>
+      <div class="box"><b>Sound and touch</b><span>A soft water sound and a light buzz on each tap, with a setting to turn them off.</span></div>
+    </div>
+  </section>
+
+  <section id="countries"><h2>8. Which countries first: my suggestion from research</h2>
+    <p class="lead">Two different jobs: <b>bottles make money in India</b>, and <b>subscriptions make money abroad</b>. The research is clear that people in rich markets pay far more for apps.</p>
+    <table>
+      <tr><th>Order</th><th>Country</th><th>Why (facts)</th></tr>
+      <tr><td>1</td><td><b>India</b></td><td>Home market, Amazon + Shopify already running. Willingness to pay for subscriptions is low (Adapty's index: India 0.3 vs UK 1.3), so price low here and let bottles carry profit.</td></tr>
+      <tr><td>2</td><td><b>UAE</b>, then Saudi Arabia</td><td>Hot all year, so hydration is a real daily need. About 3.6 million Indians in the UAE and 2.5 million in Saudi Arabia (MEA). Amazon.ae is open to Indian sellers; one seller guide calls it lower-competition, with simple 5% VAT. Close for shipping. Note: Saudi is about 77% Android, so NFC on Android matters there.</td></tr>
+      <tr><td>3</td><td><b>USA</b></td><td>The biggest subscription market: nearly 49% of global in-app subscription revenue. Amazon says the US is the top destination for Indian exporters. About 5.4 million people of Indian origin. Also the hardest market: more competition and higher marketing cost.</td></tr>
+      <tr><td>4</td><td><b>UK</b></td><td>High willingness to pay (1.3 on Adapty's index). Amazon's second-biggest export destination for Indian sellers in 2024. About 1.9 million overseas Indians.</td></tr>
+      <tr><td>Later</td><td>Australia, Canada, Singapore</td><td>Australia: about 58% iPhone. Canada: large Indian community and on Amazon's top list.</td></tr>
+    </table>
+    <div class="call"><b>Today you sell in India only.</b> So launch in India, build the app ready for abroad from day one, and treat the UAE as the first test abroad when you're ready.</div>
+    <div class="call">Why the UAE before the US: lower cost to enter, a large Indian community that may already know Boldstuff, and a climate that makes the product obviously useful. The US comes next for subscription revenue, once the app has reviews and a proven trial-to-paid rate.</div>
+    <p class="muted" style="margin-top:8px">Other things needed for selling worldwide: millilitres and ounces, regional prices, local language later (Arabic for the Gulf), and privacy rules per region (GDPR in the UK and EU).</p>
+  </section>
+
+  <section id="compete"><h2>9. How we compare</h2>
+    <table>
+      <tr><th>App</th><th>What it is</th><th>Premium price found</th><th>Our edge</th></tr>
+      <tr><td>Waterllama</td><td>Cute characters, logging by hand</td><td>About $19.99/year, also lifetime</td><td>No effort to log; serious look; proof of benefit</td></tr>
+      <tr><td>WaterMinder</td><td>Simple tracker, logging by hand</td><td>About $29.99/year</td><td>Tap-to-log bottle, insights, rewards</td></tr>
+      <tr><td>HidrateSpark</td><td>Smart bottle with sensor and battery</td><td>$14.99/year (from their blog; may be out of date)</td><td>No charging ever; cheaper bottle; warranty built in</td></tr>
+    </table>
+    <p class="muted" style="margin-top:8px">Prices come from third-party reviews and each company's own blog, not checked in the stores. They suggest a yearly price of roughly $20–30 abroad is normal.</p>
+  </section>
+
+  <section id="q"><h2>10. App name</h2>
+    <p class="lead">"Hydration Care by Boldstuff" works, but I'd look for something shorter. My concerns:</p>
+    <ul>
+      <li><b>Long:</b> it gets cut off under the app icon on the home screen.</li>
+      <li><b>Generic:</b> "hydration" and "care" are common words, so the name is hard to own or trademark.</li>
+      <li><b>Sounds medical:</b> "Care" suggests healthcare, which doesn't fit a fun, premium habit app and could invite questions about health claims.</li>
+    </ul>
+    <h3>What a good name needs</h3>
+    <ul><li>Short: 1–2 words, easy to say in any country</li><li>Linked to Boldstuff, so the bottle and the app feel like one product</li><li>Hints at the unique part: the tap, the sip</li><li>Free to use: trademark and app store name available</li></ul>
+    <h3>Ideas</h3>
+    <table>
+      <tr><th>Name</th><th>Feel</th><th>For</th><th>Against</th></tr>
+      <tr><td><b>Boldstuff Sip</b></td><td>Brand-led, simple</td><td>Every app download builds the Boldstuff brand. Easy worldwide.</td><td>"Sip" alone is common</td></tr>
+      <tr><td><b>TapSip</b> by Boldstuff</td><td>Describes the magic</td><td>Says exactly what's different: tap to sip. Playful but not childish.</td><td>Sounds a little casual for a "serious" look</td></tr>
+      <tr><td><b>Neer</b> by Boldstuff</td><td>Story, Indian roots</td><td>Hindi for water. Short, calm, premium. A good story abroad.</td><td>Meaning is unknown outside India; spelling may vary (Nir / Neer)</td></tr>
+      <tr><td><b>Boldstuff Flow</b></td><td>Calm, wellness</td><td>Water plus "being in flow" at work, which fits office workers.</td><td>Many apps use "Flow"</td></tr>
+      <tr><td><b>Hydration Care</b> by Boldstuff</td><td>Current</td><td>Clear, already in use</td><td>Long, generic, sounds medical</td></tr>
+    </table>
+    <div class="call"><b>My pick: Boldstuff Sip</b>, or <b>TapSip by Boldstuff</b> if you want the name to explain the tap. In the app stores, add a descriptor after the name so people find it in search, for example <i>"Boldstuff Sip: Water Tracker"</i>.</div>
+    <div class="call warn"><b>Before deciding:</b> check India trademark availability (and abroad later), the App Store and Play Store, the domain and social handles. I have not checked any of these.</div>
+  </section>
+
+  <section id="sources"><h2>Sources</h2>
+    <p class="src">
+      Reverse trials: <a href="https://www.amplitude.com/blog/reverse-trial">Amplitude</a>, <a href="https://www.inflection.io/post/complete-guide-to-reverse-trials">Inflection</a>, <a href="https://www.growthunhinged.com/p/your-guide-to-reverse-trials">Growth Unhinged</a><br>
+      Willingness to pay by country, health app value: <a href="https://adapty.io/blog/health-fitness-app-subscription-benchmarks/">Adapty health &amp; fitness benchmarks</a><br>
+      US share of in-app subscription revenue: <a href="https://appdevelopermagazine.com/in-app-subscriptions-report-for-2025/amp/">App Developer Magazine</a>; health app revenue: <a href="https://businessofapps.com/?p=88929">Business of Apps</a><br>
+      Overseas Indians: <a href="https://www.mea.gov.in/population-of-overseas-indians">Ministry of External Affairs</a>, <a href="https://insights.dataful.in/articles/saudi-arabia-us-canada-and-gulf-nations-lead-growth-in-overseas-indian-population">Dataful</a><br>
+      Amazon exports from India: <a href="https://press.aboutamazon.com/in/news/amazon-global-selling/2025/10/amazon-surpasses-20-billion-milestone-for-ecommerce-exports-from-india-before-2025-deadline-targets-80-billion-by-2030">Amazon press release 2025</a>, <a href="https://press.aboutamazon.com/in/2024/9/amazon-enabled-exports-from-india-to-surpass-13-billion-by-end-of-2024">Amazon Exports Digest 2024</a>, <a href="https://amancentral.com/?p=34609">US, UK and UAE seller guide</a><br>
+      iPhone share by country: <a href="https://worldpopulationreview.com/country-rankings/iphone-market-share-by-country">World Population Review</a> (source of its data not stated)<br>
+      Competitor prices: <a href="https://technicalustad.com/hydration-apps/">Technical Ustad comparison</a>, <a href="https://hidratespark.com/blogs/hidrate-spark/4-exclusive-features-of-the-new-premium-hidratespark-app">HidrateSpark blog</a><br>
+      Bottle market: <a href="https://www.grandviewresearch.com/industry-analysis/reusable-water-bottle-market">Grand View Research</a> (about $10 billion worldwide in 2025)
+    </p>
+  </section>
+</div>
+</body>
+</html>

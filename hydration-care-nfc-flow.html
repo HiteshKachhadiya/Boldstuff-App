@@ -6,7 +6,7 @@
 <title>Bottle Tap Flow</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F3F7FA; --surface:#FFFFFF; --surface-2:#EAF2F7; --ink:#0B2540; --ink-2:#4A6177; --ink-3:#8DA0B2; --line:#DDE7EE;
@@ -308,7 +308,12 @@ body{font-family:Manrope,system-ui,sans-serif;background:var(--shell);color:var(
 @keyframes gw{to{transform:translateX(-70px)}}
 .gbub{animation:gb 2.6s ease-in infinite;opacity:0}
 @keyframes gb{0%{transform:translateY(0);opacity:0}20%{opacity:.8}100%{transform:translateY(-90px);opacity:0}}
-#gw{transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}
+#gw,#gh{transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}
+.glass{cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.glass.drag #gw,.glass.drag #gh{transition:transform .07s linear}
+.gcol{display:grid;justify-items:center;gap:4px}
+.ghint{font-size:11px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:4px;opacity:.85}
+#gh rect{filter:drop-shadow(0 2px 3px rgba(11,37,64,.25))}
 .sipnum{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .sipnum small{font-size:18px;font-weight:700;color:var(--ink-3);margin-left:3px;letter-spacing:0}
 .chips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
@@ -437,6 +442,11 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .ccard.on .check{animation:pop .3s}
 .ccard .tx{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
 .ccard .tx a{color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.ccard.mini,.ccard.mini.on{background:none;border:0;padding:6px 4px;justify-content:flex-start;gap:10px}
+.ccard.mini .check{width:20px;height:20px;border-radius:6px;border-width:1.8px;border-color:#B7C6D3;background:#fff}
+.ccard.mini .check.on{background:var(--accent);border-color:var(--accent)}
+.ccard.mini .tx{font-size:13px;font-weight:500;color:var(--ink-2)}
+.ccard.mini .tx a{font-weight:700}
 .ccard .tx small{display:block;font-size:12px;font-weight:500;color:var(--ink-3)}
 
 /* premium + hand-over */
@@ -599,6 +609,392 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .mfb .tx small{color:var(--ink-3);opacity:1;justify-content:center}
 .mfswipe.m,.mfswipe.f{color:var(--ink);border-color:var(--ink)}
 
+
+/* profile and routine questions */
+.noanim .pg .scr>*,.noanim .pg .steps{animation:none!important}
+.qh{font-size:16px;font-weight:700;margin-top:22px}
+.qh small{font-size:12px;font-weight:600;color:var(--ink-3);margin-left:4px}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.qchip{height:40px;padding:0 14px;border-radius:13px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;transition:.15s}
+.qchip.on{border-color:var(--accent);background:var(--accent-soft);color:#076E91}
+.qstep{display:flex;align-items:center;gap:14px}
+.qstep button{width:42px;height:42px;border-radius:13px;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center}
+.qstep b{font-size:26px;font-weight:800;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.qact{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--line);transition:.15s}
+.qact.on{border-color:var(--accent);background:var(--accent-soft)}
+.qact .t{font-weight:700;font-size:15px}.qact .s{font-size:12.5px;color:var(--ink-2)}
+.qact .rd{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.qact.on .rd{border-color:var(--accent)}.qact.on .rd::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.goalcard{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(160deg,#1FB9E4,#0B7FB0 60%,#075A86);box-shadow:0 26px 34px -24px rgba(7,90,134,.9),inset 0 1px 0 rgba(255,255,255,.35);position:relative;overflow:hidden}
+.goalcard .gl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.goalcard .gv{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:6px}
+.goalcard .gv small{font-size:17px;font-weight:700;opacity:.85;margin-left:4px;letter-spacing:0}
+.goalcard .gs{font-size:13.5px;opacity:.95;margin-top:8px;line-height:1.45}
+.goalcard .gadj{display:flex;gap:8px;margin-top:12px}
+.goalcard .gadj button{flex:1;height:38px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:13.5px}
+.goalmini{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);font-size:13.5px;color:var(--ink)}
+.goalmini b{font-size:17px}
+
+/* about you v2 */
+.qcard{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.95);border-radius:24px;padding:16px;margin-top:12px;box-shadow:0 1px 2px rgba(11,37,64,.05),0 18px 30px -22px rgba(11,37,64,.3)}
+.qct{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.qct small{font-size:11px;letter-spacing:0;text-transform:none;font-weight:600}
+.agerow{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px}
+.agerow button{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:#076E91;display:grid;place-items:center}
+.agerow b{font-size:46px;font-weight:800;letter-spacing:-.03em;min-width:70px;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+.agerow b small{display:block;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-top:2px}
+.qdiv{height:1px;background:var(--line);margin:14px 0}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ggrid .qchip{width:100%;height:44px;border-radius:14px;background:#F6FAFC}
+.ggrid .qchip.on,.cgrid .qchip.on{background:linear-gradient(180deg,#1DBBE5,#0A8FBF);border-color:transparent;color:#fff;box-shadow:0 10px 16px -10px rgba(10,143,191,.9)}
+.cgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cgrid .qchip{background:#F6FAFC}
+.wbig{text-align:center;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums}
+.wbig small{font-size:18px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-left:4px}
+.ruler{position:relative;height:50px;margin-top:10px}
+.ruler::before{content:"";position:absolute;left:3px;right:3px;top:14px;height:22px;background:linear-gradient(90deg,rgba(11,37,64,.3) 1.5px,transparent 1.5px) 0 0/calc(100%/21) 100%;border-right:1.5px solid rgba(11,37,64,.3)}
+.ruler::after{content:"";position:absolute;left:3px;right:3px;top:14px;height:22px;background:linear-gradient(90deg,rgba(11,37,64,.55) 2px,transparent 2px) 0 0/calc(100%/3) 100%}
+.ruler input{position:absolute;inset:0;width:100%;height:100%;-webkit-appearance:none;appearance:none;background:none;cursor:pointer;margin:0;z-index:2}
+.ruler input::-webkit-slider-thumb{-webkit-appearance:none;width:6px;height:46px;border-radius:6px;background:var(--accent);box-shadow:0 0 0 5px rgba(10,156,199,.18),0 6px 10px -4px rgba(10,143,191,.9)}
+.ruler input::-moz-range-thumb{width:6px;height:46px;border-radius:6px;border:0;background:var(--accent)}
+.rlab{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink-3);margin-top:2px}
+.wnudge{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.wnudge button{height:34px;padding:0 14px;border-radius:999px;background:var(--accent-soft);color:#076E91;font-weight:800;font-size:13px}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.atile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:12px 6px 10px;border-radius:18px;background:#F6FAFC;border:1.5px solid var(--line);transition:.15s}
+.atile .e{font-size:30px;line-height:1.1}
+.atile b{font-size:13px;line-height:1.2}
+.atile small{font-size:10.5px;color:var(--ink-3);line-height:1.25;min-height:26px}
+.atile i{font-style:normal;font-size:11px;font-weight:800;color:#076E91;background:var(--accent-soft);border-radius:999px;padding:2px 8px;margin-top:2px}
+.atile.on{background:linear-gradient(170deg,#1FB9E4,#0B7FB0);border-color:transparent;color:#fff;box-shadow:0 16px 22px -14px rgba(7,90,134,.95);transform:translateY(-3px)}
+.atile.on small{color:rgba(255,255,255,.85)}.atile.on i{background:rgba(255,255,255,.25);color:#fff}
+.qbar{position:sticky;bottom:0;z-index:5;margin:18px -22px -40px;padding:12px 22px 30px;display:flex;align-items:center;gap:14px;background:rgba(246,251,253,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(11,37,64,.08)}
+.qbar .g{line-height:1.1;flex:none}
+.qbar .g small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.qbar .g b{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#0A7FB0}
+.qbar .g span{font-size:12px;font-weight:700;color:var(--ink-3)}
+.qbar .btn{flex:1;height:52px}
+.goaled{font-size:13.5px;color:var(--ink-2);font-weight:600;padding:5px 10px 5px 6px;border-radius:999px;margin-left:2px;display:inline-flex;align-items:center;gap:5px;vertical-align:6px;background:rgba(255,255,255,.7);box-shadow:0 1px 2px rgba(11,37,64,.08)}
+.goaled svg{color:var(--accent)}
+.gsheet .gnum{font-size:54px;font-weight:800;letter-spacing:-.04em;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.gsheet .gnum small{font-size:18px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-left:4px}
+
+/* ---- Home B: water left in the bottle ---- */
+.lvhero{position:relative;display:grid;grid-template-columns:1fr 128px;align-items:center;gap:4px;height:276px;margin-top:10px;border-radius:30px;padding:10px 14px 10px 4px;overflow:hidden;background:radial-gradient(90% 80% at 32% 30%,#FFFFFF 0%,#EDF8FC 55%,#D7EEF7 100%);box-shadow:inset 0 0 0 1px rgba(10,156,199,.13),0 30px 44px -34px rgba(8,90,130,.6)}
+.lvstage{position:relative;height:256px;display:flex;justify-content:center;align-items:flex-end}
+.lvstage::after{content:"";position:absolute;left:50%;bottom:2px;width:120px;height:14px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(11,37,64,.22),transparent);z-index:0}
+.lvstage .bottle{height:244px;z-index:1}
+.lvstage .bottle img{filter:drop-shadow(0 14px 14px rgba(11,37,64,.2)) saturate(.75) brightness(.92)}
+.xb canvas.xw{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;-webkit-mask:var(--m) center bottom/contain no-repeat;mask:var(--m) center bottom/contain no-repeat}
+.lvscale{position:absolute;top:0;bottom:0;z-index:4;pointer-events:none}
+.lvscale i{position:absolute;left:0;width:9px;height:1.5px;background:rgba(11,37,64,.25);border-radius:1px}
+.lvscale em{position:absolute;left:13px;transform:translateY(-50%);font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em;white-space:nowrap}
+.lvscale .mk{position:absolute;left:-2px;height:0;transition:bottom .9s cubic-bezier(.2,.8,.2,1)}
+.lvscale .mk b{position:absolute;left:-1px;top:-6px;width:0;height:0;border:6px solid transparent;border-left:0;border-right:9px solid #0A8FBF;filter:drop-shadow(0 2px 3px rgba(10,143,191,.5))}
+.lvinfo{display:flex;flex-direction:column;gap:6px;align-self:center}
+.lvbig{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.lvbig small{font-size:15px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-left:2px}
+.lvinfo .pill{align-self:flex-start;height:24px;font-size:11.5px}
+.rfbtn{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:13px;background:#fff;border:1.5px solid rgba(10,156,199,.45);color:#0A8FBF;font-weight:800;font-size:14px;margin-top:4px;box-shadow:0 8px 18px -14px rgba(10,143,191,.9)}
+.rfbtn:active{transform:scale(.97)}
+.rfbtn.off{background:rgba(255,255,255,.55);border-color:rgba(74,97,119,.22);color:#9AAAB8;box-shadow:none}
+.rfbtn.off:active{transform:none}
+.gbar{height:6px;border-radius:99px;background:rgba(11,37,64,.08);overflow:hidden;margin:10px 30px 0}
+.gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22E1FF,#0A8FBF);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.lvcard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:linear-gradient(135deg,#FFF8E6,#FFF1CC);border:1px solid rgba(199,119,0,.18)}
+.lvcard.soft{background:linear-gradient(135deg,#EAF7FC,#DDF1F9);border-color:rgba(10,156,199,.18)}
+.lvcard .tile{width:38px;height:38px;border-radius:12px;background:#fff;color:#B86E00}
+.lvcard.soft .tile{color:#0A8FBF}
+.lvcard b{display:block;font-size:15px}.lvcard p{font-size:12.5px;color:var(--ink-2);margin-top:2px;line-height:1.4}
+.lvcard .bt{display:flex;gap:8px;margin-top:10px}
+.lvcard .bt button{flex:1;height:38px;border-radius:12px;font-weight:800;font-size:13.5px;background:#fff;border:1.5px solid rgba(11,37,64,.12)}
+.lvcard .bt button.pr{background:#0A8FBF;color:#fff;border-color:#0A8FBF}
+.rfq{font-size:13.5px;font-weight:800;margin-top:18px}
+.rfq small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-top:2px}
+.cmp{display:grid;gap:10px;margin-top:16px}
+.cmp div{display:grid;grid-template-columns:118px 1fr auto;gap:10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.cmp span{height:12px;border-radius:99px;background:rgba(11,37,64,.07);overflow:hidden}
+.cmp span i{display:block;height:100%;border-radius:99px;background:#9FB3C4}.cmp .tr span i{background:linear-gradient(90deg,#22E1FF,#0A8FBF)}
+.cmp b{font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ckrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;border-radius:15px;border:1.5px solid var(--line);background:#fff;margin-top:8px;font-size:14px;font-weight:700}
+.ckrow small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-top:1px}
+.ckrow .bx{width:24px;height:24px;border-radius:8px;border:2px solid rgba(11,37,64,.2);display:grid;place-items:center;color:transparent;flex:none}
+.ckrow.on{border-color:var(--accent);background:var(--accent-soft)}.ckrow.on .bx{background:var(--accent);border-color:var(--accent);color:#fff}
+.mstop{position:absolute;inset:0;z-index:70;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:64px 22px 34px;background:radial-gradient(90% 50% at 50% 18%,#D6F4FC 0%,rgba(214,244,252,0) 70%),linear-gradient(180deg,#F4FBFE 0%,#E9F5FA 100%);color:var(--ink);animation:mstIn .38s cubic-bezier(.2,.9,.3,1.1)}
+.mstop.out{animation:mstOut .26s ease-in forwards}
+.mst-in{width:100%;display:grid;justify-items:center;text-align:center}
+.mst-art{width:190px;height:170px;overflow:visible}
+.mst-art .dp{animation:mstDrop 1.6s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.mst-art .sp{animation:mstSplash 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.mst-art .dome{animation:mstDome 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.mst-tag{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.mst-q{font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.015em;margin-top:8px;color:var(--ink)}
+.mst-card{width:100%;margin-top:20px;text-align:left;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:14px 16px 16px;box-shadow:0 1px 2px rgba(11,37,64,.05),0 18px 34px -20px rgba(11,37,64,.35);animation:mstCard .45s .18s cubic-bezier(.2,.9,.3,1.1) both}
+.mst-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 7px;border-radius:99px;background:#FFE9E5;color:#D9493A;font-size:13px;font-weight:800}
+.mst-chip i{width:18px;height:18px;border-radius:50%;background:#E5584A;color:#fff;display:grid;place-items:center;font-style:normal}
+.mst-card p{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:10px}
+.mst-card p b{color:var(--ink)}
+.mst-note{display:flex;gap:7px;align-items:center;justify-content:center;margin-top:18px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.mst-note svg{flex:none;color:var(--accent)}
+.mst-go{margin-top:14px}
+.mst-src{font-size:11px;color:var(--ink-3);margin-top:10px}
+@keyframes mstIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes mstOut{to{opacity:0;transform:translateY(12px)}}
+@keyframes mstCard{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mstDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes mstSplash{0%{transform:translateY(4px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-14px) scale(1);opacity:0}}
+@keyframes mstDome{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18)}}
+.cdwn{position:absolute;left:12px;right:12px;bottom:28px;z-index:60;background:#0B2540;color:#fff;border-radius:18px;padding:12px 12px 12px 14px;display:flex;gap:12px;align-items:center;animation:toastIn .5s cubic-bezier(.2,1.3,.3,1);box-shadow:0 20px 30px -10px rgba(0,0,0,.4)}
+.cdwn b{display:block;font-size:14.5px}.cdwn small{display:block;font-size:12.5px;opacity:.75;line-height:1.35}.cdwn small span{font-weight:800;opacity:1;color:#22E1FF}
+.cdr{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;color:#22E1FF}
+.cdr svg{position:absolute;inset:0;width:100%;height:100%}.cdr .fg{transition:stroke-dashoffset .25s linear}
+.cdr .cn{position:relative;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.cdwn .x{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);flex:none}
+.cdwn.done .cdr{background:rgba(34,225,255,.14);border-radius:50%}
+.sburst{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;background:repeating-conic-gradient(from 0deg,rgba(246,196,69,.30) 0deg 5deg,rgba(255,255,255,0) 5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 18%,rgba(0,0,0,.55) 45%,transparent 100%);mask:radial-gradient(closest-side,#000 18%,rgba(0,0,0,.55) 45%,transparent 100%);animation:raysIn 3.8s cubic-bezier(.2,.8,.2,1) .3s both}
+.sburst::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.75),rgba(255,236,170,0))}
+@keyframes raysIn{0%{opacity:0;transform:scale(.3) rotate(0)}22%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:scale(1.08) rotate(55deg)}}
+.twk{position:absolute;margin:-10px 0 0 -10px;pointer-events:none;z-index:0;background:radial-gradient(closest-side,#fff 0 18%,transparent 19%),conic-gradient(from 45deg,transparent 0 0);opacity:0;animation:twinkleIn 1.6s ease-in-out both;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat;background:linear-gradient(135deg,#FFF6D6,#F6C445 60%,#D99A1E)}
+@keyframes twinkleIn{0%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.3) rotate(90deg)}}
+.podium>.bwrap,.podium>*:not(.sburst):not(.twk):not(.ripring){position:relative;z-index:1}
+
+/* ---------- Home C: playful cartoon ---------- */
+.kid{--ink:#1B2A4A;--k:#1B2A4A;font-family:Fredoka,Manrope,sans-serif;background:radial-gradient(circle at 12px 12px,rgba(27,42,74,.07) 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(180deg,#FFF6D8 0%,#E3F8FF 55%,#D3F2FF 100%);color:var(--k)}
+.kid b,.kid .h2{font-weight:700}
+.kid .khd{display:flex;align-items:flex-start;gap:10px}
+.kid .khi{font-size:15px;font-weight:600;color:#5B6B8C}
+.kid .kname{font-size:30px;font-weight:700;line-height:1.05;display:flex;align-items:center;gap:6px}
+.kid .kname svg{animation:kidWaveHand 2.4s ease-in-out infinite;transform-origin:70% 80%}
+.kid .pill{border:2px solid var(--k);box-shadow:0 3px 0 var(--k);font-family:Fredoka,sans-serif;font-weight:600;color:var(--k)}
+.kid .pill.prem{background:#FFD84D}.kid .pill.acc{background:#9FF0D0}.kid .pill.warn{background:#FFB199}
+.khero{position:relative;margin-top:16px;border:3px solid var(--k);border-radius:30px;background:linear-gradient(180deg,#8EE3FF 0%,#C9F3FF 62%,#E9FBFF 100%);box-shadow:0 6px 0 var(--k);padding:14px 12px 12px;display:grid;grid-template-columns:150px 1fr;gap:6px;align-items:center;overflow:hidden}
+.khero .cl{position:absolute;background:#fff;border-radius:40px;opacity:.95;animation:kidCloud 9s ease-in-out infinite alternate}
+.khero .cl::before,.khero .cl::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.khero .cl::before{width:55%;height:150%;left:15%;bottom:20%}.khero .cl::after{width:40%;height:120%;right:12%;bottom:30%}
+.khero .st{position:absolute;color:#FFD84D;animation:kidTwinkle 2.2s ease-in-out infinite}
+.kbot{width:150px;height:177px;display:block;position:relative;z-index:1;overflow:visible;animation:kidBob 3.2s ease-in-out infinite}
+.kbot.gulp{animation:kidGulp .55s cubic-bezier(.3,1.6,.5,1)}
+#kw{transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.kwv{animation:kidWave 3s linear infinite}.kwv.b{animation-duration:4.6s;animation-direction:reverse}
+.keye{transform-box:fill-box;transform-origin:center;animation:kidBlink 4.2s infinite}
+.kbub{animation:kidBub 2.8s ease-in infinite;opacity:0}
+.kbot .m,.kbot .br,.kbot .sw{display:none}
+.kbot[data-st=ok] .m.ok,.kbot[data-st=low] .m.low,.kbot[data-st=low] .br,.kbot[data-st=empty] .m.empty,.kbot[data-st=empty] .br,.kbot[data-st=empty] .sw{display:inline}
+.kinfo{position:relative;z-index:1;display:grid;gap:6px;justify-items:start}
+.kmsg{position:relative;background:#fff;border:2.5px solid var(--k);border-radius:16px;padding:7px 10px;font-size:13px;font-weight:600;line-height:1.2;box-shadow:0 3px 0 var(--k)}
+.kmsg::before{content:"";position:absolute;left:-9px;top:14px;width:12px;height:12px;background:#fff;border-left:2.5px solid var(--k);border-bottom:2.5px solid var(--k);transform:rotate(45deg)}
+.kid .lvbig{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.01em}.kid .lvbig small{font-size:18px;margin-left:2px}
+.kid #lvsub{font-size:12.5px;color:#3E5072;font-weight:500;line-height:1.25}
+.kid .rfbtn{font-family:Fredoka,sans-serif;width:100%;height:40px;border-radius:14px;border:2.5px solid var(--k);background:#FFD84D;color:var(--k);font-weight:700;font-size:15px;box-shadow:0 4px 0 var(--k);margin-top:2px}
+.kid .rfbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--k)}
+.kid .rfbtn.off{background:#EEF1F6;color:#9AA6BB;border-color:#B7C0D0;box-shadow:0 4px 0 #B7C0D0}
+.kid .rfbtn.off:active{transform:none;box-shadow:0 4px 0 #B7C0D0}
+.kquest{margin-top:18px;background:#fff;border:3px solid var(--k);border-radius:24px;box-shadow:0 5px 0 var(--k);padding:12px 14px 14px}
+.kquest .kqt{display:flex;align-items:baseline;gap:6px}
+.kquest .lb{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A5BE0}
+.kid #lv{font-size:40px;font-weight:700;line-height:1}
+.kid .goaled{font-family:Fredoka,sans-serif;font-weight:600;color:#3E5072;background:#F1F5FB;border:2px solid #D5DEEA;border-radius:12px;padding:3px 8px;display:inline-flex;align-items:center;gap:4px}
+.kbar{position:relative;height:22px;border-radius:14px;border:2.5px solid var(--k);background:#E8F1FA;margin-top:10px;overflow:visible}
+.kbar i{position:relative;display:block;height:100%;min-width:20px;border-radius:12px;background:repeating-linear-gradient(-45deg,#3DD6F5 0 10px,#22BFE6 10px 20px);transition:width .8s cubic-bezier(.3,1.4,.5,1);background-size:28px 28px;animation:kidStripe 1s linear infinite}
+.kbar i::after{content:"";position:absolute;right:-12px;top:50%;width:26px;height:30px;transform:translateY(-55%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30'%3E%3Cpath d='M13 2C9 9 3 14 3 19.5a10 10 0 0 0 20 0C23 14 17 9 13 2z' fill='%233DD6F5' stroke='%231B2A4A' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='9.5' cy='19' r='1.6' fill='%231B2A4A'/%3E%3Ccircle cx='16.5' cy='19' r='1.6' fill='%231B2A4A'/%3E%3Cpath d='M10 23q3 2.5 6 0' fill='none' stroke='%231B2A4A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.kbar .fl{position:absolute;right:-6px;top:-30px;width:26px;height:30px}
+.kid .lvcard,.kid .note{border:2.5px solid var(--k);box-shadow:0 4px 0 var(--k);border-radius:20px;font-family:Fredoka,sans-serif}
+.kid .lvcard{background:#FFE9A8}.kid .lvcard.soft{background:#FFF3C9}.kid .note{background:#DDF6FF}
+.kid .lvcard .bt .pr{background:#FFD84D;color:#1B2A4A}
+.kid .lvcard .bt button{font-family:Fredoka,sans-serif;border:2px solid var(--k);box-shadow:0 3px 0 var(--k)}
+.kstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.kstats>*{border:2.5px solid var(--k);border-radius:20px;padding:10px 10px 9px;box-shadow:0 4px 0 var(--k);text-align:left;font-family:Fredoka,sans-serif;color:var(--k);position:relative}
+.kstats>:nth-child(1){background:#FFD84D;transform:rotate(-2deg)}.kstats>:nth-child(2){background:#FFB3C7;transform:rotate(1.5deg)}.kstats>:nth-child(3){background:#A8F0CF;transform:rotate(-1deg)}
+.kstats b{display:block;font-size:20px;line-height:1.1}.kstats small{font-size:12px;font-weight:600;opacity:.75}
+.kstats .ed{position:absolute;right:8px;top:8px}
+.kid .btn{font-family:Fredoka,sans-serif;font-size:18px;font-weight:700;border-radius:20px;border:3px solid var(--k);height:60px;color:var(--k)}
+.kid .btn.p{background:linear-gradient(180deg,#5BE1FA,#24C6EC);box-shadow:0 6px 0 var(--k);color:var(--k)}
+.kid .btn.p::after{display:none}
+.kid .btn.s{background:#fff;box-shadow:0 5px 0 var(--k);height:54px;font-size:16px}
+.kid .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--k)}
+.kid .btn.p svg{animation:kidPulse 1.4s ease-in-out infinite}
+.kmyth{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:18px;background:#E5DBFF;border:3px solid var(--k);border-radius:22px;box-shadow:0 5px 0 var(--k);padding:12px;font-family:Fredoka,sans-serif;color:var(--k)}
+.kmyth .q{flex:none;width:46px;height:46px;border-radius:14px;background:#7A5BE0;border:2.5px solid var(--k);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;transform:rotate(-6deg)}
+.kmyth .lb{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B3FC7}
+.kmyth .t{font-size:16px;font-weight:600;line-height:1.2;margin-top:2px}
+.kid .list{margin-top:18px;background:#fff;border:3px solid var(--k);border-radius:22px;box-shadow:0 5px 0 var(--k);overflow:hidden}
+.kid .li{border-bottom:2px dashed #D5DEEA}.kid .li:last-child{border-bottom:0}
+.kid .li .tile{background:#DDF6FF;border:2px solid var(--k);color:var(--k)}
+.kid .li .t{font-weight:700}
+.ksec{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5B6B8C;margin:20px 4px -8px}
+@keyframes kidWave{to{transform:translateX(-80px)}}
+@keyframes kidBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@keyframes kidGulp{0%{transform:scale(1)}30%{transform:scale(1.08,.9)}60%{transform:scale(.95,1.07)}100%{transform:scale(1)}}
+@keyframes kidBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes kidBub{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-60px)}}
+@keyframes kidCloud{to{transform:translateX(18px)}}
+@keyframes kidTwinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.6}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+@keyframes kidWaveHand{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-10deg)}}
+@keyframes kidStripe{to{background-position:28px 0}}
+@keyframes kidPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+/* ---------- Time targets (extra feature) ---------- */
+.tt-tl{position:relative;height:74px;margin-top:6px}
+.tt-tl .bar{position:absolute;left:0;right:0;top:20px;height:26px;border-radius:9px;background:repeating-linear-gradient(90deg,#EEF4F8 0 1px,transparent 1px 16.66%),#F4F8FB;border:1px solid var(--line)}
+.tt-tl .blk{position:absolute;top:20px;height:26px;border-radius:8px;background:linear-gradient(180deg,#36C9EE,#0A9CC7);box-shadow:0 6px 12px -8px rgba(10,143,191,.9);display:grid;place-items:center;color:#fff;font-size:10.5px;font-weight:800;overflow:hidden;white-space:nowrap}
+.tt-tl .blk.off{background:#D5E1E9;box-shadow:none;color:#7B8FA2}
+.tt-tl .hr{position:absolute;top:52px;font-size:10.5px;font-weight:700;color:var(--ink-3);transform:translateX(-50%)}
+.tt-tl .now{position:absolute;top:10px;height:46px;width:2px;background:#E5584A;border-radius:2px}
+.tt-tl .now b{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:800;color:#E5584A;white-space:nowrap}
+.tt-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-bottom:1px solid var(--line)}
+.tt-item:last-child{border-bottom:0}
+.tt-item .tile{flex:none}
+.tt-item .nm{font-weight:800;font-size:15px}
+.tt-item .mt{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:1px}
+.tt-item.off .nm,.tt-item.off .mt{opacity:.5}
+.tt-sw{flex:none;width:44px;height:26px;border-radius:99px;background:#D5E1E9;position:relative;transition:background .2s}
+.tt-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(11,37,64,.3);transition:transform .2s}
+.tt-sw.on{background:var(--accent)}.tt-sw.on::after{transform:translateX(18px)}
+.tt-sum{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);font-size:13.5px;font-weight:600;color:#075E7E}
+.tt-sum.warn{background:#FFF4DC;color:#8A5A07}
+.tt-tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tt-tpl button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;text-align:left}
+.tt-tpl b{display:block;font-size:13.5px}.tt-tpl small{display:block;font-size:11px;color:var(--ink-3);font-weight:600;line-height:1.3;margin-top:2px}
+.tt-tpl .pp{display:inline-block;margin-top:5px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#9A6B00;background:#FFF0C2;border-radius:99px;padding:1px 6px}
+.tt-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:50px;border-radius:16px;border:1.5px dashed rgba(10,143,191,.45);color:#0A8FBF;font-weight:800;font-size:15px;background:rgba(255,255,255,.6);margin-top:12px}
+.tt-sheet{max-height:calc(100% - 60px);overflow-y:auto}
+.tt-nms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tt-nms button{height:34px;padding:0 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13.5px}
+.tt-nms button.on{border-color:var(--accent);background:var(--accent-soft);color:#076E91}
+.tt-time{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.tt-time>div{border:1.5px solid var(--line);border-radius:16px;padding:8px 8px 10px;text-align:center;background:#fff}
+.tt-time .lb{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tt-time .row2{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.tt-time .row2 b{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.tt-time .row2 button{width:32px;height:32px;border-radius:10px;background:#F1F6F9;display:grid;place-items:center;color:var(--ink-2)}
+.tt-ml{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:6px}
+.tt-ml b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}.tt-ml small{font-size:16px;font-weight:700;color:var(--ink-3)}
+.tt-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.tt-days button{height:36px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px}
+.tt-days button.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.tt-row{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.tt-err{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 13px;border-radius:14px;background:#FDECEA;color:#A3271B;font-size:13px;font-weight:600;line-height:1.4}
+.tt-err svg{flex:none;margin-top:1px}
+.tt-err button{display:inline-block;margin-top:6px;height:30px;padding:0 12px;border-radius:99px;background:#fff;border:1.5px solid #F1B7B0;color:#A3271B;font-weight:800;font-size:12.5px}
+.tt-sec{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:16px}
+.ttc{margin-top:14px;border-radius:22px;padding:15px 16px 14px;background:linear-gradient(135deg,#FFFFFF 0%,#F0FAFE 100%);border:1px solid rgba(10,143,191,.18);box-shadow:0 1px 2px rgba(11,37,64,.05),0 16px 30px -22px rgba(10,143,191,.7)}
+.ttc .hd{display:flex;align-items:center;gap:8px}
+.ttc .hd .lbl{color:#0A8FBF}
+.ttc .hd .more{margin-left:auto;height:28px;padding:0 10px;border-radius:99px;background:#F1F6F9;font-size:12px;font-weight:800;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
+.ttc .big{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.ttc .big b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1}.ttc .big span{font-size:14px;font-weight:700;color:var(--ink-3)}
+.ttc .pb{position:relative;height:12px;border-radius:99px;background:#E3EDF2;margin-top:12px}
+.ttc .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#0A9CC7,#22D3F5);transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.ttc .pb .exp{position:absolute;top:-5px;bottom:-5px;width:2px;background:#0B2540;border-radius:2px}
+.ttc .pb .exp b{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.ttc .st{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;font-weight:700}
+.ttc .st .dot{width:9px;height:9px;border-radius:50%;background:#12A150;flex:none}
+.ttc .st.behind .dot{background:#E8A317}
+.ttc .st .rt{margin-left:auto;color:var(--ink-3);font-weight:700;font-size:12.5px}
+.ttc .note2{margin-top:10px;font-size:12.5px;color:var(--ink-2);line-height:1.4;background:#FFF7E6;border-radius:12px;padding:9px 11px}
+.ttc .rows{margin-top:10px;display:grid;gap:7px}
+.ttc .rows>div{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.ttc .rows .pc{margin-left:auto;font-weight:800}
+.ttc .rows .ok{color:#12A150}
+.ttc .acts{display:flex;gap:8px;margin-top:12px}
+.ttc .acts button{flex:1;height:38px;border-radius:12px;background:#F1F6F9;font-weight:800;font-size:13px;color:var(--ink-2)}
+.ttc .acts button.pr{background:var(--accent);color:#fff}
+
+/* Time targets list: refined look */
+.ttv-hero{position:relative;overflow:hidden;margin-top:12px;border-radius:26px;padding:18px 18px 16px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2BC6EE 0%,rgba(43,198,238,0) 55%),linear-gradient(150deg,#0B5F8C 0%,#0A3A5E 100%);box-shadow:0 22px 40px -24px rgba(8,60,96,.9)}
+.ttv-hero::after{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.ttv-hero .k{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:8px}
+.ttv-hero .k .pz{margin-left:auto;background:rgba(255,213,107,.18);color:#FFD56B;border-radius:99px;padding:3px 9px;letter-spacing:.04em}
+.ttv-hero .v{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.ttv-hero .v b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ttv-hero .v span{font-size:14px;font-weight:600;color:rgba(255,255,255,.8)}
+.ttv-hero .sub{font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
+.ttv-hero .sub b{color:#fff}
+.ttv-tl{position:relative;height:64px;margin-top:16px;z-index:1}
+.ttv-tl .tr{position:absolute;left:0;right:0;top:16px;height:30px;border-radius:10px;background:rgba(255,255,255,.1)}
+.ttv-tl .past{position:absolute;left:0;top:16px;height:30px;border-radius:10px 0 0 10px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px)}
+.ttv-tl .bk{position:absolute;top:16px;height:30px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 0 0 0 1.5px var(--c)}
+.ttv-tl .bk i{position:absolute;left:0;top:0;bottom:0;background:var(--c)}
+.ttv-tl .bk em{position:relative;display:grid;place-items:center;height:100%;font-style:normal;font-size:10.5px;font-weight:800;white-space:nowrap;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ttv-tl .hr{position:absolute;top:50px;font-size:10px;font-weight:700;color:rgba(255,255,255,.55);transform:translateX(-50%)}
+.ttv-tl .nw{position:absolute;top:8px;height:46px;width:2px;background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.ttv-tl .nw b{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#fff;color:#0A3A5E;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:99px;white-space:nowrap}
+.ttv-sec{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.ttv-sec b{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.ttv-sec button{font-size:13px;font-weight:800;color:#0A8FBF;display:inline-flex;align-items:center;gap:4px}
+.ttk{position:relative;display:block;width:100%;text-align:left;margin-top:10px;border-radius:20px;padding:14px 14px 14px 18px;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(11,37,64,.05),0 14px 28px -20px rgba(11,37,64,.35);overflow:hidden}
+.ttk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.ttk.off{background:rgba(255,255,255,.6)}.ttk.off::before{background:#C9D5DE}
+.ttk .r1{display:flex;align-items:center;gap:8px}
+.ttk .nm{font-size:16px;font-weight:800}
+.ttk .chip2{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;background:#EEF3F7;color:var(--ink-2)}
+.ttk .chip2.live{background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.ttk .chip2.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;animation:ttPulse 1.4s ease-in-out infinite}
+.ttk .chip2.done{background:#E3F6EA;color:#12A150}
+.ttk .tt-sw{margin-left:auto}
+.ttk .r2{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.ttk .tm{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.ttk .ml{margin-left:auto;font-size:15px;font-weight:800;color:var(--c)}
+.ttk.off .tm,.ttk.off .nm,.ttk.off .ml{color:#9AAAB8}
+.ttk .mt2{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:3px;display:flex;align-items:center;gap:6px}
+.ttk .mt2 svg{flex:none}
+.ttk .pg2{display:flex;align-items:center;gap:10px;margin-top:11px}
+.ttk .pg2 .b{flex:1;height:7px;border-radius:99px;background:#EAF0F4;overflow:hidden}
+.ttk .pg2 .b i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.ttk .pg2 small{font-size:11.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+.ttk .ed{position:absolute;right:14px;bottom:12px;color:var(--ink-3)}
+.ttv-tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ttv-tpl button{position:relative;text-align:left;border-radius:18px;padding:11px 10px 10px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(11,37,64,.05),0 10px 22px -18px rgba(11,37,64,.4)}
+.ttv-tpl .pv{display:block;position:relative;height:8px;border-radius:99px;background:#EAF0F4;margin-bottom:9px}
+.ttv-tpl .pv i{position:absolute;top:0;bottom:0;border-radius:99px}
+.ttv-tpl b{display:block;font-size:13.5px}.ttv-tpl small{display:block;font-size:11px;color:var(--ink-3);font-weight:600;line-height:1.3;margin-top:2px}
+.ttv-tpl .pp{position:absolute;top:-7px;right:8px;font-size:9px;font-weight:800;letter-spacing:.06em;color:#9A6B00;background:#FFE7A3;border-radius:99px;padding:2px 6px}
+@keyframes ttPulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Time target sheet: refined */
+.tt-sheet{padding:0!important;display:flex;flex-direction:column}
+.tte-body{overflow-y:auto;padding:22px 20px 8px;flex:1;min-height:0}
+.tte-foot{padding:12px 20px 18px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 28%);border-top:1px solid rgba(11,37,64,.06)}
+.tte-foot .btn{margin-top:0}
+.tte-foot .btn.g{height:44px}
+.tte-pv{margin-top:14px;border-radius:20px;padding:14px 14px 10px;background:linear-gradient(150deg,#0B5F8C 0%,#0A3A5E 100%);color:#fff;position:relative;overflow:hidden}
+.tte-pv .t1{display:flex;align-items:center;gap:8px}
+.tte-pv .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.tte-pv .nm{font-weight:800;font-size:15px}
+.tte-pv .am{margin-left:auto;font-weight:800;font-size:15px}
+.tte-pv .t2{font-size:12.5px;color:rgba(255,255,255,.75);margin-top:2px;padding-left:18px}
+.tte-pv .tl{position:relative;height:40px;margin-top:10px}
+.tte-pv .tl .tr{position:absolute;left:0;right:0;top:6px;height:18px;border-radius:7px;background:rgba(255,255,255,.1)}
+.tte-pv .tl .o{position:absolute;top:6px;height:18px;border-radius:6px;background:rgba(255,255,255,.22)}
+.tte-pv .tl .me{position:absolute;top:3px;height:24px;border-radius:7px;background:var(--c);box-shadow:0 0 0 2px #fff,0 6px 14px -4px rgba(0,0,0,.5)}
+.tte-pv .tl .me.bad{background:repeating-linear-gradient(-45deg,#E5584A 0 5px,#C2410C 5px 10px)}
+.tte-pv .tl .hr{position:absolute;top:28px;font-size:9.5px;font-weight:700;color:rgba(255,255,255,.55);transform:translateX(-50%)}
+.tte-sec{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:20px}
+.tte-sec a{font-size:12px;letter-spacing:0;text-transform:none;color:#0A8FBF;font-weight:800;cursor:pointer;margin-left:10px}
+.tte-nms{display:flex;gap:6px;overflow-x:auto;margin:8px -20px 0;padding:2px 20px 4px;scrollbar-width:none}
+.tte-nms::-webkit-scrollbar{display:none}
+.tte-nms button{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13.5px;white-space:nowrap}
+.tte-nms button.on{border-color:var(--c);background:var(--c);color:#fff}
+.tte-time{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-top:8px}
+.tte-tb{border:1.5px solid var(--line);border-radius:18px;padding:10px 6px 8px;background:#fff;text-align:center}
+.tte-tb .lb{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tte-tb .tv{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:3px;white-space:nowrap}
+.tte-tb .tv small{font-size:12px;font-weight:800;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.tte-tb .st{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.tte-tb .st button{width:38px;height:30px;border-radius:10px;background:#F1F6F9;display:grid;place-items:center;color:var(--ink-2)}
+.tte-dur{display:grid;justify-items:center;gap:3px;color:var(--ink-3);font-size:11px;font-weight:800}
+.tte-dur span{background:#EEF3F7;border-radius:99px;padding:3px 8px;color:var(--ink-2);white-space:nowrap}
+.tte-amt{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:6px}
+.tte-amt b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.tte-amt small{font-size:16px;font-weight:700;color:var(--ink-3)}
+.tte-q{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.tte-q button{height:36px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13.5px}
+.tte-q button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}
+.tte-pace{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;width:max-content;max-width:100%;padding:6px 12px;border-radius:99px;background:#EEF7FB;color:#075E7E;font-size:12.5px;font-weight:700}
+.tte-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.tte-days button{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px}
+.tte-days button.on{border-color:var(--c);background:var(--c);color:#fff}
+.tte-rem{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px 14px;border-radius:16px;background:#F5F9FB}
+.tte-rem b{font-size:14.5px;display:block}.tte-rem small{font-size:12px;color:var(--ink-3);font-weight:600}
 </style>
 </head>
 <body>
@@ -668,7 +1064,16 @@ const tagHint = () => S.model.startsWith('b2100') ? 'just below the label' : 'on
 const S = { platform: 'android', model: 'b2100-blue', appInstalled: true, orderMatch: true, consent: { age: false, terms: false }, cur: 'splash', stack: ['splash'], logs: [], lastTap: 0, sip: 0, weight: 72, activity: 'moderate' };
 Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, seq: 0 });
 const firstName = () => (S.name || 'Rahul').trim().split(' ')[0];
-const GOAL = 2870, SLOTS = 14, SIP = Math.round(GOAL / SLOTS / 10) * 10;
+Object.assign(S, { age: 29, gender: '', city: 'Ahmedabad', conds: [], wake: 420, firstSip: 480, homeAt: 1140, bed: 1320, interval: 60, goalAdj: 0, sipCustom: false });
+let GOAL = 2870, SLOTS = 14, SIP = 210;
+/* goal engine (PRD): weight × 35 ml (30 ml at 56+) + activity, kept between 1,800 and 4,000 ml */
+function recalc() { const base = S.weight * (S.age >= 56 ? 30 : 35) + ({ low: 0, moderate: 350, high: 700 })[S.activity];
+  GOAL = Math.max(1800, Math.min(4000, Math.round((base + S.goalAdj) / 10) * 10));
+  SLOTS = Math.max(1, Math.floor((S.bed - 60 - S.firstSip) / S.interval) + 1);
+  SIP = Math.max(50, Math.min(250, Math.round(GOAL / SLOTS / 10) * 10)); if (!S.sipCustom) S.sip = SIP; }
+const fmtT = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60, h12 = h % 12 || 12; return `${h12}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}`; };
+function rerender() { const v = $('#view'), y = v.scrollTop; v.classList.add('noanim'); render(); v.scrollTop = y; setTimeout(() => v.classList.remove('noanim'), 50); }
+function setQ(k, val) { S[k] = val; recalc(); rerender(); }
 S.sip = SIP; const taps = () => Math.ceil(GOAL / S.sip);
 const logged = () => S.logs.filter(l => !l.del).reduce((a, l) => a + l.ml, 0);
 
@@ -840,7 +1245,7 @@ def('claimed', { g: 'Flow A · First tap', t: 'Claimed + warranty', r: () => { c
   after: () => { setTimeout(() => { if (S.cur === 'claimed') { celebrate(); buzz(); } }, 550); },
   notes: ['Confetti and a buzz when the screen opens. The verified seal is shown earlier, on Bottle found.', 'The warranty shows as a small certificate: start and end dates, time used, owner, masked phone and the matched order. With no order, it starts today and the invoice is only asked for at claim time.', 'Claim and warranty happen together, right after the OTP: no extra step.', 'Free Premium starts here with no card: 6 months when the phone matches a boldstuff.in order, 3 months otherwise (Amazon), 1 month for a bottle passed on by someone else. Toggle "Phone matches an order" in the panel.', 'A passed-on bottle keeps its original warranty dates: the warranty belongs to the bottle.', 'Order details are used only when the phone matches a Shopify (or Amazon, when available) order. Otherwise a calm fallback, never a blocker. Toggle "Order found" in the panel.', 'Warranty: 1 year from the order or invoice date. The invoice is checked only when a claim is filed.'], refs: ['PRD decisions', 'ACC-03'] });
 
-def('consent', { g: 'Flow A · First tap', t: 'Consent + 18+', r: () => { const ok = S.consent.age && S.consent.terms;
+def('consent', { g: 'Flow A · First tap', t: 'Consent', r: () => { const ok = S.consent.terms;
   const orbs = [['user', '#7C3AED', 50, 6], ['pin', '#2563EB', 93, 80], ['drop', '#0A9CC7', 7, 80]].map(([n, c, x, y]) => `<span class="orb" style="left:${x}%;top:${y}%;color:${c}">${ic(n, 17)}</span>`).join('');
   return `${topBar('')}
   <div class="scr" style="padding-top:4px">
@@ -850,15 +1255,92 @@ def('consent', { g: 'Flow A · First tap', t: 'Consent + 18+', r: () => { const 
     <div class="h2 c mt8">Your data, plainly</div>
     <p class="sm c mt4">What we use, why, and nothing more.</p>
     <div class="list dlist mt12">${[['user', 'vi', 'Age, weight & activity', 'To suggest your daily goal', 'Goal'], ['pin', 'bl', 'Your city', 'Hot-day goal from the forecast', 'Weather'], ['drop', '', 'Your sips', 'Progress and reminders', 'Tracking']].map(([i, t, a, b, w]) => `<div class="li"><span class="tile ${t}">${ic(i, 19)}</span><div class="grow"><div class="t">${a}</div><div class="s">${b}</div></div><span class="why">${w}</span></div>`).join('')}</div>
-    <div class="mt16" style="display:grid;gap:8px">
-      <button class="ccard ${S.consent.age ? 'on' : ''}" onclick="toggleConsent(this,'age')"><span class="check ${S.consent.age ? 'on' : ''}">${ic('check', 16, 3)}</span><span class="tx">I'm 18 or older<small>Under 18? A parent or guardian must agree.</small></span></button>
-      <button class="ccard ${S.consent.terms ? 'on' : ''}" onclick="toggleConsent(this,'terms')"><span class="check ${S.consent.terms ? 'on' : ''}">${ic('check', 16, 3)}</span><span class="tx">I agree to the <a>Privacy Policy</a> and <a>Terms</a></span></button>
-      <button class="ccard ${S.consent.wa ? 'on' : ''}" onclick="toggleConsent(this,'wa')"><span class="check ${S.consent.wa ? 'on' : ''}">${ic('check', 16, 3)}</span><span class="tx">Send me offers on WhatsApp<small>Optional. Turn it off any time.</small></span></button>
+    <div class="mt12" style="display:grid;gap:8px">
+      <button class="ccard mini ${S.consent.terms ? 'on' : ''}" onclick="toggleConsent(this,'terms')"><span class="check ${S.consent.terms ? 'on' : ''}">${ic('check', 13, 3.2)}</span><span class="tx">I agree to the <a>Privacy Policy</a> and <a>Terms</a></span></button>
     </div>
-    <button class="btn p mt12" id="cgo" ${ok ? '' : 'disabled'} onclick="go('ready')">${ok ? 'Agree & continue' : 'Tick the first two to continue'}</button>
+    <button class="btn p mt12" id="cgo" ${ok ? '' : 'disabled'} onclick="go('ready')">${ok ? 'Agree & continue' : 'Tick the box to continue'}</button>
     <p class="xs c mt8">General wellness guidance, not medical advice.</p>
   </div>`; },
-  notes: ['One simple DPDP-friendly screen: plain notice of what is collected and why, a clear "never sold" promise with export/delete rights, then two separate consents (18+ and Privacy/Terms) (R-08, R-09).', 'Ticking a box updates in place (no page reload); the button wakes up only when the two required boxes are ticked.', 'The WhatsApp offers tick is optional, separate and never pre-ticked: marketing needs its own consent under the DPDP Act.', 'Next in the full app: profile, routine and goal plan. Skipped here to keep this prototype on the tag flow.'], refs: ['R-08', 'R-09', 'LEG-02'] });
+  notes: ['One simple DPDP-friendly screen: plain notice of what is collected and why, a clear "never sold" promise with export/delete rights, then one consent: Privacy Policy and Terms (R-09).', 'The 18+ tick and the WhatsApp offers tick were removed from this screen.', 'Ticking the box updates in place (no page reload); the button wakes up only when it is ticked.', 'Next: "About you" and "Your day", which set the daily goal.'], refs: ['R-08', 'R-09', 'LEG-02'] });
+
+def('about', { g: 'Flow A · First tap', t: 'About you', r: () => { const hc = S.conds.some(c => c !== 'None');
+  return `${topBar('')}
+  <div class="scr" style="padding-top:4px">
+    <div class="steps" style="padding:0;max-width:120px"><i class="on"></i><i></i></div>
+    <div class="h1 mt12" style="font-size:28px">A bit about <span class="grad">you</span></div>
+    <p class="sm mt4">Six quick taps. Used only to set your daily water goal.</p>
+    <div class="qcard">
+      <div class="qct">Age</div>
+      <div class="agerow"><button onclick="setQ('age',Math.max(18,S.age-1))" aria-label="Younger">${ic('minus', 20, 2.6)}</button><b>${S.age}<small>years</small></b><button onclick="setQ('age',Math.min(90,S.age+1))" aria-label="Older">${ic('plus', 20, 2.6)}</button></div>
+      <div class="qdiv"></div>
+      <div class="qct">Gender</div>
+      <div class="ggrid">${['Female', 'Male', 'Other', 'Prefer not to say'].map(g => `<button class="qchip ${S.gender === g ? 'on' : ''}" onclick="setQ('gender','${g}')">${g}</button>`).join('')}</div>
+    </div>
+    <div class="qcard">
+      <div class="qct">Weight <small>drag the marker</small></div>
+      <div class="wbig"><span id="wv">${S.weight}</span><small>kg</small></div>
+      <div class="ruler"><input type="range" min="35" max="140" value="${S.weight}" oninput="S.weight=+this.value;recalc();document.getElementById('wv').textContent=S.weight;document.getElementById('gprev').textContent=GOAL.toLocaleString('en-IN')" aria-label="Weight in kg"></div>
+      <div class="rlab"><span>35</span><span>70</span><span>105</span><span>140</span></div>
+      <div class="wnudge"><button onclick="setQ('weight',Math.max(35,S.weight-1))" aria-label="Lighter">− 1 kg</button><button onclick="setQ('weight',Math.min(140,S.weight+1))" aria-label="Heavier">+ 1 kg</button></div>
+    </div>
+    <div class="qcard">
+      <div class="qct">How active are you?</div>
+      <div class="agrid">${[['low', '🪑', 'Mostly sitting', 'Desk job, little exercise', 'Base goal'], ['moderate', '🚶', 'Somewhat active', 'Exercise 2 to 3 times a week', '+350 ml'], ['high', '🏋️', 'Very active', 'Daily workouts or physical work', '+700 ml']].map(([k, e, t, d, x]) => `<button class="atile ${S.activity === k ? 'on' : ''}" onclick="setQ('activity','${k}')"><span class="e">${e}</span><b>${t}</b><small>${d}</small><i>${x}</i></button>`).join('')}</div>
+    </div>
+    <div class="qcard">
+      <div class="qct">City <small>for hot-day goals</small></div>
+      <div class="input mt8" style="background:#F6FAFC">${ic('pin', 18)}<input id="cityIn" value="${S.city}" oninput="S.city=this.value"><a style="color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap" onclick="S.city='Ahmedabad';document.getElementById('cityIn').value='Ahmedabad';toast('Location found','Ahmedabad, Gujarat','pin')">Use location</a></div>
+      <div class="qdiv"></div>
+      <div class="qct">Any health conditions? <small>optional</small></div>
+      <div class="cgrid">${['Kidney', 'Heart', 'Pregnancy', 'Other', 'None'].map(c => `<button class="qchip ${S.conds.includes(c) ? 'on' : ''}" onclick="toggleCond('${c}')">${c}</button>`).join('')}</div>
+      ${hc ? `<div class="note warn mt12">${ic('info', 18)}<span>Please check your daily water amount with your doctor. We won't raise your goal on hot days.</span></div>` : ''}
+    </div>
+    <div class="qbar"><div class="g"><small>Your goal</small><b id="gprev">${GOAL.toLocaleString('en-IN')}</b> <span>ml</span></div><button class="btn p" onclick="go('day')">Continue</button></div>
+  </div>`; },
+  notes: ['Asked once, right after consent, for every new user (with or without a bottle). A returning user ("Welcome back") is not asked again.', 'Collects age, gender, weight, activity, city and optional health conditions, grouped into four cards. Taps and one drag, with no typing except the city.', 'Weight is a ruler with a draggable marker and a large number. Activity is three picture tiles that show what each adds to the goal.', 'The bar at the bottom stays in view while scrolling: it shows the goal updating live, next to Continue.', 'The goal preview updates live: weight × 35 ml (30 ml at 56 or older) plus 0, 350 or 700 ml for activity, kept between 1,800 and 4,000 ml.', 'Gender does not change the goal in the current formula. A health condition shows the doctor note and switches off the hot-day increase (GOAL-04).'], refs: ['SRS 5.3', 'GOAL-01', 'GOAL-04'] });
+function toggleCond(c) { if (c === 'None') S.conds = S.conds.includes('None') ? [] : ['None']; else { S.conds = S.conds.filter(x => x !== 'None'); S.conds.includes(c) ? S.conds.splice(S.conds.indexOf(c), 1) : S.conds.push(c); } rerender(); }
+
+const dayQ = (label, key, opts) => `<div class="qh">${label}</div><div class="qchips">${opts.map(v => `<button class="qchip ${S[key] === v ? 'on' : ''}" onclick="setQ('${key}',${v})">${key === 'interval' ? (v < 120 ? v + ' min' : '2 hours') : fmtT(v)}</button>`).join('')}</div>`;
+def('day', { g: 'Flow A · First tap', t: 'Your day', r: () => { const last = S.firstSip + (SLOTS - 1) * S.interval, big = GOAL / SLOTS > 250, hc = S.conds.some(c => c !== 'None');
+  return `${topBar('')}
+  <div class="scr" style="padding-top:8px">
+    <div class="lbl">Step 2 of 2</div>
+    <div class="h2 mt4">Roughly, how does your day go?</div>
+    <p class="sm mt4">Ballpark is fine. You can change it any time.</p>
+    ${dayQ('When do you usually wake up?', 'wake', [300, 360, 420, 480, 540])}
+    ${dayQ('First sip from your bottle?', 'firstSip', [420, 480, 540, 600])}
+    ${dayQ('When do you usually get home?', 'homeAt', [1020, 1080, 1140, 1200, 1260])}
+    ${dayQ('When do you usually go to sleep?', 'bed', [1260, 1320, 1380, 1440])}
+    ${dayQ('How often do you want to sip?', 'interval', [30, 45, 60, 90, 120])}
+    <div class="goalcard mt24">
+      <div class="gl">Your daily goal</div>
+      <div class="gv">${GOAL.toLocaleString('en-IN')}<small>ml</small></div>
+      <div class="gs"><b>${SLOTS} sips of ${SIP} ml</b>, from ${fmtT(S.firstSip)} to ${fmtT(last)}. The last one is an hour before bed.</div>
+      <div class="gadj"><button onclick="S.goalAdj-=100;recalc();rerender()" ${GOAL <= 1800 ? 'disabled style="opacity:.4"' : ''}>− 100 ml</button><button onclick="S.goalAdj+=100;recalc();rerender()" ${GOAL >= 4000 ? 'disabled style="opacity:.4"' : ''}>+ 100 ml</button></div>
+    </div>
+    ${big ? `<div class="note warn mt12">${ic('info', 18)}<span>One sip is 250 ml at most, so ${SLOTS} sips won't reach this goal. Choose a shorter gap between sips.</span></div>` : ''}
+    ${hc ? `<div class="note warn mt12">${ic('info', 18)}<span>You listed a health condition. Please confirm this amount with your doctor.</span></div>` : ''}
+    <button class="btn p mt16" onclick="finishSetup()">Looks good</button>
+  </div>`; },
+  notes: ['Five quick questions about the day: wake-up, first sip, getting home, bedtime and how often to sip.', 'The blue card is live: it shows the daily goal, how many sips that is, the sip size, and when the first and last sips fall. The last sip is always an hour before bed.', 'The user can nudge the goal by 100 ml either way, within 1,800 to 4,000 ml (GOAL-03).', 'These answers set the real numbers used on the next screens and on Home. A bottle user continues to "How tapping works"; a user with no bottle goes straight to Home.'], refs: ['SRS 5.3', 'SCH-01', 'SCH-03', 'GOAL-03'] });
+const baseGoal = () => Math.max(1800, Math.min(4000, Math.round((S.weight * (S.age >= 56 ? 30 : 35) + ({ low: 0, moderate: 350, high: 700 })[S.activity]) / 10) * 10));
+function goalSheet() { S.gv = GOAL; const hc = S.conds.some(c => c !== 'None');
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet sipsheet gsheet"><div class="grab"></div>
+    <div class="h2 c">Daily water goal</div><p class="sm c mt4">Suggested for you: <b>${baseGoal().toLocaleString('en-IN')} ml</b>, from your weight and activity.</p>
+    <div class="gnum mt16"><span id="gnv"></span><small>ml</small></div><div class="xs c mt8" id="gsub"></div>
+    <div class="chips mt16" id="gchips">${[[-250, 'Lighter'], [0, 'Suggested'], [250, 'More'], [500, 'Much more']].map(([d, l]) => { const v = Math.max(1800, Math.min(4000, baseGoal() + d)); return `<button class="chip" data-v="${v}" onclick="setGoalV(${v})">${(v / 1000).toFixed(2).replace(/0$/, '')} L<small>${l}</small></button>`; }).join('')}</div>
+    <div class="slide mt16"><button onclick="setGoalV(S.gv-50)" aria-label="Less">${ic('minus', 18)}</button><input id="grange" type="range" min="1800" max="4000" step="10" oninput="setGoalV(+this.value)" aria-label="Goal in ml"><button onclick="setGoalV(S.gv+50)" aria-label="More">${ic('plus', 18)}</button></div>
+    ${hc ? `<div class="note warn mt12">${ic('info', 18)}<span>You listed a health condition. Please confirm this amount with your doctor.</span></div>` : ''}
+    <button class="btn p mt16" id="ggo" onclick="saveGoal()"></button>
+  </div>`; setGoalV(GOAL); }
+function setGoalV(v) { v = Math.max(1800, Math.min(4000, Math.round(v / 10) * 10)); S.gv = v; const n = $('#gnv'); if (!n) return; n.textContent = v.toLocaleString('en-IN');
+  const r = $('#grange'); r.value = v; r.style.setProperty('--p', ((v - 1800) / 2200 * 100) + '%');
+  document.querySelectorAll('#gchips .chip').forEach(c => c.classList.toggle('on', +c.dataset.v === v));
+  const sz = S.sipCustom ? S.sip : Math.max(50, Math.min(250, Math.round(v / SLOTS / 10) * 10)), d = v - baseGoal();
+  $('#gsub').innerHTML = `About <b>${Math.ceil(v / sz)} sips of ${sz} ml</b>${d ? ` · ${d > 0 ? '+' : '−'}${Math.abs(d)} ml vs suggested` : ' · suggested for you'}`;
+  $('#ggo').innerHTML = `${ic('check', 18, 2.6)} Save · ${(v / 1000).toFixed(2).replace(/0$/, '')} L a day`; }
+function saveGoal() { const v = S.gv; S.goalAdj = v - (S.weight * (S.age >= 56 ? 30 : 35) + ({ low: 0, moderate: 350, high: 700 })[S.activity]); recalc(); closeLayer(); render(); toast('Goal saved', `${GOAL.toLocaleString('en-IN')} ml a day · ${S.sip} ml per tap`, 'drop'); }
+function finishSetup() { recalc(); goRaw(S.hasBottle ? 'ready' : 'home'); }
 
 const miniHome = () => `<div class="mhome"><span class="g">Good afternoon,<b>${firstName()}</b></span><span class="pl">PREMIUM</span>
   <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="none" stroke="rgba(11,37,64,.08)" stroke-width="3"/><circle class="pr" cx="32" cy="32" r="29" fill="none" stroke="#12B4E0" stroke-width="3" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg><div class="wt"><i></i></div><img src="${BOTTLES[S.model]}" alt=""></div>
@@ -881,12 +1363,12 @@ def('ready', { g: 'Flow B · Daily sip', t: 'How tapping works', r: () => `
   notes: ['Teaches the daily habit in one screen before the user lands on Home.', 'The phone in the loop shows a small copy of the real Home screen. When it touches the NFC mark, the ring and water move up, the number changes from 0 to the sip size, and the "+ml logged" message slides up.', 'The phone taps the NFC mark on the front of the bottle, the same spot as on the scan screen.', 'Sets honest expectations: two taps from outside the app on iPhone and Android 17+ (PRD R&D findings 2 and 5).'], refs: ['PRD Flow B', 'NFC-11'] });
 
 function ringSVG() { const r = 143, c = 2 * Math.PI * r, p = Math.min(1, logged() / GOAL); return `<svg viewBox="0 0 300 300"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22E1FF"/><stop offset="1" stop-color="#0A8FBF"/></linearGradient></defs><circle cx="150" cy="150" r="${r}" fill="none" stroke="rgba(11,37,64,.07)" stroke-width="7"/><circle id="rfg" cx="150" cy="150" r="${r}" fill="none" stroke="url(#rg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - p)}" transform="rotate(-90 150 150)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)"/></svg>`; }
-const sipsN = () => S.logs.filter(l => !l.del).length;
+const sipsN = () => S.logs.filter(l => !l.del && l.src !== 'adjust').length;
 def('home', { g: 'Flow B · Daily sip', t: 'Home: tap to log', r: () => `
   <div class="scr" style="padding-top:58px">
     <div class="row"><div class="grow"><div class="sm">Good afternoon,</div><div class="h2">${firstName()}</div></div><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem" onclick="go('premium')">${ic('star', 12)} ${S.paid ? 'Premium' : 'Premium · free'}</button>${S.hasBottle ? `<button class="pill acc" onclick="go('warranty')">${ic('shield', 13)} Warranty on</button>` : `<button class="pill acc" onclick="shopOpen('A bottle adds tap-to-log and 6 months Premium')">${ic('cart', 13)} Get a bottle</button>`}</span></div>
     <div class="ringwrap mt8" id="ringw">${ringSVG()}${globe(250, logged() / GOAL, 165)}</div>
-    <div class="c mt12"><span class="big" id="lv">${logged().toLocaleString('en-IN')}</span><span class="sm"> / ${GOAL.toLocaleString('en-IN')} ml</span></div>
+    <div class="c mt12"><span class="big" id="lv">${logged().toLocaleString('en-IN')}</span><button class="goaled" onclick="goalSheet()" aria-label="Change daily goal"> / ${GOAL.toLocaleString('en-IN')} ml ${ic('edit', 13)}</button></div>
     <div class="stats mt16"><div><b id="st1">${sipsN()}/${taps()}</b><small>Sips today</small></div><div><b id="st2">${(Math.max(0, GOAL - logged()) / 1000).toFixed(1)} L</b><small>Left to go</small></div><button onclick="sipSheet('tap')"><span class="ed">${ic('edit', 14)}</span><b>${S.sip} ml</b><small>Per tap · edit</small></button></div>
     <button class="btn p mt16" onclick="tapLog('open')">${ic('nfc')} ${S.hasBottle ? 'Tap bottle to log' : 'Tap a Boldstuff bottle'}</button>
     <button class="btn s mt8" onclick="sipSheet('add')">${ic('plus')} Add water by hand</button>
@@ -894,8 +1376,8 @@ def('home', { g: 'Flow B · Daily sip', t: 'Home: tap to log', r: () => `
     <div class="list mt16" id="logl">${logList()}</div>
   </div>`,
   after: () => runGlobes(),
-  notes: ['The real bottle stands in a live water globe that fills toward today\'s goal. Each sip makes the water rise and slosh, the number counts up and "+210 ml" floats off.', 'App open: Android reads instantly; iPhone shows "Ready to Scan" first (one-step read).', 'Signed in already, so a tap just logs a sip: no mobile number, no OTP.', 'Everything is live: the Premium and Warranty badges open their screens, and each logged sip can be removed (with Undo).', 'With no bottle linked, Home shows the placeholder bottle and a tap on any bottle is routed by the server like a first tap.', 'Sip size is the user\'s choice and is kept per bottle: tap the "Per tap" tile. Suggested size = goal ÷ 14 sips. A tap always adds the chosen size.', 'Add by hand lets them pick any amount (a glass, a cup) with the same glass picker.', 'Tap again within 45 s → "Already logged". Try it.', 'One sip is 50 to 250 ml. Rolling limits: over 500 ml in 10 min is saved without points; over 750 ml in 30 min shows a gentle note; over 1 litre in an hour or 2 litres in 3 hours shows a caution.', 'App closed: use "Tap bottle (app closed)" in the panel.'], refs: ['PRD Flow B', 'NFC-12', 'LOG-02/03 (changed)'] });
-function logList(fresh) { const L = S.logs.filter(l => !l.del).slice().reverse(); return L.length ? L.map((l, i) => `<div class="li ${fresh && i === 0 ? 'new' : ''}"><span class="tile">${ic(l.src === 'manual' ? 'plus' : 'nfc', 18)}</span><div class="grow"><div class="t">${l.ml} ml</div><div class="s">${l.t} · ${l.src === 'manual' ? 'Added by hand' : 'Bottle tap'}</div></div><button class="ib" style="color:var(--ink-3)" aria-label="Remove this sip" onclick="delSip(${l.id})">${ic('x', 16)}</button></div>`).join('') : `<div class="li"><div class="grow sm">No sips yet. Drink, then tap your bottle.</div></div>`; }
+  notes: ['The real bottle stands in a live water globe that fills toward today\'s goal. Each sip makes the water rise and slosh, the number counts up and "+210 ml" floats off.', 'App open: Android reads instantly; iPhone shows "Ready to Scan" first (one-step read).', 'Signed in already, so a tap just logs a sip: no mobile number, no OTP.', 'The daily goal can be changed here: tap the goal next to today\'s total. The sheet shows the suggested goal, quick picks and a slider (1,800 to 4,000 ml). The sip size follows the new goal unless the user set their own.', 'Everything is live: the Premium and Warranty badges open their screens, and each logged sip can be removed (with Undo).', 'With no bottle linked, Home shows the placeholder bottle and a tap on any bottle is routed by the server like a first tap.', 'Sip size is the user\'s choice and is kept per bottle: tap the "Per tap" tile. Suggested size = goal ÷ 14 sips. A tap always adds the chosen size.', 'Add by hand lets them pick any amount (a glass, a cup) with the same glass picker.', 'Two sips back to back are logged. A third tap within 45 s of the second shows a live counter until the next sip can be logged. Try it: tap three times.', 'One sip is 50 to 250 ml. Rolling limits: over 500 ml in 10 min is saved without points; over 750 ml in 30 min shows a gentle note; over 1 litre in an hour or 2 litres in 3 hours shows a caution.', 'App closed: use "Tap bottle (app closed)" in the panel.'], refs: ['PRD Flow B', 'NFC-12', 'LOG-02/03 (changed)'] });
+function logList(fresh) { const L = S.logs.filter(l => !l.del).slice().reverse(); return L.length ? L.map((l, i) => `<div class="li ${fresh && i === 0 ? 'new' : ''}"><span class="tile">${ic(l.src === 'manual' ? 'plus' : l.src === 'adjust' ? 'drop' : 'nfc', 18)}</span><div class="grow"><div class="t">${l.ml > 0 && l.src === 'adjust' ? '+' : ''}${l.ml} ml</div><div class="s">${l.t} · ${l.src === 'manual' ? 'Added by hand' : l.src === 'adjust' ? 'Corrected at refill' : 'Bottle tap'}</div></div><button class="ib" style="color:var(--ink-3)" aria-label="Remove this sip" onclick="delSip(${l.id})">${ic('x', 16)}</button></div>`).join('') : `<div class="li"><div class="grow sm">No sips yet. Drink, then tap your bottle.</div></div>`; }
 
 /* ---------- live water globe ---------- */
 const globe = (size, frac, bh, spot = '') => `<div class="globe" data-level="${frac}" style="--s:${size}px"><canvas class="gb"></canvas>${bottle(S.cur === 'home' && !S.hasBottle ? 'generic' : S.model, bh, false, spot)}<canvas class="gf"></canvas></div>`;
@@ -935,7 +1417,447 @@ function drawGlobe(el, t, dt) {
   line(xf, .4, 4); xf.strokeStyle = 'rgba(255,255,255,.22)'; xf.lineWidth = 5; xf.stroke();
   xb.restore(); xf.restore();
 }
-function countUp(el, from, to) { const t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e).toLocaleString('en-IN'); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+function countUp(el, from, to) { const t0 = performance.now(); const step = now => { const p = Math.max(0, Math.min(1, (now - t0) / 650)), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e).toLocaleString('en-IN'); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+
+/* ---------- HOME B: water left in the bottle (estimate) ---------- */
+S.fill = {};
+const capMl = () => MODELS[S.model][2];
+const fillRec = () => S.fill[S.model] || (S.fill[S.model] = { ts: 0, to: capMl(), bonus: 0, short: false });
+const sinceFill = () => { const R = fillRec(); return S.logs.filter(l => !l.del && l.src === 'nfc' && (l.bm || S.model) === S.model && l.ts > R.ts); };
+const rawLeft = () => { const R = fillRec(); return R.to + R.bonus - sinceFill().reduce((a, l) => a + l.ml, 0); };
+const leftMl = () => Math.max(0, Math.min(capMl(), rawLeft()));
+const fmtL = ml => ml >= 1000 ? `${(ml / 1000).toFixed(2).replace(/0$/, '')}<small>L</small>` : `${Math.round(ml / 10) * 10}<small>ml</small>`;
+const lvState = () => { const r = rawLeft(); return r <= 0 ? 'empty' : r < S.sip * 2 ? 'low' : 'ok'; };
+const canRefill = () => lvState() !== 'ok';
+const rfBtn = () => canRefill() ? `<button class="rfbtn" id="rfbtn" onclick="refillSheet()">${ic('undo', 15, 2.4)} Refill</button>` : `<button class="rfbtn off" id="rfbtn" aria-disabled="true" onclick="toast('Refill opens soon', 'It unlocks when about 1 sip is left.', 'drop')">${ic('undo', 15, 2.4)} Refill</button>`;
+function lvCard() {
+  const st = lvState(), n = sinceFill().length;
+  if (st === 'empty') return `<div class="lvcard mt12">
+    <span class="tile">${ic('drop', 20)}</span><div class="grow"><b>Is your bottle empty?</b><p>${n} sips of about ${S.sip} ml should have used it up. Sips vary, so tell us. Your taps keep counting either way.</p>
+    <div class="bt"><button class="pr" onclick="refillSheet()">I refilled it</button><button onclick="stillHasWater()">Still has water</button></div></div></div>`;
+  if (st === 'low') return `<div class="lvcard soft mt12">
+    <span class="tile">${ic('drop', 20)}</span><div class="grow"><b>About one sip left</b><p>Refill when you are near water. Tap "Refill" after, so we can keep count.</p></div></div>`;
+  return fillRec().short ? `<div class="note acc mt12">${ic('info', 18)}<span>Thanks. At your next refill we will check how big your sips really are.</span></div>` : '';
+}
+def('home2', { g: 'Home', t: 'Home B: water in bottle', r: () => { const L = leftMl(), sp = Math.floor(L / S.sip), st = lvState(); return `
+  <div class="scr" style="padding-top:58px">
+    <div class="row"><div class="grow"><div class="sm">Good afternoon,</div><div class="h2">${firstName()}</div></div><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem" onclick="go('premium')">${ic('star', 12)} ${S.paid ? 'Premium' : 'Premium · free'}</button>${S.hasBottle ? `<button class="pill acc" onclick="go('warranty')">${ic('shield', 13)} Warranty on</button>` : `<button class="pill acc" onclick="shopOpen('A bottle adds tap-to-log and 6 months Premium')">${ic('cart', 13)} Get a bottle</button>`}</span></div>
+    <div class="lvhero" id="ringw">
+      <div class="lvstage" id="lvstage"><span class="bottle xb" style="--m:url(${BOTTLES[S.model]})"><img src="${BOTTLES[S.model]}" alt="${mName(S.model)}"><canvas class="xw"></canvas></span><div class="lvscale" id="lvscale"></div></div>
+      <div class="lvinfo">
+        <div class="lbl">In your bottle</div>
+        <div class="lvbig" id="lvl">${st === 'empty' ? '0<small>ml</small>' : fmtL(L)}</div>
+        <div class="xs" id="lvsub">${st === 'empty' ? 'Probably empty' : `About ${sp} sip${sp === 1 ? '' : 's'} left`}<br>of ${MODELS[S.model][0]}</div>
+        <span class="pill ${st === 'ok' ? 'acc' : 'warn'}" id="lvpill">${ic('drop', 12)} ${st === 'ok' ? 'Estimate' : st === 'low' ? 'Running low' : 'Refill?'}</span>
+        ${rfBtn()}
+      </div>
+    </div>
+    <div class="c mt12"><span class="big" id="lv">${logged().toLocaleString('en-IN')}</span><button class="goaled" onclick="goalSheet()" aria-label="Change daily goal"> / ${GOAL.toLocaleString('en-IN')} ml ${ic('edit', 13)}</button></div>
+    <div class="gbar"><i id="gbar" style="width:${Math.min(100, logged() / GOAL * 100)}%"></i></div>
+    <div id="lvcard">${lvCard()}</div>
+    <div class="stats mt16"><div><b id="st1">${sipsN()}/${taps()}</b><small>Sips today</small></div><div><b id="st2">${(Math.max(0, GOAL - logged()) / 1000).toFixed(1)} L</b><small>Left to go</small></div><button onclick="sipSheet('tap')"><span class="ed">${ic('edit', 14)}</span><b>${S.sip} ml</b><small>Per tap · edit</small></button></div>
+    <button class="btn p mt16" onclick="tapLog('open')">${ic('nfc')} Tap bottle to log</button>
+    <button class="btn s mt8" onclick="sipSheet('add')">${ic('plus')} Add water by hand</button>
+    <button class="card row mt12" style="width:100%;text-align:left" onclick="S.mf.i=0;go('myth')"><span class="tile" style="background:linear-gradient(135deg,#1FB9E4,#0B7FB0);color:#fff">${ic('info', 20)}</span><div class="grow"><div class="lbl">Today's Myth or Fact</div><div class="h3 mt4" style="font-size:15px">${MF[0].q}</div></div>${ic('back', 18).replace('<svg', '<svg style="transform:rotate(180deg);flex:none"')}</button>
+    <div class="list mt16" id="logl">${logList()}</div>
+  </div>`; },
+  after: () => runXray(),
+  notes: ['Another version of Home. The bottle starts full and the water inside drops by one sip size each time the bottle is tapped. The number on the right is an estimate, and the screen says so.', 'Water added by hand does not come out of the bottle: it may be from a glass.', 'The app never blocks. When the estimate reaches zero it asks once: "I refilled it" or "Still has water". Taps keep logging whatever the answer.', '"Still has water" keeps the bottle at about two sips and notes that this person\'s sips are smaller than set.', 'Refill asks one question: how much was left before refilling (Empty / A little / About half / Most of it), pre-picked from our estimate. From that we know how much was really drunk since the last refill.', 'If the taps and the bottle disagree, the app offers to correct today\'s total and to change the sip size (for example "your sips are about 170 ml, not 210"). The person decides; nothing changes on its own.', 'Each bottle keeps its own level, sized from its model (1.7 L to 4.0 L).', 'Try it: Simulate → "Bottle level: 4 sips" (skips the 45-second pause), then tap Refill.'],
+  refs: ['Home', 'Refill', 'Sip size'],
+});
+/* ---------- Home C: playful cartoon version of Home B (same data and rules) ---------- */
+const KTOP = f => 204 - Math.max(0, Math.min(1, f)) * 142;
+const kidMsg = st => st === 'empty' ? 'Uh-oh, I\'m empty! Refill me?' : st === 'low' ? 'Psst... just 1 sip left!' : leftMl() >= capMl() * .95 ? 'I\'m full! Let\'s go!' : 'Glug glug! Keep sipping!';
+function kidBottle(st, f) {
+  const body = 'M22 92a34 34 0 0 1 34-34h48a34 34 0 0 1 34 34v88a28 28 0 0 1-28 28H50a28 28 0 0 1-28-28z';
+  const wv = (y, c, cls) => `<path class="kwv ${cls}" d="M-80 ${y} q20 -9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V240 H-80z" fill="${c}"/>`;
+  const bub = [[50, 0], [80, 1.1], [104, .5], [66, 1.9]].map(([x, d]) => `<circle class="kbub" cx="${x}" cy="58" r="3.2" fill="none" stroke="#fff" stroke-width="2" style="animation-delay:${d}s"/>`).join('');
+  const ticks = [[1, 'Full'], [.5, '½'], [0, 'Empty']].map(([v, l]) => `<path d="M144 ${KTOP(v)}h8" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/><text x="155" y="${KTOP(v) + 4}" font-family="Fredoka" font-weight="600" font-size="11" fill="#1B2A4A">${l}</text>`).join('') + [.75, .25].map(v => `<path d="M144 ${KTOP(v)}h5" stroke="#1B2A4A" stroke-width="2" stroke-linecap="round" opacity=".55"/>`).join('');
+  return `<svg class="kbot" id="kbot" data-st="${st}" viewBox="0 0 190 224" aria-label="Your bottle, ${kidMsg(st)}">
+    <defs><clipPath id="kclip"><path d="${body}"/></clipPath></defs>
+    <ellipse cx="80" cy="216" rx="52" ry="6" fill="rgba(27,42,74,.15)"/>
+    <path d="M58 30C58 -4 102 -4 102 30" fill="none" stroke="#1B2A4A" stroke-width="11" stroke-linecap="round"/><path d="M58 30C58 -4 102 -4 102 30" fill="none" stroke="#FF8A65" stroke-width="5" stroke-linecap="round"/>
+    <rect x="52" y="24" width="56" height="26" rx="10" fill="#FF8A65" stroke="#1B2A4A" stroke-width="3.5"/><path d="M62 31h10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <rect x="46" y="46" width="68" height="16" rx="6" fill="#fff" stroke="#1B2A4A" stroke-width="3.5"/>
+    <path d="${body}" fill="#F2FBFF"/>
+    <g clip-path="url(#kclip)"><g id="kw" style="transform:translateY(${KTOP(f)}px)">${wv(4, '#9BE8FA', 'b')}${wv(7, '#3DCFF2', '')}<rect x="0" y="40" width="160" height="200" fill="#22B8E3" opacity=".35"/>${bub}</g></g>
+    <path d="${body}" fill="none" stroke="#1B2A4A" stroke-width="4"/>
+    <path d="M36 98v60" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/><path d="M36 170v6" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+    ${ticks}
+    <ellipse cx="54" cy="150" rx="8" ry="5" fill="#FF8FAB" opacity=".75"/><ellipse cx="106" cy="150" rx="8" ry="5" fill="#FF8FAB" opacity=".75"/>
+    <g class="br"><path d="M55 121l14-6M105 121l-14-6" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="keye"><circle cx="66" cy="132" r="10" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><circle cx="68" cy="134" r="5" fill="#1B2A4A"/><circle cx="70" cy="131.5" r="1.8" fill="#fff"/></g>
+    <g class="keye"><circle cx="94" cy="132" r="10" fill="#fff" stroke="#1B2A4A" stroke-width="3"/><circle cx="96" cy="134" r="5" fill="#1B2A4A"/><circle cx="98" cy="131.5" r="1.8" fill="#fff"/></g>
+    <g class="m ok"><path d="M68 150q12 16 24 0z" fill="#1B2A4A" stroke="#1B2A4A" stroke-width="3" stroke-linejoin="round"/><path d="M74 157q6 4 12 0" fill="none" stroke="#FF6F91" stroke-width="3.5" stroke-linecap="round"/></g>
+    <g class="m low"><ellipse cx="80" cy="155" rx="5" ry="6" fill="#1B2A4A"/></g>
+    <g class="m empty"><path d="M68 158q6 -7 12 0t12 0" fill="none" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><path d="M82 158q3 9 8 2" fill="#FF6F91" stroke="#1B2A4A" stroke-width="2"/></g>
+    <g class="sw"><path d="M121 104c-3 5-5 8-5 10a5 5 0 0 0 10 0c0-2-2-5-5-10z" fill="#9BE8FA" stroke="#1B2A4A" stroke-width="2"/></g>
+  </svg>`;
+}
+def('home3', { g: 'Home', t: 'Home C: playful', r: () => { const L = leftMl(), sp = Math.floor(L / S.sip), st = lvState(), star = (x, y, s, d) => `<svg class="st" style="left:${x};top:${y};animation-delay:${d}s" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2l2.6 6.6L21 11l-6.4 2.4L12 20l-2.6-6.6L3 11l6.4-2.4z" fill="currentColor" stroke="#1B2A4A" stroke-width="1.5" stroke-linejoin="round"/></svg>`; return `
+  <div class="scr kid" style="padding-top:58px">
+    <div class="khd"><div class="grow"><div class="khi">Good afternoon,</div><div class="kname">Hey ${firstName()}! <svg width="28" height="28" viewBox="0 0 28 28"><path d="M9 25c-4-3-6-8-4-11l3 2-3-8a2 2 0 0 1 4-1l3 7-1-9a2 2 0 0 1 4 0l1 8 1-7a2 2 0 0 1 4 1l-1 9 2-4a2 2 0 0 1 4 2l-3 8c-2 4-8 6-14 3z" fill="#FFD0A8" stroke="#1B2A4A" stroke-width="2" stroke-linejoin="round"/></svg></div></div>
+      <span style="display:grid;gap:7px;justify-items:end"><button class="pill prem" onclick="go('premium')">${ic('star', 12)} ${S.paid ? 'Premium' : 'Premium · free'}</button>${S.hasBottle ? `<button class="pill acc" onclick="go('warranty')">${ic('shield', 13)} Warranty on</button>` : `<button class="pill acc" onclick="shopOpen('A bottle adds tap-to-log and 6 months Premium')">${ic('cart', 13)} Get a bottle</button>`}</span></div>
+    <div class="khero" id="ringw">
+      <span class="cl" style="width:60px;height:18px;left:18px;top:22px"></span><span class="cl" style="width:46px;height:14px;right:22px;top:12px;animation-delay:-4s"></span>
+      ${star('8px', '120px', 14, 0)}${star('46%', '8px', 12, .8)}${star('92%', '62%', 11, 1.5)}
+      ${kidBottle(st, L / capMl())}
+      <div class="kinfo">
+        <div class="kmsg" id="kmsg">${kidMsg(st)}</div>
+        <div class="lvbig" id="lvl">${st === 'empty' ? '0<small>ml</small>' : fmtL(L)}</div>
+        <div id="lvsub">${st === 'empty' ? 'Probably empty' : `About ${sp} sip${sp === 1 ? '' : 's'} left`}<br>of ${MODELS[S.model][0]}</div>
+        <span class="pill ${st === 'ok' ? 'acc' : 'warn'}" id="lvpill">${ic('drop', 12)} ${st === 'ok' ? 'Estimate' : st === 'low' ? 'Running low' : 'Refill?'}</span>
+        ${rfBtn()}
+      </div>
+    </div>
+    <div class="kquest">
+      <div class="kqt"><span class="lb">Today's water quest</span></div>
+      <div class="kqt mt4"><span id="lv">${logged().toLocaleString('en-IN')}</span><button class="goaled" onclick="goalSheet()" aria-label="Change daily goal">/ ${GOAL.toLocaleString('en-IN')} ml ${ic('edit', 13)}</button></div>
+      <div class="kbar"><i id="gbar" style="width:${Math.min(100, logged() / GOAL * 100)}%"></i></div>
+    </div>
+    <div id="lvcard">${lvCard()}</div>
+    <div class="kstats"><div><b id="st1">${sipsN()}/${taps()}</b><small>Sips today</small></div><div><b id="st2">${(Math.max(0, GOAL - logged()) / 1000).toFixed(1)} L</b><small>Left to go</small></div><button onclick="sipSheet('tap')"><span class="ed">${ic('edit', 14)}</span><b>${S.sip} ml</b><small>Per tap</small></button></div>
+    <button class="btn p mt16" style="margin-top:22px" onclick="tapLog('open')">${ic('nfc')} Tap bottle to log</button>
+    <button class="btn s" style="margin-top:14px" onclick="sipSheet('add')">${ic('plus')} Add water by hand</button>
+    <button class="kmyth" onclick="S.mf.i=0;go('myth')"><span class="q">?</span><div class="grow"><div class="lb">Myth or Fact?</div><div class="t">${MF[0].q}</div></div>${ic('back', 20, 2.6).replace('<svg', '<svg style="transform:rotate(180deg);flex:none"')}</button>
+    <div class="ksec">Today's sips</div>
+    <div class="list" id="logl">${logList()}</div>
+  </div>`; },
+  notes: ['A playful, cartoon version of Home B for comparison. Same data and the same rules: the bottle starts full, each tap takes one sip of water out, Refill unlocks at about 1 sip left, and the 45-second pause after 2 back-to-back sips still applies.', 'The bottle is a character. It smiles when there is plenty of water, looks worried with about 1 sip left, and sticks its tongue out when it is probably empty. It does a little gulp each time a sip is logged.', 'Rounded Fredoka font, thick outlines and solid "sticker" shadows, bright colours. All other screens keep the calm premium look.', 'Note: the strategy page says "no mascot". This screen is here so you can compare the two moods side by side before deciding.', 'Try it: Simulate → "drink 4 sips (Home C)" to watch the face change, then tap Refill.'],
+  refs: ['Home', 'Refill', 'Sip size'],
+});
+/* ---------- Time targets: an extra, optional feature. The daily goal stays the main goal. ---------- */
+S.tnow = 680; // demo clock for time targets (11:20 AM)
+S.ttFree = false; // demo: true = free plan (max 2 targets)
+S.tt = { skip: false, seeded: false, list: [
+  { id: 1, name: 'Morning', s: 540, e: 780, ml: 1000, days: [0, 1, 2, 3, 4], rem: true, on: true },
+  { id: 2, name: 'Afternoon', s: 840, e: 1080, ml: 1000, days: [0, 1, 2, 3, 4], rem: true, on: true },
+] };
+let TTSEQ = 3; const TT_TODAY = 2; /* demo: today is Wednesday (Mon = 0) */
+const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const TT_FREE_MAX = 2;
+const ttPrem = () => !S.ttFree;
+const nowMin = () => S.tnow != null ? S.tnow : (d => d.getHours() * 60 + d.getMinutes())(new Date());
+const ttDur = w => ((w.e - w.s) + 1440) % 1440 || 1440;
+const ttIn = (w, m) => w.s < w.e ? (m >= w.s && m < w.e) : (m >= w.s || m < w.e);
+const ttToday = () => S.tt.list.filter(w => w.on && w.days.includes(TT_TODAY)).sort((a, b) => a.s - b.s);
+const ttDone = w => S.logs.filter(l => !l.del && l.src !== 'adjust' && l.mn != null && ttIn(w, l.mn)).reduce((a, l) => a + l.ml, 0);
+const ttSum = () => ttToday().reduce((a, w) => a + w.ml, 0);
+const fmtL2 = ml => ml >= 1000 ? `${(ml / 1000).toFixed(2).replace(/\.?0+$/, '')} L` : `${ml} ml`;
+const fmtDur = m => `${m >= 60 ? Math.floor(m / 60) + 'h' : ''}${m % 60 ? ' ' + (m % 60) + 'm' : ''}`.trim();
+const ttDays = d => d.length === 7 ? 'Every day' : d.join() === '0,1,2,3,4' ? 'Mon–Fri' : d.join() === '5,6' ? 'Weekends' : d.map(i => ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]).join(', ');
+const TT_COL = ['#0A9CC7', '#7C3AED', '#F08A24', '#12A150', '#E5584A', '#2563EB'];
+function ttSeed() { if (S.tt.seeded) return; S.tt.seeded = true;
+  [570, 615, 660].forEach(mn => S.logs.push({ ml: S.sip, src: 'nfc', bm: S.model, t: fmtT(mn), ts: Date.now() - (690 - mn) * 60000, mn, id: ++S.seq, sim: true })); }
+
+/* timeline 6 AM to midnight */
+function ttTimeline() { const L = 360, R = 1440, x = m => ((Math.max(L, Math.min(R, m)) - L) / (R - L) * 100);
+  const blocks = S.tt.list.filter(w => w.days.includes(TT_TODAY)).map((w, i) => { const a = w.s, b = w.s < w.e ? w.e : R; return `<span class="blk ${w.on ? '' : 'off'}" style="left:${x(a)}%;width:${x(b) - x(a)}%">${(x(b) - x(a)) > 12 ? fmtL2(w.ml) : ''}</span>`; }).join('');
+  const hrs = [[360, '6a'], [540, '9'], [720, '12p'], [900, '3'], [1080, '6'], [1260, '9'], [1440, '12a']].map(([m, l]) => `<span class="hr" style="left:${x(m)}%">${l}</span>`).join('');
+  return `<div class="tt-tl"><div class="bar"></div>${blocks}${hrs}<span class="now" style="left:${x(nowMin())}%"><b>Now</b></span></div>`; }
+
+def('targets', { g: 'Time targets (extra)', t: 'Time targets list', r: () => { const L = S.tt.list, T = ttToday(), sum = ttSum(), over = sum > GOAL, now = nowMin();
+  const col = w => TT_COL[S.tt.list.indexOf(w) % TT_COL.length];
+  const doneAll = T.reduce((a, w) => a + Math.min(w.ml, ttDone(w)), 0);
+  const Lm = 360, Rm = 1440, x = m => ((Math.max(Lm, Math.min(Rm, m)) - Lm) / (Rm - Lm) * 100);
+  const blocks = L.filter(w => w.on && w.days.includes(TT_TODAY)).map(w => { const a = w.s, b = w.s < w.e ? w.e : Rm, d = ttDone(w), wd = x(b) - x(a);
+    return `<span class="bk" style="--c:${col(w)};left:${x(a)}%;width:${wd}%"><i style="width:${Math.min(100, d / w.ml * 100)}%"></i><em>${wd > 7 ? fmtL2(w.ml) : ''}</em></span>`; }).join('');
+  const hrs = [[360, '6a'], [540, '9'], [720, '12p'], [900, '3'], [1080, '6'], [1260, '9'], [1440, '12a']].map(([m, l]) => `<span class="hr" style="left:${x(m)}%">${l}</span>`).join('');
+  const stat = w => { if (!w.on) return ['Off', '']; if (!w.days.includes(TT_TODAY)) return ['Not today', '']; if (S.tt.skip) return ['Paused', '']; if (ttIn(w, now)) return ['Now', 'live']; const d = ttDone(w); if (w.s < w.e && w.e <= now) return [d >= w.ml ? 'Done' : `${Math.round(d / w.ml * 100)}%`, d >= w.ml ? 'done' : '']; return [`Starts ${fmtT(w.s)}`, '']; };
+  const card = w => { const [st, sc] = stat(w), d = ttDone(w), show = w.on && w.days.includes(TT_TODAY) && !S.tt.skip && (ttIn(w, now) || (w.s < w.e && w.e <= now));
+    return `<div class="ttk ${w.on ? '' : 'off'}" style="--c:${col(w)}" role="button" tabindex="0" onclick="if(!event.target.closest('.tt-sw'))ttSheet(${w.id})">
+      <div class="r1"><span class="nm">${w.name}</span><span class="chip2 ${sc}">${st}</span><button class="tt-sw ${w.on ? 'on' : ''}" role="switch" aria-checked="${w.on}" aria-label="${w.name} on or off" onclick="event.stopPropagation();ttToggle(${w.id})"></button></div>
+      <div class="r2"><span class="tm">${fmtT(w.s)} – ${fmtT(w.e)}</span><span class="ml">${fmtL2(w.ml)}</span></div>
+      <div class="mt2">${ic('clock', 13)} ${ttDays(w.days)} · ~${Math.ceil(w.ml / S.sip)} sips${w.rem ? ` · ${ic('bell', 13)} reminders` : ''}</div>
+      ${show ? `<div class="pg2"><span class="b"><i style="width:${Math.min(100, d / w.ml * 100)}%"></i></span><small>${d.toLocaleString('en-IN')} / ${w.ml.toLocaleString('en-IN')} ml</small></div>` : ''}
+    </div>`; };
+  const pv = segs => `<span class="pv">${segs.map(([a, b, c]) => `<i style="left:${a}%;width:${b}%;background:${c}"></i>`).join('')}</span>`;
+  return `${topBar('Time targets')}
+  <div class="scr" style="padding-top:4px">
+    <p class="sm">Split your day into smaller targets, like the morning and afternoon at work. Your daily goal stays the same.</p>
+    <div class="ttv-hero">
+      <div class="k">Today · Wednesday${S.tt.skip ? '<span class="pz">Paused today</span>' : ''}</div>
+      <div class="v"><b>${fmtL2(sum)}</b><span>planned in ${T.length} time target${T.length === 1 ? '' : 's'}</span></div>
+      <div class="sub">${doneAll.toLocaleString('en-IN')} ml done so far · daily goal <b>${fmtL2(GOAL)}</b></div>
+      <div class="ttv-tl"><span class="tr"></span><span class="past" style="width:${x(now)}%"></span>${blocks}${hrs}<span class="nw" style="left:${x(now)}%"><b>${fmtT(now)}</b></span></div>
+    </div>
+    ${over ? `<div class="tt-sum warn">${ic('alert', 18)}<span>Today's targets add up to <b>${fmtL2(sum)}</b>, more than your daily goal of ${fmtL2(GOAL)}.</span></div>` : ''}
+    <div class="ttv-sec"><b>Your time targets</b><button onclick="ttAdd()">${ic('plus', 15, 2.6)} Add</button></div>
+    ${L.length ? L.map(card).join('') : `<div class="note acc">${ic('info', 18)}<span>No time targets yet. Add one, or pick a quick start below.</span></div>`}
+    <button class="tt-add" onclick="ttAdd()">${ic('plus', 18, 2.6)} Add a time target${!ttPrem() && L.length >= TT_FREE_MAX ? ` <span class="pill prem" style="height:22px;margin-left:4px">${ic('star', 11)} Premium</span>` : ''}</button>
+    <p class="xs c mt8">Sips outside your time targets still count towards the day.</p>
+    <div class="ttv-sec"><b>Quick start</b></div>
+    <div class="ttv-tpl">
+      <button onclick="ttTpl('office')">${pv([[17, 22, '#0A9CC7'], [44, 22, '#7C3AED']])}<b>Office day</b><small>9–1 and 2–6, 1 L each</small></button>
+      <button onclick="ttTpl('three')">${ttPrem() ? '' : '<span class="pp">PREMIUM</span>'}${pv([[11, 22, '#0A9CC7'], [33, 22, '#7C3AED'], [55, 22, '#F08A24']])}<b>3 blocks</b><small>Morning, afternoon, evening</small></button>
+      <button onclick="ttTpl('gym')">${ttPrem() ? '' : '<span class="pp">PREMIUM</span>'}${pv([[17, 22, '#0A9CC7'], [44, 22, '#7C3AED'], [69, 8, '#F08A24']])}<b>Office + gym</b><small>Work blocks and a gym slot</small></button>
+    </div>
+    <div class="tt-row" style="margin-top:16px"><span class="tile">${ic('bell', 18)}</span><div class="grow"><b style="font-size:14.5px">Not at work today?</b><div class="xs">Pause today's time targets. Nothing counts as missed.</div></div><button class="tt-sw ${S.tt.skip ? 'on' : ''}" role="switch" aria-checked="${S.tt.skip}" aria-label="Skip today" onclick="S.tt.skip=!S.tt.skip;rerender()"></button></div>
+    <p class="xs c mt16">${ttPrem() ? 'Premium: unlimited time targets and smart reminders.' : `Free plan: up to ${TT_FREE_MAX} time targets.`}</p>
+  </div>`; },
+  notes: ['Extra, optional feature. Nothing changes for people who don\'t use it, and the daily goal stays the main goal.', 'Any number of time targets, each with its own name, start and end time, amount and days. Sips count towards the daily goal and towards the time target they fall in, by time.', 'The timeline shows today from 6 AM to midnight with a "Now" marker. Switch a target off to keep it but not use it.', 'Rules: no overlapping targets; at least 30 minutes long; no more than about 1 litre an hour (kidneys clear only 0.8 to 1 L an hour: research report, section 5). If today\'s targets add up to more than the daily goal, the app asks whether to raise the goal.', 'Free plan: up to 2 time targets. Premium: unlimited, plus smart reminders that only nudge when you are behind. Try Simulate → "Free plan: 3rd target".', '"Not at work today?" pauses today\'s targets, so nothing counts as missed.'],
+  refs: ['Time targets', 'Goal'],
+});
+
+function ttToggle(id) { const w = S.tt.list.find(x => x.id === id);
+  if (!w.on) { const c = S.tt.list.find(o => o.id !== w.id && o.on && o.days.some(d => w.days.includes(d)) && (ttIn(o, w.s) || ttIn(w, o.s))); if (c) return toast(`Overlaps ${c.name}`, `${fmtT(c.s)} – ${fmtT(c.e)}. Change the time first, then switch it on.`, 'alert'); }
+  w.on = !w.on; rerender(); toast(w.on ? `${w.name} is on` : `${w.name} is off`, w.on ? `${fmtT(w.s)} – ${fmtT(w.e)} · ${fmtL2(w.ml)}` : 'Kept in your list. Switch it on any time.', 'clock'); }
+function ttAdd() { if (!ttPrem() && S.tt.list.length >= TT_FREE_MAX) return ttUpsell(); ttSheet(null); }
+function ttUpsell() {
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet"><div class="grab"></div>
+    <div class="c"><span class="tile" style="width:56px;height:56px;border-radius:18px;margin:0 auto;background:#FFF0C2;color:#9A6B00">${ic('star', 26)}</span></div>
+    <div class="h2 c mt12">More time targets with Premium</div>
+    <p class="sm c mt8">The free plan includes ${TT_FREE_MAX} time targets, enough for a morning and an afternoon. Premium adds unlimited targets, smart reminders that only nudge when you are behind, and weekly insights.</p>
+    <button class="btn p mt16" onclick="closeLayer();go('premium')">${ic('star', 18)} See Premium</button>
+    <button class="btn g" onclick="closeLayer()">Not now</button></div>`; }
+function ttTpl(k) {
+  const T = { office: [['Morning', 540, 780, 1000], ['Afternoon', 840, 1080, 1000]],
+    three: [['Morning', 480, 720, 800], ['Afternoon', 720, 960, 800], ['Evening', 960, 1200, 700]],
+    gym: [['Morning', 540, 780, 900], ['Afternoon', 840, 1080, 900], ['Gym', 1110, 1200, 500]] }[k];
+  if (!ttPrem() && T.length > TT_FREE_MAX) return ttUpsell();
+  S.tt.list = T.map(([name, s, e, ml]) => ({ id: TTSEQ++, name, s, e, ml, days: [0, 1, 2, 3, 4], rem: true, on: true }));
+  rerender(); toast('Quick start added', `${T.length} time targets, Mon–Fri. Tap one to change it.`, 'clock'); ttCheckGoal();
+}
+
+/* add / edit sheet */
+function ttSheet(id) {
+  const w = id ? S.tt.list.find(x => x.id === id) : null;
+  const used = S.tt.list.map(x => x.name), nm = ['Morning', 'Afternoon', 'Evening', 'Work', 'Commute', 'Gym'].find(n => !used.includes(n)) || 'Work';
+  const last = S.tt.list.filter(x => x.on).reduce((m, x) => Math.max(m, x.s < x.e ? x.e : 0), 0), st = last ? Math.min(1380, last + 30) : 540;
+  S.te = w ? { ...w, days: [...w.days] } : { id: null, name: nm, s: st, e: Math.min(1439, st + 180), ml: 750, days: [0, 1, 2, 3, 4], rem: true, on: true };
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet tt-sheet"><div id="tte" style="display:flex;flex-direction:column;min-height:0;flex:1"></div></div>`;
+  ttDraw();
+}
+function ttErr() {
+  const t = S.te, dur = ttDur(t), max = Math.floor(dur / 60 * 1000 / 50) * 50;
+  if (dur < 30) return { m: 'A time target needs at least 30 minutes.' };
+  if (t.ml > dur / 60 * 1000) return { m: `That's more than about 1 litre an hour. Your kidneys can clear only about 0.8 to 1 litre an hour, so keep this window at ${fmtL2(max)} or less, or make it longer.`, fix: `ttFix('ml',${max})`, fl: `Set ${fmtL2(max)}` };
+  if (!t.days.length) return { m: 'Pick at least one day.' };
+  const clash = S.tt.list.find(o => o.id !== t.id && o.on && o.days.some(d => t.days.includes(d)) && (ttIn(o, t.s) || ttIn(t, o.s)));
+  if (clash) { const ok = !S.tt.list.some(o => o.id !== t.id && o.id !== clash.id && o.on && ttIn(o, clash.e));
+    return { m: `This overlaps ${clash.name} (${fmtT(clash.s)} – ${fmtT(clash.e)}). Time targets can't overlap.`, fix: ok && clash.s < clash.e && clash.s <= t.s && clash.e < t.e ? `ttFix('s',${clash.e})` : null, fl: `Start at ${fmtT(clash.e)}` }; }
+  return null;
+}
+function ttFix(k, v) { S.te[k] = v; ttDraw(); }
+function ttDraw() {
+  const t = S.te, el = $('#tte'); if (!el) return; const y = el.querySelector('.tte-body') ? el.querySelector('.tte-body').scrollTop : 0;
+  const dur = ttDur(t), sips = Math.max(1, Math.ceil(t.ml / S.sip)), every = Math.round(dur / sips), err = ttErr();
+  const idx = t.id ? S.tt.list.findIndex(x => x.id === t.id) : S.tt.list.length, c = TT_COL[idx % TT_COL.length];
+  const names = ['Morning', 'Afternoon', 'Evening', 'Work', 'Commute', 'Gym']; if (!names.includes(t.name)) names.push(t.name);
+  const Lm = 360, Rm = 1440, x = m => ((Math.max(Lm, Math.min(Rm, m)) - Lm) / (Rm - Lm) * 100);
+  const others = S.tt.list.filter(o => o.id !== t.id && o.on && o.days.some(d => t.days.includes(d))).map(o => `<span class="o" style="left:${x(o.s)}%;width:${x(o.s < o.e ? o.e : Rm) - x(o.s)}%"></span>`).join('');
+  const me = `<span class="me ${err && /overlaps/.test(err.m) ? 'bad' : ''}" style="left:${x(t.s)}%;width:${Math.max(1.5, x(t.s < t.e ? t.e : Rm) - x(t.s))}%"></span>`;
+  const hrs = [[360, '6a'], [720, '12p'], [1080, '6p'], [1440, '12a']].map(([m, l]) => `<span class="hr" style="left:${x(m)}%">${l}</span>`).join('');
+  const tv = m => { const [a, b] = fmtT(m).split(' '); return `${a}<small>${b}</small>`; };
+  const preset = (n, d) => `<a onclick="S.te.days=${JSON.stringify(d)};ttDraw()">${n}</a>`;
+  el.innerHTML = `<div class="tte-body" style="--c:${c}">
+    <div class="h2 c">${t.id ? 'Edit time target' : 'New time target'}</div>
+    <p class="sm c mt4">A smaller target inside your day. Your daily goal stays the same.</p>
+    <div class="tte-pv" style="--c:${c}">
+      <div class="t1"><span class="dot"></span><span class="nm">${t.name}</span><span class="am">${fmtL2(t.ml)}</span></div>
+      <div class="t2">${fmtT(t.s)} – ${fmtT(t.e)} · ${ttDays(t.days) || 'No days'}</div>
+      <div class="tl"><span class="tr"></span>${others}${me}${hrs}</div>
+    </div>
+    <div class="tte-sec">Name</div>
+    <div class="tte-nms">${names.map(n => `<button class="${t.name === n ? 'on' : ''}" onclick="S.te.name='${n}';ttDraw()">${n}</button>`).join('')}</div>
+    <div class="tte-sec">Time</div>
+    <div class="tte-time">
+      <div class="tte-tb"><div class="lb">Starts</div><div class="tv">${tv(t.s)}</div><div class="st"><button onclick="ttStep('s',-30)" aria-label="Start earlier">${ic('minus', 15)}</button><button onclick="ttStep('s',30)" aria-label="Start later">${ic('plus', 15)}</button></div></div>
+      <div class="tte-dur">${ic('back', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}<span>${fmtDur(dur)}</span></div>
+      <div class="tte-tb"><div class="lb">Ends</div><div class="tv">${tv(t.e)}</div><div class="st"><button onclick="ttStep('e',-30)" aria-label="End earlier">${ic('minus', 15)}</button><button onclick="ttStep('e',30)" aria-label="End later">${ic('plus', 15)}</button></div></div>
+    </div>
+    ${t.e <= t.s ? `<p class="xs c mt8">Goes past midnight</p>` : ''}
+    <div class="tte-sec">Target</div>
+    <div class="tte-amt"><b>${t.ml.toLocaleString('en-IN')}</b><small>ml</small></div>
+    <div class="slide mt12"><button onclick="ttMl(S.te.ml-50)" aria-label="Less">${ic('minus', 18)}</button><input id="ttr" type="range" min="250" max="3000" step="50" value="${t.ml}" style="--p:${(t.ml - 250) / 2750 * 100}%" oninput="ttMl(+this.value)" aria-label="Target in ml"><button onclick="ttMl(S.te.ml+50)" aria-label="More">${ic('plus', 18)}</button></div>
+    <div class="tte-q">${[500, 750, 1000, 1500].map(v => `<button class="${t.ml === v ? 'on' : ''}" onclick="ttMl(${v})">${fmtL2(v)}</button>`).join('')}</div>
+    <div class="tte-pace">${ic('drop', 14)} ≈ ${sips} sips of ${S.sip} ml · one every ${fmtDur(every)}</div>
+    <div class="tte-sec"><span>Days</span><span>${preset('Weekdays', [0, 1, 2, 3, 4])}${preset('Every day', [0, 1, 2, 3, 4, 5, 6])}${preset('Weekends', [5, 6])}</span></div>
+    <div class="tte-days">${DAYS.map((d, i) => `<button class="${t.days.includes(i) ? 'on' : ''}" onclick="ttDay(${i})" aria-label="${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][i]}">${d}</button>`).join('')}</div>
+    <div class="tte-rem"><span class="tile">${ic('bell', 18)}</span><div class="grow"><b>Reminders</b><small>${ttPrem() ? 'Smart: only when you are behind' : 'Spaced evenly through the window'}</small></div><button class="tt-sw ${t.rem ? 'on' : ''}" role="switch" aria-checked="${t.rem}" aria-label="Reminders" onclick="S.te.rem=!S.te.rem;ttDraw()"></button></div>
+  </div>
+  <div class="tte-foot">
+    ${err ? `<div class="tt-err" style="margin:0 0 10px">${ic('alert', 18)}<div>${err.m}${err.fix ? `<br><button onclick="${err.fix}">${err.fl}</button>` : ''}</div></div>` : ''}
+    <button class="btn p" ${err ? 'disabled style="opacity:.45"' : ''} onclick="ttSave()">${ic('check', 18, 2.6)} ${t.id ? 'Save changes' : 'Add time target'}</button>
+    ${t.id ? `<button class="btn g" style="color:#C2410C" onclick="ttDel(${t.id})">Delete</button>` : `<button class="btn g" onclick="closeLayer()">Cancel</button>`}
+  </div>`;
+  const nb = el.querySelector('.tte-body'); if (nb) nb.scrollTop = y;
+}
+function ttStep(k, d) { S.te[k] = ((S.te[k] + d) % 1440 + 1440) % 1440; ttDraw(); }
+function ttMl(v) { S.te.ml = Math.max(250, Math.min(3000, Math.round(v / 50) * 50)); ttDraw(); }
+function ttDay(i) { const d = S.te.days; S.te.days = d.includes(i) ? d.filter(x => x !== i) : [...d, i].sort(); ttDraw(); }
+function ttSave() {
+  if (ttErr()) return; const t = S.te, isNew = !t.id;
+  if (isNew) { t.id = TTSEQ++; S.tt.list.push(t); } else S.tt.list[S.tt.list.findIndex(x => x.id === t.id)] = t;
+  closeLayer(); if (S.cur === 'targets' || S.cur === 'home4') rerender();
+  toast(isNew ? 'Time target added' : 'Time target saved', `${t.name} · ${fmtT(t.s)} – ${fmtT(t.e)} · ${fmtL2(t.ml)}`, 'clock');
+  setTimeout(ttCheckGoal, 250);
+}
+function ttDel(id) { const w = S.tt.list.find(x => x.id === id); S.tt.list = S.tt.list.filter(x => x.id !== id); closeLayer(); rerender(); toast('Time target deleted', w.name, 'clock', () => { S.tt.list.push(w); rerender(); }); }
+/* targets adding up to more than the daily goal: ask, never change it silently */
+function ttCheckGoal() {
+  const sum = ttSum(); if (sum <= GOAL) return; const to = Math.min(4000, Math.ceil(sum / 10) * 10);
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet"><div class="grab"></div>
+    <div class="h2 c">Raise your daily goal?</div>
+    <p class="sm c mt8">Today's time targets add up to <b>${fmtL2(sum)}</b>, more than your daily goal of <b>${fmtL2(GOAL)}</b>.</p>
+    <button class="btn p mt16" onclick="S.goalAdj+=${to}-GOAL;recalc();closeLayer();rerender();toast('Daily goal raised','Now ${fmtL2(to)}','check')">Raise daily goal to ${fmtL2(to)}</button>
+    <button class="btn g" onclick="closeLayer()">Keep ${fmtL2(GOAL)}</button></div>`;
+}
+
+/* Home card */
+function ttCard() {
+  const T = ttToday(), now = nowMin();
+  if (!S.tt.list.length) return `<div class="ttc" id="ttcard"><div class="hd"><span class="lbl">Time targets</span></div><div class="h3 mt4" style="font-size:15.5px">Plan your day in smaller targets</div><p class="xs mt4">For example 1 L from 9 to 1, and 1 L from 2 to 6.</p><div class="acts"><button class="pr" onclick="go('targets')">${ic('plus', 15, 2.6)} Add time targets</button></div></div>`;
+  if (S.tt.skip) return `<div class="ttc" id="ttcard"><div class="hd"><span class="lbl">Time targets</span><button class="more" onclick="go('targets')">${ic('edit', 12)} Edit</button></div><div class="h3 mt4" style="font-size:15.5px">Paused for today</div><p class="xs mt4">Nothing counts as missed. Your daily goal still runs.</p><div class="acts"><button class="pr" onclick="S.tt.skip=false;lvUpdate()">Resume today</button></div></div>`;
+  const cur = T.find(w => ttIn(w, now)), past = T.filter(w => !ttIn(w, now) && (w.s < w.e ? w.e <= now : false)), next = T.find(w => w.s > now && !ttIn(w, now));
+  const rows = past.map(w => { const d = ttDone(w), pc = Math.round(d / w.ml * 100); return `<div>${ic(pc >= 100 ? 'check' : 'clock', 15, 2.4)} ${w.name}<span class="pc ${pc >= 100 ? 'ok' : ''}">${fmtL2(d)} / ${fmtL2(w.ml)} · ${pc}%</span></div>`; }).join('');
+  const hd = l => `<div class="hd"><span class="lbl">${l}</span><button class="more" onclick="go('targets')">${ic('clock', 12)} All targets</button></div>`;
+  if (cur) {
+    const dur = ttDur(cur), el = ((now - cur.s) + 1440) % 1440, f = el / dur, d = ttDone(cur), exp = Math.round(cur.ml * f), left = dur - el;
+    const reached = d >= cur.ml, behindN = Math.ceil((exp - d) / S.sip), behind = !reached && exp - d > S.sip / 2;
+    return `<div class="ttc" id="ttcard">${hd(`${cur.name} · ${fmtT(cur.s)} – ${fmtT(cur.e)}`)}
+      <div class="big"><b>${d.toLocaleString('en-IN')}</b><span>/ ${cur.ml.toLocaleString('en-IN')} ml</span></div>
+      <div class="pb"><i style="width:${Math.min(100, d / cur.ml * 100)}%"></i><span class="exp" style="left:${Math.min(100, f * 100)}%"><b>By now</b></span></div>
+      <div class="st ${behind ? 'behind' : ''}"><span class="dot"></span>${reached ? 'Target reached. Nice!' : behind ? `${behindN} sip${behindN === 1 ? '' : 's'} behind` : 'On track'}<span class="rt">${fmtDur(left)} left</span></div>
+      ${behind && left / dur < .3 ? `<div class="note2">No need to rush. Drinking a lot at once doesn't help, and what you miss doesn't move to your next target. Keep sipping steadily.</div>` : ''}
+      ${rows ? `<div class="rows">${rows}</div>` : ''}</div>`;
+  }
+  if (next) return `<div class="ttc" id="ttcard">${hd(past.length ? 'Between targets' : 'Time targets today')}
+      <div class="h3 mt4" style="font-size:16px">Next: ${next.name}, ${fmtT(next.s)} – ${fmtT(next.e)}</div><p class="xs mt4">Target ${fmtL2(next.ml)} · about ${Math.ceil(next.ml / S.sip)} sips · starts in ${fmtDur(((next.s - now) + 1440) % 1440)}</p>
+      ${rows ? `<div class="rows">${rows}</div>` : ''}</div>`;
+  return `<div class="ttc" id="ttcard">${hd('Today\'s time targets')}<div class="h3 mt4" style="font-size:16px">All done for today</div>${rows ? `<div class="rows">${rows}</div>` : ''}<p class="xs mt8">Anything you missed doesn't carry over. Tomorrow starts fresh.</p></div>`;
+}
+def('home4', { g: 'Time targets (extra)', t: 'Home B + time targets', r: () => SC.home2.r().replace('<div id="lvcard">', ttCard() + '<div id="lvcard">'),
+  after: () => runXray(),
+  notes: ['Home B with the time targets card added above the stats. Home B itself is unchanged.', 'Inside a target: progress, a "By now" marker showing where you should be at this time, On track or "N sips behind", and time left.', 'Between targets: the next target and how the earlier ones went. After the last one: a summary for the day.', 'Near the end of a target, if behind, the app never says "drink it all now": missed amounts don\'t carry over (research report: kidneys clear only about 1 L an hour).', 'Try it: Simulate → "Time targets: clock" to move the demo time, then tap the bottle or add water by hand.'],
+  refs: ['Time targets', 'Home'],
+});
+function ttClock(m) { S.tnow = m; if (S.cur !== 'home4') jump('home4'); else rerender(); toast(`Demo time: ${fmtT(m)}`, 'Time targets follow this clock', 'clock'); }
+function ttNotif(k) { const T = ttToday(), w = k === 'start' ? (T[1] || T[0]) : (T[0]);
+  if (!w) return toast('No time targets', 'Add one first', 'clock');
+  if (k === 'start') notif('Hydration Care', `${w.name} target starts`, `${fmtL2(w.ml)} by ${fmtT(w.e)}. About ${Math.ceil(w.ml / S.sip)} sips.`, () => { S.tnow = w.s + 5; jump('home4'); });
+  else { const d = ttDone(w), pc = Math.round(d / w.ml * 100); notif('Hydration Care', `${w.name} done: ${pc}%`, `${fmtL2(d)} of ${fmtL2(w.ml)}. ${pc >= 100 ? 'Great pacing!' : 'No need to make it up. Keep sipping steadily.'}`, () => { S.tnow = w.e + 20; jump('home4'); }); } }
+const BODY = {};
+function bodyOf(id, cb) {
+  if (BODY[id]) return cb(BODY[id]);
+  const im = new Image(); im.onload = () => {
+    const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.drawImage(im, 0, 0); let d; try { d = x.getImageData(0, 0, w, h).data; } catch (e) { return cb(BODY[id] = { top: .32, bot: .97 }); }
+    const W = []; for (let y = 0; y < h; y++) { let a = -1, b = -1; for (let i = 0; i < w; i++) if (d[(y * w + i) * 4 + 3] > 40) { if (a < 0) a = i; b = i; } W.push(a < 0 ? 0 : b - a + 1); }
+    let bot = h - 1; while (bot > 0 && W[bot] === 0) bot--;
+    const mx = Math.max(...W.slice(Math.floor(h * .45))); let s = bot; while (s > 0 && W[s] < mx * .72) s--; let top = s; while (top > 0 && W[top - 1] >= mx * .72) top--;
+    cb(BODY[id] = { top: top / h, bot: bot / h });
+  }; im.src = BOTTLES[id];
+}
+let XWraf = 0, XPREV = null;
+function runXray() {
+  cancelAnimationFrame(XWraf);
+  const cv = $('#view canvas.xw'); if (!cv) return; const sp = cv.parentElement;
+  bodyOf(S.model, B => {
+    if (!cv.isConnected) return;
+    const W = sp.offsetWidth, H = sp.offsetHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const yb = B.bot * H - 3, yt = (B.top + .025) * H; cv._g = { W, H, yb, yt };
+    const tg = leftMl() / capMl(); cv._lv = XPREV == null ? tg : XPREV; cv._v = 0; cv._kick = .6; cv.dataset.level = tg;
+    cv._bub = Array.from({ length: 7 }, (_, i) => ({ x: W * (.25 + .5 * ((i * 37) % 7) / 7), y: yb - (yb - yt) * ((i * 53) % 9) / 9, r: .8 + (i % 3) * .6, v: 8 + (i * 7) % 14 }));
+    lvScale();
+    let last = performance.now();
+    const tick = now => { if (!cv.isConnected) return; const dt = Math.min(.05, (now - last) / 1000); last = now; drawXray(cv, x, now / 1000, dt); XWraf = requestAnimationFrame(tick); };
+    drawXray(cv, x, performance.now() / 1000, 0); XWraf = requestAnimationFrame(tick);
+  });
+}
+function drawXray(cv, x, t, dt) {
+  const { W, H, yb, yt } = cv._g, tg = +cv.dataset.level;
+  cv._v += ((tg - cv._lv) * 14 - cv._v * 4.5) * dt; cv._lv += cv._v * dt; cv._kick = Math.max(0, cv._kick - dt * .45); XPREV = cv._lv;
+  const lv = Math.max(0, Math.min(1.01, cv._lv)), L = yb - lv * (yb - yt), A = 1.4 + cv._kick * 4 + Math.min(5, Math.abs(cv._v) * 30), tl = Math.max(-.18, Math.min(.18, cv._v * .9));
+  const y = (px, o = 0) => L + tl * (px - W / 2) + A * (.6 * Math.sin(px * .09 + t * 2.3 + o) + .4 * Math.sin(px * .17 - t * 1.7 + o));
+  x.clearRect(0, 0, W, H);
+  // hollow inside the body (x-ray look)
+  let g = x.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, 'rgba(240,250,255,.34)'); g.addColorStop(1, 'rgba(225,244,252,.22)');
+  x.fillStyle = g; x.fillRect(0, yt - 6, W, yb - yt + 12);
+  if (lv > .002) {
+    x.beginPath(); x.moveTo(0, H); for (let px = 0; px <= W; px += 3) x.lineTo(px, y(px)); x.lineTo(W, H); x.closePath();
+    g = x.createLinearGradient(0, L, 0, yb); g.addColorStop(0, 'rgba(92,220,248,.96)'); g.addColorStop(.45, 'rgba(24,168,214,.95)'); g.addColorStop(1, 'rgba(7,96,140,.97)'); x.fillStyle = g; x.fill();
+    x.save(); x.clip();
+    g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.22, 'rgba(255,255,255,.32)'); g.addColorStop(.34, 'rgba(255,255,255,0)'); g.addColorStop(.8, 'rgba(0,40,70,0)'); g.addColorStop(1, 'rgba(0,40,70,.28)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    cv._bub.forEach(b => { b.y -= b.v * dt; if (b.y < L + 4) b.y = yb - 2; x.beginPath(); x.arc(b.x + Math.sin(t * 2 + b.x) * 1.5, b.y, b.r, 0, 7); x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = .9; x.stroke(); });
+    x.restore();
+    x.beginPath(); for (let px = 0; px <= W; px += 3) px ? x.lineTo(px, y(px)) : x.moveTo(0, y(0)); x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 1.6; x.stroke();
+    x.beginPath(); for (let px = 0; px <= W; px += 3) px ? x.lineTo(px, y(px, 1.3) + 4) : x.moveTo(0, y(0, 1.3) + 4); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 4; x.stroke();
+  }
+  const mk = $('#lvmk'); if (mk) mk.style.bottom = (cv._g.H - L + cv._g.off) + 'px';
+}
+function lvScale() {
+  const cv = $('#view canvas.xw'), sc = $('#lvscale'), st = $('#lvstage'); if (!cv || !cv._g || !sc) return;
+  const sp = cv.parentElement, { yb, yt, H } = cv._g, off = st.offsetHeight - sp.offsetTop - H; cv._g.off = off;
+  const base = st.offsetHeight; sc.style.left = (sp.offsetLeft + sp.offsetWidth + 6) + 'px';
+  const at = f => base - (sp.offsetTop + yb - f * (yb - yt));
+  sc.innerHTML = [[1, 'Full'], [.75, ''], [.5, '½'], [.25, ''], [0, 'Empty']].map(([f, l]) => `<i style="bottom:${at(f)}px;width:${l ? 9 : 5}px"></i>${l ? `<em style="bottom:${at(f) - 1}px;transform:translateY(50%)">${l}</em>` : ''}`).join('') + `<span class="mk" id="lvmk" style="bottom:${at(Math.min(1, leftMl() / capMl()))}px"><b></b></span>`;
+}
+function lvUpdate() {
+  if (S.cur !== 'home2' && S.cur !== 'home3' && S.cur !== 'home4') return; const L = leftMl(), sp = Math.floor(L / S.sip), st = lvState();
+  const tc = $('#ttcard'); if (tc) tc.outerHTML = ttCard();
+  const kb = $('#kbot'); if (kb) { const kw = $('#kw'), f = L / capMl(), pf = +(kb.dataset.f || f); kb.dataset.f = f; kb.dataset.st = st; if (kw) kw.style.transform = `translateY(${KTOP(f)}px)`; if (f < pf - .001) { kb.classList.remove('gulp'); void kb.getBoundingClientRect(); kb.classList.add('gulp'); } const km = $('#kmsg'); if (km) km.textContent = kidMsg(st); }
+  const cv = $('#view canvas.xw'); if (cv) { cv.dataset.level = L / capMl(); cv._kick = 1; }
+  const a = $('#lvl'); if (a) a.innerHTML = st === 'empty' ? '0<small>ml</small>' : fmtL(L);
+  const b = $('#lvsub'); if (b) b.innerHTML = `${st === 'empty' ? 'Probably empty' : `About ${sp} sip${sp === 1 ? '' : 's'} left`}<br>of ${MODELS[S.model][0]}`;
+  const p = $('#lvpill'); if (p) { p.className = `pill ${st === 'ok' ? 'acc' : 'warn'}`; p.innerHTML = `${ic('drop', 12)} ${st === 'ok' ? 'Estimate' : st === 'low' ? 'Running low' : 'Refill?'}`; }
+  const c = $('#lvcard'); if (c) c.innerHTML = lvCard();
+  const rb = $('#rfbtn'); if (rb) rb.outerHTML = rfBtn();
+  const gb = $('#gbar'); if (gb) gb.style.width = Math.min(100, logged() / GOAL * 100) + '%';
+}
+function stillHasWater() { const R = fillRec(); R.bonus += Math.max(0, -rawLeft()) + S.sip * 2; R.short = true; lvUpdate(); toast('Got it', 'Keep sipping. Your taps still count.', 'drop'); }
+function refillSheet() {
+  const cap = capMl(), est = Math.max(0, rawLeft()), r50 = v => Math.round(v / 50) * 50;
+  const opts = [[0, 'Empty'], [r50(cap * .15), 'A little'], [r50(cap * .5), 'Half'], [r50(cap * .75), 'Most']];
+  const pre = opts.reduce((a, o) => Math.abs(o[0] - est) < Math.abs(a[0] - est) ? o : a)[0];
+  S.rf = { left: pre, to: cap };
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet"><div class="grab"></div>
+    <div class="row" style="gap:12px"><span class="tile" style="width:48px;height:48px">${ic('drop', 22)}</span><div class="grow"><div class="h2">Refill bottle</div><div class="xs">${mName(S.model)}</div></div></div>
+    <div class="rfq">Before refilling, how much was left?<small>Our guess: about ${(Math.round(est / 10) * 10).toLocaleString('en-IN')} ml. Change it if it was different.</small></div>
+    <div class="chips mt8" id="rfl">${opts.map(([v, l]) => `<button class="chip ${v === pre ? 'on' : ''}" data-v="${v}" onclick="S.rf.left=${v};document.querySelectorAll('#rfl .chip').forEach(c=>c.classList.toggle('on',c===this))">${l}<small>${v ? '~' + v.toLocaleString('en-IN') + ' ml' : '0 ml'}</small></button>`).join('')}</div>
+    <div class="rfq">Filled it to</div>
+    <div class="chips mt8" id="rft">${[[cap, 'Full', MODELS[S.model][0]], [r50(cap / 2), 'Half', '~' + r50(cap / 2).toLocaleString('en-IN') + ' ml']].map(([v, l, s2], i) => `<button class="chip ${i ? '' : 'on'}" onclick="S.rf.to=${v};document.querySelectorAll('#rft .chip').forEach(c=>c.classList.toggle('on',c===this))">${l}<small>${s2}</small></button>`).join('')}</div>
+    <button class="btn p mt20" onclick="saveRefill()">${ic('check', 18, 2.6)} Save refill</button>
+  </div>`;
+}
+function saveRefill() {
+  const R = fillRec(), L = sinceFill(), n = L.length, tapped = L.reduce((a, l) => a + l.ml, 0);
+  const drank = Math.max(0, R.to - S.rf.left), diff = Math.round((drank - tapped) / 10) * 10;
+  const per = n ? Math.max(50, Math.min(250, Math.round(drank / n / 10) * 10)) : S.sip;
+  S.fill[S.model] = { ts: Date.now(), to: S.rf.to, bonus: 0, short: false };
+  closeLayer(); lvUpdate(); setTimeout(lvScale, 50);
+  if (n >= 3 && (Math.abs(diff) >= 100 || Math.abs(per - S.sip) >= 20)) setTimeout(() => calibSheet({ n, tapped, drank, diff, per }), 650);
+  else toast('Bottle refilled', `${(S.rf.to / 1000).toFixed(2).replace(/0$/, '')} L in your bottle`, 'drop');
+}
+function calibSheet(c) {
+  S.cb = c; const mx = Math.max(c.tapped, c.drank, 1), fixT = Math.abs(c.diff) >= 100, fixS = Math.abs(c.per - S.sip) >= 20;
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet"><div class="grab"></div>
+    <div class="lbl">Bottle refilled</div><div class="h2 mt4">Your refill tells us more</div>
+    <p class="sm mt4">You tapped ${c.n} times since the last refill. Here is how that compares with the bottle.</p>
+    <div class="cmp"><div><span style="all:unset">Your taps added</span><span><i style="width:${c.tapped / mx * 100}%"></i></span><b>${c.tapped.toLocaleString('en-IN')} ml</b></div>
+      <div class="tr"><span style="all:unset">The bottle says</span><span><i style="width:${c.drank / mx * 100}%"></i></span><b>~${c.drank.toLocaleString('en-IN')} ml</b></div></div>
+    <p class="sm mt12">${fixS ? `So each sip is closer to <b>${c.per} ml</b>, not ${S.sip} ml.` : `Your sip size of ${S.sip} ml looks right.`}</p>
+    ${fixT ? `<button class="ckrow on" id="ck1" onclick="this.classList.toggle('on')"><span class="bx">${ic('check', 14, 3)}</span><div class="grow">${c.diff > 0 ? `Add ${c.diff.toLocaleString('en-IN')} ml to today` : `Take ${(-c.diff).toLocaleString('en-IN')} ml off today`}<small>So today's total matches what you really drank</small></div></button>` : ''}
+    ${fixS ? `<button class="ckrow on" id="ck2" onclick="this.classList.toggle('on')"><span class="bx">${ic('check', 14, 3)}</span><div class="grow">Use ${c.per} ml per tap from now<small>You can change it any time</small></div></button>` : ''}
+    <button class="btn p mt16" onclick="applyCalib()">Save</button>
+    <button class="btn g" onclick="closeLayer();toast('Kept as it is','Nothing changed','check')">Keep as it is</button>
+  </div>`;
+}
+function applyCalib() {
+  const c = S.cb, a = $('#ck1'), b = $('#ck2'), msg = [];
+  if (a && a.classList.contains('on')) { S.logs.push({ ml: c.diff, src: 'adjust', t: nowT(), ts: Date.now(), id: ++S.seq }); msg.push(`${c.diff > 0 ? '+' : ''}${c.diff} ml today`); }
+  if (b && b.classList.contains('on')) { S.sip = c.per; S.sipCustom = true; msg.push(`${c.per} ml per tap`); }
+  closeLayer(); rerender(); toast('Updated from your refill', msg.join(' · ') || 'Nothing changed', 'check');
+}
+function simSips(k, id = 'home2') {
+  preset(id); if (S.cur !== id) { S.stack = [id]; S.cur = id; S.dir = 'f'; render(); }
+  for (let i = 0; i < k; i++) S.logs.push({ ml: S.sip, src: 'nfc', bm: S.model, t: nowT(), ts: Date.now(), mn: nowMin(), id: ++S.seq, sim: true });
+  S.lastTap = 0; const l = $('#logl'); if (l) l.innerHTML = logList(true);
+  const lv = $('#lv'); if (lv) lv.textContent = logged().toLocaleString('en-IN');
+  const s1 = $('#st1'); if (s1) s1.textContent = `${sipsN()}/${taps()}`; const s2 = $('#st2'); if (s2) s2.textContent = (Math.max(0, GOAL - logged()) / 1000).toFixed(1) + ' L';
+  lvUpdate(); toast(`${k} sips logged`, `${k} × ${S.sip} ml from your bottle`, 'drop');
+}
 
 /* ---------- EDGE CASES ---------- */
 def('wback', { g: 'After the code · other outcomes', t: 'Welcome back (same number)', r: () => `
@@ -1031,17 +1953,17 @@ def('added', { g: 'Hand-over (gift / passed on)', t: 'Another bottle: one tap', 
 
 /* ---------- MYTH OR FACT ---------- */
 const MF = [
-  { q: 'Everyone needs 8 glasses of water a day.', fact: false, a: 'Needs vary with body size, activity and weather. Food and other drinks count too.' },
-  { q: 'Tea and coffee count towards your water.', fact: true, a: 'In moderate amounts they add to your fluids. They don\'t dry you out.' },
-  { q: 'If you feel thirsty, it\'s already too late.', fact: false, a: 'Thirst is a normal early signal. Just drink ahead of it in heat and during exercise.' },
-  { q: 'Pale yellow urine means you\'re well hydrated.', fact: true, a: 'Pale yellow is the target. Dark means drink more; fully clear can mean more than you need.' },
-  { q: 'More water is always better.', fact: false, a: 'Too much too fast can dilute the sodium in your blood. Steady sips beat big gulps.' },
-  { q: 'Drinking water with meals harms digestion.', fact: false, a: 'There is no good evidence for this. Water with food is fine.' },
-  { q: 'Fruit, dal and soups add to your water intake.', fact: true, a: 'Food carries water too. So do milk, buttermilk and coconut water.' },
-  { q: 'Cold water is bad for you.', fact: false, a: 'For healthy people, temperature is a matter of taste. Drink it the way that helps you drink enough.' },
-  { q: 'You need less water in winter or in AC.', fact: false, a: 'You still lose water through breath and skin, and you feel less thirsty, so it\'s easy to fall short.' },
-  { q: 'Extra water flushes out more toxins.', fact: false, a: 'Your kidneys do that job. Enough water helps them; extra water doesn\'t clean more.' },
-  { q: 'For a workout under an hour, plain water is enough.', fact: true, a: 'Electrolyte drinks matter for long, sweaty sessions, not for a short workout.' },
+  { q: 'Everyone needs 8 glasses of water a day.', fact: false, a: 'No study backs "8 glasses". Needs vary with body size, activity and weather, and food gives about 20% of your water.' },
+  { q: 'Tea and coffee count towards your water.', fact: true, a: 'In moderation they hydrate about as well as water. Keep caffeine under about 400 mg a day.' },
+  { q: 'If you feel thirsty, it\'s already too late.', fact: false, a: 'For healthy adults, thirst is a reliable signal. In heat, during exercise and as you get older, drink by routine too.' },
+  { q: 'Pale yellow urine means you\'re well hydrated.', fact: true, a: 'Pale straw is a good sign and dark means drink more. Vitamins and food can change the colour too.' },
+  { q: 'More water is always better.', fact: false, a: 'Your kidneys clear only about 0.8 to 1 litre an hour. Too much too fast can dilute the salt in your blood.' },
+  { q: 'Drinking water with meals harms digestion.', fact: false, a: 'There is no good scientific evidence for this. Water with meals is fine.' },
+  { q: 'Fruit, dal and soups add to your water intake.', fact: true, a: 'Food gives about 20% of your daily water. In one study, milk kept more water in the body than plain water.' },
+  { q: 'Cold water is bad for you.', fact: false, a: 'There\'s no good evidence that cold water harms digestion. Cool water is absorbed fine and helps in hot weather.' },
+  { q: 'You need less water in winter or in AC.', fact: false, a: 'Cold can cut your thirst by up to 40%, and dry air raises the water you lose through skin and breath.' },
+  { q: 'Extra water flushes out more toxins.', fact: false, a: 'Your kidneys remove waste from your blood. Drinking more than you need isn\'t proven to "detox" you.' },
+  { q: 'For a workout under an hour, plain water is enough.', fact: true, a: 'For most workouts under an hour, water is enough. Long, hot or very sweaty sessions may need electrolytes.' },
   { q: 'Older adults feel thirst less.', fact: true, a: 'Thirst weakens with age, so drinking by routine works better than waiting to feel thirsty.' },
 ];
 S.mf = { i: 0, right: 0 };
@@ -1146,6 +2068,19 @@ def('warranty', { g: 'Edge cases', t: 'Warranty claim', r: () => { const w = S.w
 
 /* Welcome is hidden: NFC-tap-only flow, so the splash goes straight to the scan screen (no QR option). Kept in code, not in the flow. */
 delete SC.welcome;
+// Menu order follows first-tap-flowchart.html, top to bottom
+const FLOW = [
+  ['First tap · new bottle, not signed in', ['splash', 'scan', 'web', 'found', 'phone', 'otp', 'claimed']],
+  ['First time only', ['consent', 'about', 'day', 'ready']],
+  ['Home', ['home', 'home2', 'home3']],
+  ['Time targets (extra)', ['targets', 'home4']],
+  ['Genuine tag? No', ['unknown']],
+  ['Signed in · nobody has the bottle yet', ['added']],
+  ['Who has this bottle? Other answers', ['wback', 'other', 'claimed2', 'nobottle']],
+  ['Previous owner', ['moved', 'takeback']],
+  ['After Home', ['premium', 'myth', 'warranty']],
+];
+FLOW.forEach(([g, ids]) => ids.forEach(id => { if (SC[id]) SC[id].g = g; }));
 
 
 /* ---------- party poppers (found screen) ---------- */
@@ -1162,44 +2097,54 @@ const CONE = `<svg viewBox="0 0 80 120" width="72" height="108"><defs>
 <ellipse cx="40" cy="22.5" rx="27" ry="6" fill="none" stroke="#FFF3C4" stroke-width="1" opacity=".6"/></svg>`;
 function partyPop() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const L = $('#layer'); L.querySelectorAll('.poppers,canvas.party').forEach(e => e.remove());
-  const wrap = document.createElement('div'); wrap.className = 'poppers'; wrap.innerHTML = `<span class="pglow"></span><span class="popper l">${CONE}</span><span class="popper r">${CONE}</span>`; L.appendChild(wrap);
+  const L = $('#layer'); L.querySelectorAll('.poppers,canvas.party').forEach(e => e.remove()); document.querySelectorAll('.sburst,.twk').forEach(e => e.remove());
+  const wrap = document.createElement('div'); wrap.className = 'poppers'; wrap.innerHTML = `<span class="popper l">${CONE}</span><span class="popper r">${CONE}</span>`; L.appendChild(wrap);
   const cv = document.createElement('canvas'); cv.className = 'party'; const dpr = Math.min(2, window.devicePixelRatio || 1), W = 390, H = 844;
   cv.width = W * dpr; cv.height = H * dpr; const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); L.appendChild(cv);
-  // foil colours: [front, back]
-  const FOIL = [['#22D3F5', '#BDF3FF'], ['#0A9CC7', '#7FDDF4'], ['#F6C445', '#FFF3C4'], ['#FFD764', '#B9831A'], ['#FFFFFF', '#DCEFF6'], ['#FF6B8A', '#FFC2CF'], ['#12A150', '#A8E0BE'], ['#7C5CFF', '#D4C8FF']];
-  const R = (a, b) => a + Math.random() * (b - a), P = [], flashes = [], rings = [];
-  const burst = (mx, my, ang, n, pow = 1) => { flashes.push({ x: mx, y: my, t: 0, a: ang });
-    for (let i = 0; i < n; i++) { const a = (ang + R(-24, 24)) * Math.PI / 180, sp = R(900, 2300) * pow, r = Math.random(), k = r < .5 ? 'foil' : r < .68 ? 'ribbon' : r < .82 ? 'dot' : 'star', c = FOIL[(i + (k === 'star' ? 2 : 0)) % FOIL.length];
-      P.push({ k, x: mx + R(-5, 5), y: my + R(-5, 5), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rot: R(0, 6.3), vr: R(-10, 10), fl: R(0, 6.3), vf: R(7, 16), w: k === 'foil' ? R(7, 12) : R(5, 8), h: R(9, 17), c, life: 0, max: R(3.2, 4.8), term: k === 'ribbon' ? R(70, 120) : R(130, 230), sw: R(22, 55), sp2: R(2, 5), g: 1150, drag: .13, tr: [], len: k === 'ribbon' ? Math.round(R(10, 16)) : 0 }); } };
-  const sparks = (cx, cy) => { rings.push({ x: cx, y: cy, t: 0 }); for (let i = 0; i < 34; i++) { const a = i / 34 * 6.283 + R(-.12, .12), sp = R(180, 460);
-      P.push({ k: 'glint', x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rot: R(0, 6.3), vr: R(-4, 4), fl: R(0, 6.3), vf: R(8, 14), w: R(3, 7), h: 0, c: i % 3 ? ['#FFE7A3', '#fff'] : ['#22D3F5', '#fff'], life: 0, max: R(1, 1.7), term: 500, sw: 0, sp2: 0, g: 220, drag: .06, tr: [], len: 0 }); } };
-  const star4 = r => { x.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .28 : r, a = i * Math.PI / 4; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fill(); };
+  // light rays + twinkles behind the bottle (inside the card, under the bottle)
+  const host = $('#view .podium, #view .claimhero'), bw = host && host.querySelector('.bwrap, .bottle');
+  if (host && bw) { const h = host.getBoundingClientRect(), b = bw.getBoundingClientRect(), sc = $('#area').getBoundingClientRect().width / 390;
+    const cx = (b.left + b.width / 2 - h.left) / sc, cy = (b.top + b.height * .48 - h.top) / sc;
+    const sb = document.createElement('span'); sb.className = 'sburst'; Object.assign(sb.style, { left: cx + 'px', top: cy + 'px' }); host.prepend(sb);
+    [[-92, -70, .5, 13], [88, -96, .75, 10], [-104, 30, .95, 9], [100, 18, 1.15, 12], [-58, -128, 1.3, 8], [64, 74, 1.5, 9], [-30, 96, 1.7, 7]].forEach(([dx, dy, d, s]) => {
+      const k = document.createElement('span'); k.className = 'twk'; Object.assign(k.style, { left: cx + dx + 'px', top: cy + dy + 'px', width: s * 2 + 'px', height: s * 2 + 'px', animationDelay: d + 's' }); host.prepend(k); });
+    setTimeout(() => document.querySelectorAll('.sburst,.twk').forEach(e => e.remove()), 4200); }
+  // brand palette only: [light face, shaded face]
+  const PAL = [['#7FE3F7', '#1597C2'], ['#22D3F5', '#0A7FA8'], ['#FFE59A', '#C8901E'], ['#F8D36A', '#A8740F'], ['#FFFFFF', '#C9DCE6'], ['#BDEFFB', '#6CBFD8']];
+  const R = (a, b) => a + Math.random() * (b - a), P = [];
+  const shoot = (ox, oy, ang, n, pow) => {
+    for (let i = 0; i < n; i++) {
+      const a = (ang + R(-15, 15)) * Math.PI / 180, sp = R(1500, 2500) * pow, r = Math.random();
+      const k = r < .68 ? 'paper' : r < .9 ? 'disc' : 'curl', c = PAL[(Math.random() * PAL.length) | 0];
+      P.push({ k, c, x: ox + R(-6, 6), y: oy + R(-6, 6), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, rz: R(0, 6.28), vz: R(-7, 7), rx: R(0, 6.28), vx3: R(6, 14), ry: R(0, 6.28), vy3: R(3, 9),
+        w: k === 'paper' ? R(6, 10) : k === 'disc' ? R(5, 7) : R(26, 40), h: k === 'paper' ? R(10, 15) : 0, life: 0, max: R(3.2, 4.3), drag: k === 'curl' ? 2.2 : 2.9, term: k === 'curl' ? R(150, 200) : R(95, 150), sw: R(18, 42), sf: R(1.6, 3.2), ph: R(0, 6.28) });
+    }
+  };
+  const shade = (p, f) => f >= 0 ? p.c[0] : p.c[1];
   let t0 = null, last = 0, fired = 0;
-  const bottleC = () => { const b = $('.podium .bottle, .claimhero .bottle'); if (!b) return [195, 250]; const a = $('#area').getBoundingClientRect(), r = b.getBoundingClientRect(), sc = a.width / 390; return [(r.left + r.width / 2 - a.left) / sc, (r.top + r.height * .45 - a.top) / sc]; };
   const frame = now => {
-    if (!cv.isConnected) return; if (t0 == null) t0 = now; const t = (now - t0) / 1000, dt = Math.min(.033, t - last); last = t;
-    if (fired === 0 && t > .3) { fired = 1; buzz(); burst(52, 756, -60, 90); burst(338, 756, -120, 90); sparks(...bottleC()); }
-    if (fired === 1 && t > .62) { fired = 2; burst(52, 756, -66, 55, .8); burst(338, 756, -114, 55, .8); }
-    x.clearRect(0, 0, W, H);
-    // muzzle flash with rays
-    flashes.forEach(f => { f.t += dt; if (f.t > .32) return; const k = 1 - f.t / .32, r = 26 + f.t * 260, g = x.createRadialGradient(f.x, f.y, 0, f.x, f.y, r); g.addColorStop(0, `rgba(255,243,196,${.95 * k})`); g.addColorStop(.4, `rgba(246,196,69,${.45 * k})`); g.addColorStop(1, 'rgba(246,196,69,0)'); x.fillStyle = g; x.beginPath(); x.arc(f.x, f.y, r, 0, 7); x.fill();
-      x.save(); x.translate(f.x, f.y); x.rotate(f.a * Math.PI / 180); x.strokeStyle = `rgba(255,255,255,${.8 * k})`; x.lineCap = 'round'; for (let i = -3; i <= 3; i++) { x.lineWidth = 2.5 - Math.abs(i) * .5; x.beginPath(); const a = i * .18; x.moveTo(Math.cos(a) * 20, Math.sin(a) * 20); x.lineTo(Math.cos(a) * (60 + f.t * 380), Math.sin(a) * (60 + f.t * 380)); x.stroke(); } x.restore(); });
-    // shockwave ring around the bottle
-    rings.forEach(g => { g.t += dt; if (g.t > .7) return; const k = 1 - g.t / .7; x.strokeStyle = `rgba(255,224,138,${.7 * k})`; x.lineWidth = 3 * k + .5; x.beginPath(); x.arc(g.x, g.y, 30 + g.t * 300, 0, 7); x.stroke(); });
-    let alive = 0;
-    for (const p of P) { p.life += dt; if (p.life > p.max) continue; alive++;
-      const d = Math.pow(p.drag, dt); p.vx *= d; p.vy = p.vy * d + p.g * dt; if (p.vy > p.term) p.vy = p.term;
-      p.x += (p.vx + (p.vy > 0 ? Math.sin(p.life * p.sp2) * p.sw : 0)) * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.fl += p.vf * dt;
-      const al = Math.min(1, (p.max - p.life) / .6);
-      if (p.k === 'ribbon') { p.tr.push([p.x, p.y]); if (p.tr.length > p.len) p.tr.shift(); if (p.tr.length > 2) { x.lineCap = 'round'; x.lineJoin = 'round';
-          for (let pass = 0; pass < 2; pass++) { x.beginPath(); p.tr.forEach(([px, py], i) => { const o = Math.sin(i * .9 + p.fl) * 5 * (i / p.tr.length), X = px + o, Y = py + o * .4; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.globalAlpha = al * (pass ? .55 : 1); x.strokeStyle = pass ? p.c[1] : p.c[0]; x.lineWidth = pass ? 1.4 : 4.2; x.stroke(); } x.globalAlpha = 1; } continue; }
-      x.save(); x.globalAlpha = al; x.translate(p.x, p.y); x.rotate(p.rot);
-      if (p.k === 'foil') { const cf = Math.cos(p.fl), front = cf >= 0; x.scale(1, Math.max(.08, Math.abs(cf))); x.fillStyle = front ? p.c[0] : p.c[1]; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); if (front) { x.fillStyle = 'rgba(255,255,255,.45)'; x.fillRect(-p.w / 2, -p.h / 2, p.w * .32, p.h); } }
-      else if (p.k === 'dot') { x.scale(Math.max(.15, Math.abs(Math.cos(p.fl))), 1); x.fillStyle = p.c[0]; x.beginPath(); x.arc(0, 0, p.w / 2, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.beginPath(); x.arc(-p.w * .12, -p.w * .12, p.w * .18, 0, 7); x.fill(); }
-      else { const tw = .55 + .45 * Math.abs(Math.sin(p.fl)); x.scale(tw, tw); x.shadowColor = p.c[0]; x.shadowBlur = 10; x.fillStyle = p.k === 'glint' ? p.c[0] : p.c[1]; star4(p.k === 'glint' ? p.w : p.w * 1.5); x.shadowBlur = 0; x.fillStyle = '#fff'; star4((p.k === 'glint' ? p.w : p.w * 1.5) * .45); }
-      x.restore(); }
-    if (fired === 2 && !alive && t > 1.2) { cv.remove(); wrap.remove(); return; }
+    if (!cv.isConnected) return; if (t0 == null) t0 = now; const t = (now - t0) / 1000, dt = Math.min(.033, Math.max(0, t - last)); last = t;
+    if (fired === 0 && t > .32) { fired = 1; buzz(); shoot(44, 770, -66, 62, 1); shoot(346, 770, -114, 62, 1); }
+    if (fired === 1 && t > .58) { fired = 2; shoot(44, 770, -72, 30, .82); shoot(346, 770, -108, 30, .82); }
+    x.clearRect(0, 0, W, H); let alive = 0;
+    for (const p of P) {
+      p.life += dt; if (p.life > p.max || p.y > H + 40) continue; alive++;
+      const d = Math.exp(-p.drag * dt); p.vx *= d; p.vy = p.vy * d + 980 * dt; if (p.vy > p.term) p.vy = p.term;
+      const flutter = p.vy > 0 ? Math.sin(p.life * p.sf + p.ph) * p.sw : 0;
+      p.x += (p.vx + flutter) * dt; p.y += p.vy * dt; p.rz += p.vz * dt; p.rx += p.vx3 * dt; p.ry += p.vy3 * dt;
+      x.save(); x.globalAlpha = Math.max(0, Math.min(1, (p.max - p.life) / .7, p.life / .06)); x.translate(p.x, p.y); x.rotate(p.rz);
+      if (p.k === 'paper') { const sx = Math.cos(p.ry), sy = Math.cos(p.rx); x.scale(Math.max(.06, Math.abs(sx)), Math.max(.06, Math.abs(sy)));
+        x.fillStyle = shade(p, sx * sy); x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        const gl = Math.abs(Math.sin(p.rx * 1.3)); if (gl > .6) { x.fillStyle = `rgba(255,255,255,${(gl - .6) * 1.6})`; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); } }
+      else if (p.k === 'disc') { const sx = Math.cos(p.ry); x.scale(Math.max(.12, Math.abs(sx)), 1); x.fillStyle = shade(p, sx); x.beginPath(); x.arc(0, 0, p.w / 2, 0, 7); x.fill(); }
+      else { // curled streamer: a short twisting ribbon with light and dark faces
+        const n = 14, seg = p.w / n; let prev = null;
+        for (let i = 0; i <= n; i++) { const u = i / n, tw = Math.cos(p.rx + u * 5.2), px = (u - .5) * p.w, py = Math.sin(u * 6.2 + p.ry) * 5.5;
+          if (prev) { x.beginPath(); x.moveTo(prev[0], prev[1]); x.lineTo(px, py); x.strokeStyle = shade(p, tw); x.lineWidth = 1.2 + 3.2 * Math.abs(tw); x.lineCap = 'round'; x.stroke(); }
+          prev = [px, py]; } }
+      x.restore();
+    }
+    if (fired === 2 && !alive) { cv.remove(); wrap.remove(); return; }
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
@@ -1236,9 +2181,10 @@ function docSheet(name) { const P = name.startsWith('Privacy');
   const pts = P ? ['We collect your mobile number, age, weight, activity, city and your sips.', 'We use them to set your goal, adjust it on hot days and send reminders.', 'Your data is not sold to anyone.', 'You can export or delete your data any time in Settings.', 'Offers on WhatsApp are sent only if you tick that box.'] : ['Hydration Care gives general wellness guidance, not medical advice.', 'You must be 18 or older, or have a parent or guardian agree.', 'A bottle is linked to one mobile number at a time.', 'The bottle warranty is 1 year from the order or invoice date.', 'Premium is a yearly plan, billed through the App Store or Google Play.'];
   $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet"><div class="grab"></div><div class="h2">${P ? 'Privacy Policy' : 'Terms'}</div><p class="xs mt4">Summary for the prototype. The full legal text replaces this.</p><ul class="sm mt12" style="padding-left:18px;line-height:1.6;color:var(--ink)">${pts.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn p mt16" onclick="closeLayer()">Close</button></div>`; }
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.ccard .tx a'); if (!a) return; e.stopPropagation(); e.preventDefault(); docSheet(a.textContent.trim()); }, true);
-function resetAll() { Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, logs: [], lastTap: 0, moved: false, appInstalled: true, consent: { age: false, terms: false }, mf: { i: 0, right: 0 } }); S.sip = SIP; }
+function resetAll() { Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, logs: [], lastTap: 0, moved: false, appInstalled: true, consent: { age: false, terms: false }, mf: { i: 0, right: 0 }, age: 29, gender: '', weight: 72, activity: 'moderate', city: 'Ahmedabad', conds: [], wake: 420, firstSip: 480, homeAt: 1140, bed: 1320, interval: 60, goalAdj: 0, sipCustom: false }); recalc(); S.sip = SIP; }
 function preset(id) { const own = () => { S.signedIn = true; S.consented = true; };
-  if (['ready', 'home', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
+  if (id === 'home4' || id === 'targets') ttSeed();
+  if (['ready', 'home', 'home2', 'home3', 'home4', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
   else if (id === 'other') S.bottle = 'other';
   else if (id === 'moved' || id === 'takeback') { own(); S.bottle = 'moved'; S.hasBottle = false; S.nBottles = 0; }
   else if (id === 'added') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(2, S.nBottles); }
@@ -1258,14 +2204,56 @@ function tapLog(mode) {
     else notif(S.platform === 'ios' ? 'NFC Tag' : 'Android', S.platform === 'ios' ? 'Open "Hydration Care"' : 'Open link?', 'tap.boldstuff.in · Hydration Care', run);
     return;
   }
-  if (S.cur !== 'home') goRaw('home');
+  if (S.cur !== 'home' && S.cur !== 'home2' && S.cur !== 'home3' && S.cur !== 'home4') goRaw('home');
   const now = Date.now();
-  if (S.lastTap && now - S.lastTap < 45000) { setTimeout(() => toast('Already logged', `Taps within 45 s count once · ${Math.ceil((45000 - (now - S.lastTap)) / 1000)} s left`, 'clock'), 150); return; }
+  const wait = sipWait(); if (wait) { setTimeout(mythStop, 150); return; }
   const fin = () => { S.lastTap = Date.now(); addSip('nfc'); };
   if (mode === 'open') { if (S.platform === 'ios') iosSheet(fin); else setTimeout(fin, 120); }
   else notif(S.platform === 'ios' ? 'NFC Tag' : 'Android', S.platform === 'ios' ? 'Open "Hydration Care"' : 'Open link?', S.platform === 'ios' ? `Tap to log your sip from ${MODELS[S.model][0]} bottle.` : 'tap.boldstuff.in · Hydration Care', fin);
 }
-function addManual(ml = S.sip) { const now = Date.now(); if (S.lastTap && now - S.lastTap < 45000) return toast('Already logged', 'Sips within 45 s count once', 'clock'); S.lastTap = now; addSip('manual', ml); }
+function addManual(ml = S.sip) { const wait = sipWait(); if (wait) return mythStop(); S.lastTap = Date.now(); addSip('manual', ml); }
+/* 2 sips back to back are fine; a 3rd within 45 s of the 2nd waits, with a live counter */
+function sipWait() {
+  const T = S.logs.filter(l => !l.del && !l.sim && l.ts && (l.src === 'nfc' || l.src === 'manual')).map(l => l.ts).slice(-2);
+  if (T.length < 2 || T[1] - T[0] >= 45000) return 0;
+  const r = 45000 - (Date.now() - T[1]); return r > 0 ? r : 0;
+}
+/* 3rd sip within 45 s: not logged. A full-screen Myth or Fact explains why, no timer. */
+const GULP = [
+  ['Drinking a lot of water in one go hydrates you faster.', 'Your kidneys can clear only about 0.8 to 1 litre an hour. Water drunk faster than that mostly passes straight out. Small sips spread through the day keep you better hydrated.'],
+  ['If you are behind on your goal, catch up all at once.', 'Gulping a lot of water fast can dilute the salt in your blood. Steady sips through the day are safer.'],
+  ['The more water in one sitting, the better.', 'Your kidneys handle water best a little at a time. Ayurveda said the same long ago: drink a little, often.'],
+];
+let GULPi = 0;
+function mythStop() {
+  const L = $('#layer'); L.querySelectorAll('.toast,.mstop').forEach(x => x.remove()); buzz();
+  const [q, a] = GULP[GULPi++ % GULP.length];
+  const d = document.createElement('div'); d.className = 'mstop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Myth or fact');
+  const drops = [[38, 70, 0], [150, 78, .5], [30, 100, 1.1], [158, 108, .8]].map(([x, y, dl]) => `<path class="dp" style="animation-delay:${dl}s" d="M${x} ${y}c-3 5-5 8-5 10.5a5 5 0 0 0 10 0c0-2.5-2-5.5-5-10.5z" fill="#3FC4EA"/>`).join('');
+  const spl = [[76, 30, -.2, 0], [96, 22, 0, .3], [116, 30, .2, .6]].map(([x, y, r, dl]) => `<ellipse class="sp" style="animation-delay:${dl}s" cx="${x}" cy="${y}" rx="4" ry="6" fill="#7FDDF4"/>`).join('');
+  d.innerHTML = `<div class="mst-in">
+    <svg class="mst-art" viewBox="0 0 190 170" aria-hidden="true"><defs>
+      <linearGradient id="mstw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ADAF5"/><stop offset=".55" stop-color="#1AABD8"/><stop offset="1" stop-color="#0A7DAE"/></linearGradient>
+      <linearGradient id="mstg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.95)"/><stop offset=".3" stop-color="rgba(225,244,251,.5)"/><stop offset="1" stop-color="rgba(255,255,255,.85)"/></linearGradient>
+      <clipPath id="mstc"><path d="M52 46h86l-10 104a9 9 0 0 1-9 8H71a9 9 0 0 1-9-8z"/></clipPath></defs>
+      <ellipse cx="95" cy="163" rx="56" ry="5" fill="rgba(11,37,64,.1)"/>
+      <path d="M52 46h86l-10 104a9 9 0 0 1-9 8H71a9 9 0 0 1-9-8z" fill="url(#mstg)"/>
+      <g clip-path="url(#mstc)"><rect x="40" y="46" width="110" height="120" fill="url(#mstw)"/><path d="M58 70l6 76" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/></g>
+      <path class="dome" d="M50 47c8-14 82-14 90 0z" fill="#3FC4EA"/>
+      <path d="M50 47c-6 8-10 16-12 26M140 47c6 8 10 18 11 30" fill="none" stroke="#3FC4EA" stroke-width="5" stroke-linecap="round"/>
+      ${spl}${drops}
+      <path d="M52 46h86l-10 104a9 9 0 0 1-9 8H71a9 9 0 0 1-9-8z" fill="none" stroke="rgba(11,37,64,.2)" stroke-width="2"/>
+    </svg>
+    <div class="mst-tag">Myth or fact?</div>
+    <div class="mst-q">“${q}”</div>
+    <div class="mst-card"><span class="mst-chip"><i>${ic('x', 11, 3.2)}</i>Myth</span><p>${a}</p></div>
+    <div class="mst-note">${ic('drop', 15)}<span>This sip wasn't logged. Pause, then tap again.</span></div>
+    <button class="btn p mst-go">Got it</button>
+    <p class="mst-src">General wellness guidance, not medical advice.</p>
+  </div>`;
+  d.querySelector('.mst-go').onclick = () => { d.classList.add('out'); setTimeout(() => d.remove(), 260); };
+  L.appendChild(d);
+}
 
 /* sip size / add water sheet with a real-looking glass */
 function sipSheet(mode) {
@@ -1278,7 +2266,7 @@ function sipSheet(mode) {
     <div class="h2 c">${tap ? 'Sip size' : 'Add water'}</div>
     <p class="sm c mt4">${tap ? 'How much you drink before each tap with this bottle.' : 'Pick how much you just drank.'}</p>
     <div class="glasswrap">
-      <svg class="glass" viewBox="0 0 128 176"><defs>
+      <div class="gcol"><svg class="glass" id="glass" viewBox="0 0 128 176" role="slider" aria-label="Drag the water to set the amount" aria-valuemin="50" aria-valuemax="250"><defs>
         <clipPath id="gc"><path d="M12 8h104l-11 152a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9z"/></clipPath>
         <linearGradient id="gwf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AD6F2"/><stop offset=".5" stop-color="#18A9D6"/><stop offset="1" stop-color="#0A6E9C"/></linearGradient>
         <linearGradient id="ggl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.9)"/><stop offset=".25" stop-color="rgba(220,240,248,.35)"/><stop offset=".8" stop-color="rgba(220,240,248,.2)"/><stop offset="1" stop-color="rgba(255,255,255,.7)"/></linearGradient></defs>
@@ -1293,7 +2281,8 @@ function sipSheet(mode) {
         <path d="M12 8h104l-11 152a10 10 0 0 1-10 9H33a10 10 0 0 1-10-9z" fill="none" stroke="rgba(11,37,64,.22)" stroke-width="2"/>
         <path d="M22 16 31 150" stroke="rgba(255,255,255,.95)" stroke-width="4" stroke-linecap="round"/>
         <path d="M24 160h80" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round" clip-path="url(#gc)"/>
-      </svg>
+        <g id="gh"><rect x="49" y="-1" width="30" height="14" rx="7" fill="#fff"/><path d="M60 4.5l4-3 4 3M60 7.5l4 3 4-3" fill="none" stroke="#0A8FBF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </svg><div class="ghint">Drag the water</div></div>
       <div><div class="sipnum" id="snum">0<small>ml</small></div><div class="xs mt8" id="ssub" style="max-width:140px"></div></div>
     </div>
     <div class="chips mt16" id="schips">${presets.map(([v, l]) => `<button class="chip" data-v="${v}" onclick="setSip(${v})">${v}<small>${l}</small></button>`).join('')}</div>
@@ -1302,11 +2291,20 @@ function sipSheet(mode) {
     <button class="btn p mt16" id="sgo" onclick="commitSip()"></button>
   </div>`;
   setSip(tap ? S.sip : 250);
+  glassDrag();
+}
+/* drag (or tap) the water in the glass to set the amount */
+function glassDrag() {
+  const g = $('#glass'); if (!g) return; let on = false;
+  const at = e => { const r = g.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * 176; setSip((166 - y) / 146 * 250); };
+  g.onpointerdown = e => { on = true; g.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) { } at(e); e.preventDefault(); };
+  g.onpointermove = e => { if (on) at(e); };
+  g.onpointerup = g.onpointercancel = () => { if (!on) return; on = false; g.classList.remove('drag'); };
 }
 function setSip(v) {
   v = Math.max(50, Math.min(250, Math.round(v / 10) * 10)); S.sh.v = v; const tap = S.sh.mode === 'tap';
   const n = $('#snum'); if (!n) return; n.innerHTML = `${v}<small>ml</small>`;
-  $('#gw').style.transform = `translateY(${166 - v / 250 * 146}px)`;
+  $('#gw').style.transform = `translateY(${166 - v / 250 * 146}px)`; $('#gh').style.transform = `translateY(${166 - v / 250 * 146}px)`; $('#glass').setAttribute('aria-valuenow', v);
   const r = $('#srange'); r.value = v; r.style.setProperty('--p', ((v - 50) / 200 * 100) + '%');
   document.querySelectorAll('#schips .chip').forEach(c => c.classList.toggle('on', +c.dataset.v === v));
   $('#ssub').innerHTML = tap ? `About <b>${Math.ceil(GOAL / v)} taps</b> to reach ${(GOAL / 1000).toFixed(2).replace(/0$/, '')} L${v === SIP ? '<br>Suggested for your goal' : ''}` : `Today: ${(logged() / 1000).toFixed(2)} → <b>${((logged() + v) / 1000).toFixed(2)} L</b>`;
@@ -1315,18 +2313,18 @@ function setSip(v) {
 }
 function commitSip() {
   const { mode, v } = S.sh; closeLayer();
-  if (mode === 'tap') { S.sip = v; if (S.cur === 'home' || S.cur === 'ready') render(); toast('Sip size saved', `Each tap now adds ${v} ml`, 'drop'); }
+  if (mode === 'tap') { S.sip = v; S.sipCustom = true; if (S.cur === 'home' || S.cur === 'home2' || S.cur === 'home3' || S.cur === 'home4' || S.cur === 'ready') render(); toast('Sip size saved', `Each tap now adds ${v} ml`, 'drop'); }
   else addManual(v);
 }
 function addSip(src, ml = S.sip) {
-  const before = logged(); const e = { ml, src, t: nowT(), ts: Date.now(), id: ++S.seq }; S.logs.push(e); buzz();
+  const before = logged(); const e = { ml, src, bm: S.model, t: nowT(), ts: Date.now(), mn: nowMin(), id: ++S.seq }; S.logs.push(e); buzz();
   const win = m => S.logs.filter(l => !l.del && l.ts && l.ts > Date.now() - m * 60000).reduce((x, l) => x + l.ml, 0);
   const lim = win(180) > 2000 ? 'Over 2 litres in 3 hours. Please stop for a while.' : win(60) > 1000 ? 'Over 1 litre this hour. Easy does it.' : win(30) > 750 ? 'Small, steady sips work better.' : win(10) > 500 ? 'Saved · no points for this sip' : '';
   const fg = $('#rfg'); if (fg) { const c = 2 * Math.PI * 143; fg.setAttribute('stroke-dashoffset', c * (1 - Math.min(1, logged() / GOAL))); }
   const gl = $('.ringwrap .globe'); if (gl) { gl.dataset.level = logged() / GOAL; gl._kick = 1; }
   const lv = $('#lv'); if (lv) countUp(lv, before, logged());
   const s1 = $('#st1'); if (s1) s1.textContent = `${sipsN()}/${taps()}`; const s2 = $('#st2'); if (s2) s2.textContent = (Math.max(0, GOAL - logged()) / 1000).toFixed(1) + ' L';
-  const l = $('#logl'); if (l) l.innerHTML = logList(true);
+  const l = $('#logl'); if (l) l.innerHTML = logList(true); lvUpdate();
   const rw = $('#ringw'); if (rw) { const a = $('#area').getBoundingClientRect(), r = rw.getBoundingClientRect(), sc = a.width / 390, cx = (r.left + r.width / 2 - a.left) / sc, cy = (r.top + r.height / 2 - a.top) / sc;
     for (let i = 0; i < 2; i++) { const d = document.createElement('div'); d.className = 'ripple'; Object.assign(d.style, { width: '200px', height: '200px', left: (cx - 100) + 'px', top: (cy - 100) + 'px', animationDelay: i * .18 + 's' }); $('#layer').appendChild(d); setTimeout(() => d.remove(), 1300); }
     const f = document.createElement('div'); f.className = 'floater'; f.textContent = `+${ml} ml`; Object.assign(f.style, { left: (cx - 40) + 'px', top: (cy - 150) + 'px' }); $('#layer').appendChild(f); setTimeout(() => f.remove(), 1300); }
@@ -1350,7 +2348,7 @@ function notif(app, title, body, onTap) {
   L.appendChild(n); setTimeout(() => n.isConnected && n.remove(), 7000);
 }
 function pickPlan(el) { document.querySelectorAll('#plans .plan').forEach(p => p.classList.toggle('on', p === el)); }
-function toggleConsent(el, k) { S.consent[k] = !S.consent[k]; el.classList.toggle('on', S.consent[k]); el.querySelector('.check').classList.toggle('on', S.consent[k]); const ok = S.consent.age && S.consent.terms, b = $('#cgo'); b.disabled = !ok; b.textContent = ok ? 'Agree & continue' : 'Tick the first two to continue'; }
+function toggleConsent(el, k) { S.consent[k] = !S.consent[k]; el.classList.toggle('on', S.consent[k]); el.querySelector('.check').classList.toggle('on', S.consent[k]); const ok = S.consent.terms, b = $('#cgo'); b.disabled = !ok; b.textContent = ok ? 'Agree & continue' : 'Tick the box to continue'; }
 function closeLayer() { $('#layer').innerHTML = ''; }
 
 /* ---------- ROUTER ---------- */
@@ -1371,7 +2369,7 @@ function go(id) {
     else { S.bottle = 'mine'; S.hasBottle = true; S.nBottles++; }
   }
   if (id === 'consent' && ['claimed', 'claimed2', 'nobottle'].includes(from)) { const inp = $('#view input'); if (inp && inp.value.trim()) S.name = inp.value.trim(); if (S.consented) id = 'home'; }
-  if (id === 'ready' && from === 'consent') { S.consented = true; S.signedIn = true; if (!S.hasBottle) id = 'home'; }
+  if (id === 'ready' && from === 'consent') { S.consented = true; S.signedIn = true; id = 'about'; }
   if (id === 'home') S.signedIn = true;
   goRaw(id);
 }
@@ -1387,7 +2385,8 @@ function render() {
   renderNav(); renderNotes(); sync();
 }
 function renderNav() {
-  const g = {}; Object.values(SC).forEach(s => (g[s.g] = g[s.g] || []).push(s)); let n = 0;
+  const g = {}, seen = new Set(); FLOW.forEach(([k, ids]) => ids.forEach(id => { if (SC[id]) { (g[k] = g[k] || []).push(SC[id]); seen.add(id); } }));
+  Object.values(SC).forEach(s => { if (!seen.has(s.id)) (g[s.g] = g[s.g] || []).push(s); }); let n = 0;
   $('#nav').innerHTML = `<div class="brand"><i>${ic('drop', 20, 0).replace('fill="none"', 'fill="currentColor"')}</i><div><b>Bottle tap flow</b><small>PRD prototype · real product</small></div></div>` +
     Object.entries(g).map(([k, l]) => `<h4>${k}</h4>${l.map(s => `<button class="${S.cur === s.id ? 'on' : ''}" onclick="jump('${s.id}')"><span class="n">${String(++n).padStart(2, '0')}</span>${s.t}</button>`).join('')}`).join('');
   $('#cap').innerHTML = `<button onclick="back()">← Back</button><b>${SC[S.cur].t}</b><span style="opacity:.6">${SC[S.cur].g}</span>`;
@@ -1411,6 +2410,16 @@ function panel() {
     <button onclick="S.signedIn=true;S.consented=true;S.bottle='moved';S.hasBottle=false;sync();tapLog('open')">Owner taps again<small>take it back?</small></button>
     <button onclick="S.signedIn=true;S.consented=true;S.hasBottle=true;S.nBottles=Math.max(1,S.nBottles);S.bottle='new';sync();tapLog('open')">Second bottle<small>one tap, no OTP</small></button>
     <button onclick="S.mf.i=0;jump('myth')">Myth or Fact<small>today's card</small></button>
+    <button onclick="simSips(4)">Bottle level<small>drink 4 sips (Home B)</small></button>
+    <button onclick="simSips(4,'home3')">Bottle level<small>drink 4 sips (Home C)</small></button>
+    <button onclick="ttClock(680)">Time targets: clock<small>11:20 AM · inside Morning</small></button>
+    <button onclick="ttClock(755)">Time targets: clock<small>12:35 PM · behind, near the end</small></button>
+    <button onclick="ttClock(810)">Time targets: clock<small>1:30 PM · between targets</small></button>
+    <button onclick="ttClock(1150)">Time targets: clock<small>7:10 PM · all done</small></button>
+    <button onclick="S.tnow=835;ttNotif('start')">Time target starts<small>notification</small></button>
+    <button onclick="S.tnow=785;ttNotif('end')">Time target ends<small>notification</small></button>
+    <button onclick="S.ttFree=true;jump('targets');setTimeout(ttAdd,350)">Free plan: 3rd target<small>Premium upsell</small></button>
+    <button onclick="S.ttFree=false;jump('targets');setTimeout(()=>{ttSheet(null);S.te.s=720;S.te.e=840;S.te.ml=2500;ttDraw()},350)">Time target too high<small>safety + overlap check</small></button>
     <button onclick="jump('premium')">Free period ending<small>yearly plan offer</small></button>
     <button onclick="S.bottle='unknown';sync();tapLog('open')">Unknown tag<small>not genuine</small></button>
     <button onclick="S.appInstalled=false;sync();tapLog('closed')">No app<small>tag opens web</small></button>
