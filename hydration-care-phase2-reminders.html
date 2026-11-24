@@ -887,6 +887,75 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .rm-steps{margin:0;padding-left:20px}.rm-steps li{font-size:14px;line-height:1.45;color:var(--ink);margin:6px 0;font-weight:600}
 .rm-x{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2);line-height:1.4}
 .rm-x svg{flex:none;color:var(--accent);margin-top:1px}
+/* ===== PHASE 2: HISTORY ===== */
+.hs-link{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.hs-link button{text-transform:none;letter-spacing:0;font-size:13px;font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:3px}
+.hs-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(11,37,64,.06)}
+.hs-tabs button{height:36px;border-radius:11px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.hs-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px -2px rgba(11,37,64,.25)}
+.hs-nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.hs-nav b{font-size:16px;font-weight:800;color:var(--ink)}
+.hs-nav button{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.85);border:1px solid rgba(11,37,64,.08);color:var(--ink)}
+.hs-nav button:disabled{opacity:.3}
+.hs-sum{margin-top:12px;border-radius:24px;padding:16px;background:radial-gradient(120% 100% at 0 0,#DDF4FB,rgba(255,255,255,.92) 60%);border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 34px -22px rgba(11,37,64,.4)}
+.hs-big{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.hs-big small{font-size:15px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-left:4px}
+.hs-bar{position:relative;height:10px;border-radius:99px;background:rgba(11,37,64,.08);margin-top:12px;overflow:hidden}
+.hs-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3FC4EA,#0A8FBF)}
+.hs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hs-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:800;background:rgba(11,37,64,.06);color:var(--ink-2)}
+.hs-chip.ok{background:#E3F6EA;color:#0F7A3D}.hs-chip.no{background:#FFF1DC;color:#9A5B00}.hs-chip.hot{background:#FFE9D6;color:#A04A0B}.hs-chip.rest{background:#EEF1F4;color:#5B6B79}
+.hs-h{margin-top:20px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.hs-hours{display:flex;align-items:flex-end;gap:3px;height:92px;margin-top:10px;padding:0 2px;border-bottom:1.5px solid rgba(11,37,64,.12)}
+.hs-hours div{position:relative;flex:1;height:100%;display:flex;align-items:flex-end}
+.hs-hours i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#3FC4EA,#0A8FBF)}
+.hs-hours i.lo{background:#F5C77A}
+.hs-hours em{position:absolute;left:0;right:0;border-top:2px dashed rgba(11,37,64,.28)}
+.hs-hl{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-top:4px}
+.hs-tt{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
+.hs-tt:last-child{border-bottom:0}
+.hs-tt i{width:10px;height:10px;border-radius:3px;flex:none}
+.hs-tt span{margin-left:auto;font-size:12.5px;font-weight:800}
+.hs-e{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.hs-e:last-child{border-bottom:0}
+.hs-e .t{font-size:14.5px;font-weight:800;color:var(--ink)}.hs-e .s{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+.hs-e.neg .t{color:#9A5B00}
+.hs-e .x{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--ink-3);flex:none}
+.hs-e .lk{opacity:.45}
+.hs-wk{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:170px;margin-top:12px;align-items:end}
+.hs-wk .gl{position:absolute;left:0;right:0;border-top:2px dashed rgba(15,122,61,.45);pointer-events:none}
+.hs-wk .gl b{position:absolute;right:0;top:-18px;font-size:10.5px;font-weight:800;color:#0F7A3D}
+.hs-wk .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;cursor:pointer}
+.hs-wk .c small{font-size:10.5px;font-weight:800;color:var(--ink-2)}
+.hs-wk .c .col{width:100%;border-radius:10px 10px 4px 4px;background:#BFE9F6}
+.hs-wk .c.met .col{background:linear-gradient(180deg,#3FC4EA,#0A8FBF)}
+.hs-wk .c.rest .col{background:repeating-linear-gradient(135deg,#E6EAEE 0 6px,#F2F4F6 6px 12px);height:28px!important}
+.hs-wk .c.fut .col{background:transparent;border:1.5px dashed rgba(11,37,64,.15);height:20px!important}
+.hs-wk .c.today .col{outline:2px solid var(--ink);outline-offset:2px}
+.hs-wk .d{font-size:12px;font-weight:800;color:var(--ink-3)}
+.hs-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.hs-stats div{border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.9);border:1px solid rgba(11,37,64,.06)}
+.hs-stats b{display:block;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.hs-stats small{font-size:12px;font-weight:700;color:var(--ink-3)}
+.hs-ins{display:flex;gap:10px;margin-top:12px;padding:12px 14px;border-radius:18px;background:#E6F6FC;font-size:13.5px;line-height:1.45;font-weight:600;color:#075E7E}
+.hs-ins svg{flex:none;margin-top:2px}
+.hs-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.hs-cal .w{font-size:11px;font-weight:800;color:var(--ink-3);text-align:center}
+.hs-cal button{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink-2);background:rgba(11,37,64,.04)}
+.hs-cal button.met{background:#0A9CC7;color:#fff}
+.hs-cal button.part{background:#BFE9F6;color:#075E7E}
+.hs-cal button.miss{background:#fff;border:1.5px solid rgba(11,37,64,.1)}
+.hs-cal button.rest{background:repeating-linear-gradient(135deg,#E6EAEE 0 5px,#F2F4F6 5px 10px);color:#5B6B79}
+.hs-cal button.fut,.hs-cal button.nod{background:transparent;color:rgba(11,37,64,.25)}
+.hs-cal button.today{outline:2.5px solid var(--ink);outline-offset:1px}
+.hs-cal span{aspect-ratio:1}
+.hs-leg{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.hs-leg i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:4px;vertical-align:-1px}
+.hs-by{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:10px}
+.hs-by i{display:block;height:100%}
+.hs-byl{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:10px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.hs-byl span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hs-byl b{float:right;color:var(--ink)}
 .notif.rm{cursor:default}
 .notif .app{height:auto}
 .notif .nact{display:flex;gap:8px;margin-top:10px}
@@ -2032,7 +2101,7 @@ function rmSend(kind, title, body, why, plus = true) {
   n.onclick = e => { const a = e.target.closest('button'); if (!a) { n.remove(); return; }
     if (a.dataset.a === 'open') { n.remove(); if (S.cur !== 'home4') jump('home4'); return; }
     if (a.classList.contains('done')) return;
-    a.classList.remove('pr'); a.classList.add('done'); a.innerHTML = `${ic('check', 13, 3)} Logged`; S.rm.ign = 0; addManual(S.sip); setTimeout(() => n.isConnected && n.remove(), 1800); };
+    a.classList.remove('pr'); a.classList.add('done'); a.innerHTML = `${ic('check', 13, 3)} Logged`; S.rm.ign = 0; const sq = S.seq; addManual(S.sip); if (S.seq > sq) S.logs[S.logs.length - 1].via = 'notif'; setTimeout(() => n.isConnected && n.remove(), 1800); };
   L.appendChild(n); setTimeout(() => n.isConnected && n.remove(), 12000); rmWhy(true, why);
   if (S.cur === 'rinbox') rerender();
 }
@@ -2159,6 +2228,120 @@ def('rios', { g: 'Phase 2 · Reminders & daily plan', t: 'How reminders work (iP
 /* ---- demo helpers ---- */
 function rmMidnight() { if (S.cur !== 'home4') jump('home4'); S.tnow = 1470; addManual(S.sip); setTimeout(() => { rerender(); toast('Counted for today', `Your day resets at wake-up (${fmtT(S.wake)}), not at midnight`, 'clock'); }, 300); }
 function rmHealth() { const on = !rmHC(); S.conds = on ? ['Kidney condition'] : []; if (on && S.rm.hot) { S.rm.hot = false; GOAL -= 250; } if (S.cur !== 'home4') jump('home4'); else rerender(); toast(on ? 'Health condition on' : 'Health condition off', on ? 'Goal stays at the base value; doctor note shown' : 'Back to normal', 'info'); }
+/* ===================== PHASE 2: HISTORY =====================
+   Day / Week / Month. Today comes from the live log; earlier days are demo data (5 weeks).
+   Decisions: corrections count and are shown; goal met is judged against that day's goal (hot days higher);
+   rest days (weekend reminders off) never break or extend a streak; bars are capped so more is never "better";
+   sips can be deleted from today and yesterday only; history is kept for the life of the account. */
+const HS_BASE = new Date(2026, 10, 25), HS_GOAL = 2870, HS_DAYS = 34;
+const hsDate = d => new Date(HS_BASE.getTime() - d * 864e5);
+const hsWd = d => (hsDate(d).getDay() + 6) % 7;
+const hsLbl = (d, long) => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : hsDate(d).toLocaleDateString('en-IN', long ? { weekday: 'long', day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric', month: 'short' });
+const HS_COL = { Office: '#0A9CC7', Gym: '#7C3AED', Home: '#F08A24', Manual: '#94A3B8' };
+S.hv = { tab: 'day', d: 0, w: 0, m: 0 };
+function hsGen() {
+  let a = 20261125; const R = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const miss = { 12: .55, 26: .48, 30: .6, 27: .82, 31: .86 }, out = {};
+  for (let d = 1; d <= HS_DAYS; d++) {
+    const wd = hsWd(d), we = wd >= 5, rest = d === 3 || d === 4, hot = d === 6, goal = hot ? HS_GOAL + 250 : HS_GOAL;
+    const pct = rest ? .6 : miss[d] || (1 + R() * .1), target = goal * pct + (d === 1 ? 300 : 0), E = []; let id = 0;
+    const add = (mn, bottle, src) => { const ml = src === 'manual' ? 250 : bottle === 'Home' ? 250 : bottle === 'Gym' ? 150 : 210; E.push({ id: ++id, mn, ml, src, bottle: src === 'manual' ? null : bottle }); };
+    for (let t = 480; t <= 1260; t += 60) {
+      const p = (!we && t >= 840 && t < 1020) ? .42 : rest ? .5 : .92; if (R() > p) continue;
+      const bottle = t >= 1140 || we ? 'Home' : (t >= 1020 && R() < .6 ? 'Gym' : 'Office'), r = R();
+      add(t + Math.floor(R() * 40), bottle, r < .12 ? 'manual' : r < .22 ? 'notif' : 'nfc');
+    }
+    const sum = () => E.reduce((x, e) => x + e.ml, 0);
+    while (sum() < target) { const t = 480 + Math.floor(R() * 27) * 30; if (!we && t >= 840 && t < 1020 && R() < .75) continue; add(t + Math.floor(R() * 20), t >= 1140 || we ? 'Home' : (t >= 1020 && R() < .6 ? 'Gym' : 'Office'), R() < .1 ? 'notif' : 'nfc'); }
+    while (pct < 1 && sum() > target + 120) E.splice(Math.floor(R() * E.length), 1);
+    if (d === 1) E.push({ id: ++id, mn: 1010, ml: -300, src: 'adjust', note: 'Corrected at refill: bottle still had water' });
+    E.sort((x, y) => x.mn - y.mn); out[d] = { d, goal, hot, rest, E };
+  }
+  return out;
+}
+const HS = hsGen();
+function hsDay(d) {
+  if (d === 0) { const bn = m => (S.bots || []).find(b => b.model === m); return { d: 0, goal: GOAL, hot: S.rm.hot, rest: rmOffToday(), live: true,
+    E: S.logs.filter(l => !l.del).map(l => ({ id: l.id, mn: l.mn != null ? l.mn : nowMin(), ml: l.ml, src: l.src === 'adjust' ? 'adjust' : l.via === 'notif' ? 'notif' : l.src === 'manual' ? 'manual' : 'nfc', bottle: l.src === 'nfc' ? ((bn(l.bm) || {}).nick || 'Office') : null, note: l.note })).sort((x, y) => x.mn - y.mn) }; }
+  const D = HS[d]; return D ? { ...D, E: D.E.filter(e => !e.del) } : null;
+}
+const hsTot = D => D ? Math.max(0, D.E.reduce((x, e) => x + e.ml, 0)) : 0;
+const hsMet = D => D && !D.rest && hsTot(D) >= D.goal;
+function hsPace(D) { if (!D || D.rest) return null; const per = D.goal / SLOTS, end = D.live ? Math.min(nowMin(), rmLast()) : rmLast(); let ok = 0, n = 0;
+  for (let t = S.firstSip; t <= end; t += S.interval) { const due = (Math.floor((t - S.firstSip) / S.interval) + 1) * per, cum = D.E.filter(e => e.mn <= t + 59).reduce((x, e) => x + e.ml, 0); n++; if (cum >= due - per) ok++; }
+  return n ? Math.round(ok / n * 100) : null; }
+function hsStreaks() { let cur = 0, best = 0, run = 0, started = false;
+  const t = hsDay(0), from = hsMet(t) ? 0 : 1;
+  for (let d = from; d <= HS_DAYS; d++) { const D = hsDay(d); if (D.rest) continue; if (hsMet(D)) { if (!started) cur++; } else started = true; }
+  for (let d = HS_DAYS; d >= 0; d--) { const D = hsDay(d); if (D.rest) continue; if (hsMet(D)) best = Math.max(best, ++run); else run = 0; }
+  return { cur, best }; }
+const hsL = ml => (ml / 1000).toFixed(2).replace(/0$/, '') + ' L';
+function hsIco(e) { return e.src === 'adjust' ? ic('undo', 17) : e.src === 'manual' ? ic('plus', 17) : e.src === 'notif' ? ic('bell', 17) : ic('nfc', 17); }
+function hsWhat(e) { return e.src === 'adjust' ? (e.note || 'Corrected at refill') : e.src === 'manual' ? 'Added manually' : e.src === 'notif' ? '+1 sip from a reminder' : `${e.bottle || 'Office'} bottle · tap`; }
+function hsDel(d, id) {
+  if (d >= 2) return toast('Older days are read-only', 'You can delete sips from today and yesterday only', 'lock');
+  if (d === 0) { const l = S.logs.find(x => x.id === id); if (!l) return; l.del = true; rerender(); toast('Sip deleted', `${l.ml} ml removed from today`, 'check', () => { l.del = false; rerender(); }); return; }
+  const e = HS[d].E.find(x => x.id === id); e.del = true; rerender(); toast('Sip deleted', `${e.ml} ml removed from yesterday`, 'check', () => { e.del = false; rerender(); });
+}
+function hsDayView() {
+  const d = S.hv.d, D = hsDay(d), tot = hsTot(D), pc = Math.round(tot / D.goal * 100), pace = hsPace(D), per = D.goal / SLOTS;
+  const hrs = []; for (let h = 7; h < 23; h++) hrs.push(D.E.filter(e => e.src !== 'adjust' && e.mn >= h * 60 && e.mn < h * 60 + 60).reduce((x, e) => x + e.ml, 0));
+  const mx = Math.max(per * 2, ...hrs), planned = h => h * 60 >= S.firstSip && h * 60 <= rmLast();
+  const tt = (!D.rest && hsWd(d) < 5 && S.tt) ? S.tt.list.filter(w => w.on) : [];
+  return `<div class="hs-nav"><button onclick="S.hv.d=Math.min(${HS_DAYS},S.hv.d+1);rerender()" ${d >= HS_DAYS ? 'disabled' : ''} aria-label="Earlier day">${ic('back', 18)}</button><b>${hsLbl(d, true)}</b><button onclick="S.hv.d=Math.max(0,S.hv.d-1);rerender()" ${d <= 0 ? 'disabled' : ''} aria-label="Later day">${ic('back', 18).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
+    <div class="hs-sum"><div class="lbl">${D.live ? 'So far today' : 'Total'}</div><div class="hs-big mt4">${tot.toLocaleString('en-IN')}<small>of ${D.goal.toLocaleString('en-IN')} ml</small></div>
+      <div class="hs-bar"><i style="width:${Math.min(100, pc)}%"></i></div>
+      <div class="hs-chips">${D.rest ? '<span class="hs-chip rest">Rest day · reminders off</span>' : hsMet(D) ? `<span class="hs-chip ok">${ic('check', 11, 3)} Goal met${tot > D.goal + 100 ? ` · +${(tot - D.goal).toLocaleString('en-IN')} ml` : ''}</span>` : `<span class="hs-chip ${D.live ? '' : 'no'}">${pc}%${D.live ? ' so far' : ' · goal missed'}</span>`}${D.hot ? '<span class="hs-chip hot">Hot day · goal +250 ml</span>' : ''}${pace != null ? `<span class="hs-chip">On pace ${pace}% of the day</span>` : ''}</div></div>
+    <div class="hs-h">By hour</div>
+    <div class="hs-hours">${hrs.map((v, i) => `<div>${planned(i + 7) ? `<em style="bottom:${per / mx * 100}%"></em>` : ''}<i class="${planned(i + 7) && v < per * .5 ? 'lo' : ''}" style="height:${Math.max(v ? 6 : 0, v / mx * 100)}%"></i></div>`).join('')}</div>
+    <div class="hs-hl"><span>7 AM</span><span>11 AM</span><span>3 PM</span><span>7 PM</span><span>10 PM</span></div>
+    <div class="hs-leg"><span><i style="background:#0A8FBF"></i>Water</span><span><i style="background:#F5C77A"></i>Below plan</span><span><i style="border-top:2px dashed rgba(11,37,64,.4);height:0;border-radius:0"></i>Planned per hour</span></div>
+    ${tt.length ? `<div class="hs-h">Time targets</div><div class="list mt8">${tt.map(w => { const done = D.E.filter(e => e.src !== 'adjust' && ttIn(w, e.mn)).reduce((x, e) => x + e.ml, 0), p = Math.round(done / w.ml * 100), fut = D.live && nowMin() < w.e; return `<div class="hs-tt"><i style="background:${TT_COL[(w.id - 1) % TT_COL.length]}"></i>${w.name} · ${fmtT(w.s)} to ${fmtT(w.e)}<span style="color:${p >= 100 ? '#0F7A3D' : fut ? 'var(--ink-3)' : '#9A5B00'}">${fmtL2(Math.max(0, done))} · ${p}%${p >= 100 ? ' ✓' : fut ? ' so far' : ''}</span></div>`; }).join('')}</div>` : ''}
+    <div class="hs-h">${D.E.length} entr${D.E.length === 1 ? 'y' : 'ies'}${d >= 2 ? ' · read-only' : ''}</div>
+    <div class="list mt8">${D.E.length ? D.E.slice().reverse().map(e => `<div class="hs-e ${e.ml < 0 ? 'neg' : ''}"><span class="tile" style="${e.bottle ? `color:${HS_COL[e.bottle]}` : ''}">${hsIco(e)}</span><div class="grow"><div class="t">${e.ml > 0 ? '' : '−'}${Math.abs(e.ml)} ml</div><div class="s">${fmtT(e.mn)} · ${hsWhat(e)}</div></div><button class="x ${d >= 2 ? 'lk' : ''}" onclick="hsDel(${d},${e.id})" aria-label="${d >= 2 ? 'Read-only' : 'Delete'}">${d >= 2 ? ic('lock', 15) : ic('x', 16)}</button></div>`).join('') : '<div class="hs-e"><div class="grow s">No sips logged.</div></div>'}</div>`;
+}
+function hsWeekView() {
+  const w = S.hv.w, mon = hsWd(0) + 7 * w, ds = Array.from({ length: 7 }, (_, i) => mon - i);
+  const Ds = ds.map(d => d < 0 || d > HS_DAYS ? null : hsDay(d)), done = Ds.filter(D => D && !D.rest && !(D.live && !hsMet(D)));
+  const top = HS_GOAL * 1.25, met = done.filter(hsMet).length, avg = done.length ? Math.round(done.reduce((x, D) => x + hsTot(D), 0) / done.length) : 0;
+  const pcs = done.map(hsPace).filter(x => x != null), best = done.reduce((b, D) => !b || hsTot(D) > hsTot(b) ? D : b, null);
+  const wkd = done.filter(D => hsWd(D.d) < 5), low = wkd.filter(D => D.E.filter(e => e.mn >= 840 && e.mn < 1020).reduce((x, e) => x + e.ml, 0) < 3 * (D.goal / SLOTS) * .75).length;
+  const ins = wkd.length >= 2 && low >= 2 ? `Afternoons (2 PM to 5 PM) were below plan on ${low} of ${wkd.length} weekdays. Keeping your bottle on your desk after lunch can help.` : 'A steady week. Your sips were spread well across the day.';
+  const mo = d => hsDate(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  return `<div class="hs-nav"><button onclick="S.hv.w++;rerender()" ${mon + 7 > HS_DAYS + 6 ? 'disabled' : ''} aria-label="Earlier week">${ic('back', 18)}</button><b>${w === 0 ? 'This week' : w === 1 ? 'Last week' : `${mo(mon)} to ${mo(mon - 6)}`}</b><button onclick="S.hv.w=Math.max(0,S.hv.w-1);rerender()" ${w <= 0 ? 'disabled' : ''} aria-label="Later week">${ic('back', 18).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
+    <div class="hs-wk"><span class="gl" style="bottom:calc(${HS_GOAL / top * 100}% * (170 - 22) / 170 + 22px)"><b>Goal</b></span>${ds.map((d, i) => { const D = Ds[i]; if (!D) return `<div class="c fut"><small>&nbsp;</small><span class="col"></span><span class="d">${DAYS[i]}</span></div>`;
+      const t = hsTot(D), cls = D.rest ? 'rest' : hsMet(D) ? 'met' : ''; return `<div class="c ${cls} ${d === 0 ? 'today' : ''}" onclick="S.hv.tab='day';S.hv.d=${d};rerender()"><small>${D.rest ? 'Rest' : hsL(t)}</small><span class="col" style="height:calc(${Math.min(1, t / top) * 100}% * (170 - 22) / 170)"></span><span class="d">${DAYS[i]}</span></div>`; }).join('')}</div>
+    <div class="hs-leg"><span><i style="background:#0A9CC7"></i>Goal met</span><span><i style="background:#BFE9F6"></i>Below goal</span><span><i style="background:repeating-linear-gradient(135deg,#E6EAEE 0 3px,#F2F4F6 3px 6px)"></i>Rest day</span></div>
+    <div class="hs-stats"><div><b>${avg ? hsL(avg) : '–'}</b><small>Average a day</small></div><div><b>${met} of ${done.length}</b><small>Days goal met</small></div><div><b>${pcs.length ? Math.round(pcs.reduce((x, y) => x + y, 0) / pcs.length) + '%' : '–'}</b><small>On pace</small></div><div><b>${best ? hsLbl(best.d).split(',')[0] : '–'}</b><small>Best day${best ? ' · ' + hsL(hsTot(best)) : ''}</small></div></div>
+    <div class="hs-ins">${ic('info', 17)}<span>${ins}</span></div>`;
+}
+function hsMonthView() {
+  const m = S.hv.m, first = new Date(HS_BASE.getFullYear(), HS_BASE.getMonth() - m, 1), days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const dOf = n => Math.round((HS_BASE - new Date(first.getFullYear(), first.getMonth(), n)) / 864e5);
+  const cells = []; for (let i = 0; i < lead; i++) cells.push('<span></span>');
+  const inM = []; for (let n = 1; n <= days; n++) { const d = dOf(n); let cls = 'nod';
+    if (d < 0) cls = 'fut'; else if (d <= HS_DAYS) { const D = hsDay(d); inM.push(D); cls = D.rest ? 'rest' : hsMet(D) ? 'met' : (D.live ? 'part' : hsTot(D) >= D.goal * .75 ? 'part' : 'miss'); }
+    cells.push(`<button class="${cls} ${d === 0 ? 'today' : ''}" ${d >= 0 && d <= HS_DAYS ? `onclick="S.hv.tab='day';S.hv.d=${d};rerender()"` : 'disabled'}>${n}</button>`); }
+  const st = hsStreaks(), real = inM.filter(D => !D.rest && !D.live), tot = inM.reduce((x, D) => x + hsTot(D), 0), avg = real.length ? Math.round(real.reduce((x, D) => x + hsTot(D), 0) / real.length) : 0;
+  const by = { Office: 0, Gym: 0, Home: 0, Manual: 0 }; inM.forEach(D => D.E.forEach(e => { if (e.ml > 0) by[e.src === 'manual' || e.src === 'notif' && !e.bottle ? 'Manual' : e.bottle || 'Office'] += e.ml; }));
+  const bt = Object.values(by).reduce((x, y) => x + y, 0) || 1;
+  return `<div class="hs-nav"><button onclick="S.hv.m=1;rerender()" ${m >= 1 ? 'disabled' : ''} aria-label="Earlier month">${ic('back', 18)}</button><b>${first.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</b><button onclick="S.hv.m=0;rerender()" ${m <= 0 ? 'disabled' : ''} aria-label="Later month">${ic('back', 18).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
+    <div class="hs-stats"><div><b>${st.cur} days</b><small>Current streak</small></div><div><b>${st.best} days</b><small>Best streak</small></div></div>
+    <div class="hs-cal">${DAYS.map(x => `<span class="w">${x}</span>`).join('')}${cells.join('')}</div>
+    <div class="hs-leg"><span><i style="background:#0A9CC7"></i>Goal met</span><span><i style="background:#BFE9F6"></i>Close (75%+)</span><span><i style="border:1.5px solid rgba(11,37,64,.15)"></i>Missed</span><span><i style="background:repeating-linear-gradient(135deg,#E6EAEE 0 3px,#F2F4F6 3px 6px)"></i>Rest day</span></div>
+    <p class="xs mt8">Rest days (weekend reminders off) never break a streak, and don't add to it.</p>
+    <div class="hs-stats"><div><b>${avg ? hsL(avg) : '–'}</b><small>Average a day</small></div><div><b>${(tot / 1000).toFixed(1)} L</b><small>Total this month</small></div></div>
+    <div class="hs-h">Where your water came from</div>
+    <div class="hs-by">${Object.entries(by).map(([k, v]) => v ? `<i style="width:${v / bt * 100}%;background:${HS_COL[k]}"></i>` : '').join('')}</div>
+    <div class="hs-byl">${Object.entries(by).map(([k, v]) => `<span><i style="background:${HS_COL[k]}"></i>${k === 'Manual' ? 'Added manually' : k + ' bottle'}<b>${Math.round(v / bt * 100)}%</b></span>`).join('')}</div>`;
+}
+def('hist', { g: 'Phase 2 · History', t: 'History', r: () => `
+  ${topBar('History')}
+  <div class="scr" style="padding-top:6px">
+    <div class="hs-tabs">${[['day', 'Day'], ['week', 'Week'], ['month', 'Month']].map(([k, l]) => `<button class="${S.hv.tab === k ? 'on' : ''}" onclick="S.hv.tab='${k}';rerender()">${l}</button>`).join('')}</div>
+    ${S.hv.tab === 'day' ? hsDayView() : S.hv.tab === 'week' ? hsWeekView() : hsMonthView()}
+  </div>`,
+  notes: ['Day: total against that day\'s goal, water by hour against the plan, time-target results and every entry with its source (bottle, manual, "+1 sip" from a reminder, refill correction).', 'Delete: today and yesterday only, with undo. Older days are read-only (LOG-06, R-20).', 'Week: bars against the goal line, days met, average, on-pace % and one plain insight from the data. Bars are capped so drinking far more never looks better (safety).', 'Month: calendar, current and best streak, total, and where the water came from (each bottle, or manual).', 'Goal met is judged against that day\'s goal (a hot day is higher). Rest days (weekend reminders off) never break or extend a streak. Corrections count and are always shown.', 'Demo: 5 weeks of made-up data. Today is live from Home. History is kept for the life of the account (LOG-08).'], refs: ['LOG-06', 'LOG-07', 'LOG-08', 'R-20'] });
 /* ---- inbox ---- */
 def('rinbox', { g: 'Phase 2 · Reminders & daily plan', t: 'Reminders inbox', r: () => {
   const I = S.rm.inbox, ico = { sip: 'drop', behind: 'clock', praise: 'star', goal: 'check', eod: 'bell', hot: 'alert' };
@@ -2211,7 +2394,7 @@ function botSheet() { botsInit();
 function botAdd() { closeLayer(); toast('Add a bottle', 'Hold the new bottle to your phone. It is added in one tap, no OTP.', 'nfc'); }
 function botTapOther() { const run = () => { botsInit(); botSwitch((S.botI + 1) % S.bots.length, true); tapLog('open'); };
   if (S.cur !== 'home4') { jump('home4'); setTimeout(run, 400); } else run(); }
-def('home4', { g: 'Phase 2 · Reminders & daily plan', t: 'Home + daily plan', r: () => { botsInit(); return SC.home2.r().replace('<div class="lvhero" id="ringw">', botStrip() + '<div class="lvhero mt12" id="ringw">').replace('<div class="lbl">In your bottle</div>', `<div class="lbl">${S.bots[S.botI].nick} bottle</div>`).replace('<div id="lvcard">', '<div id="planwrap">' + planCard() + '</div><div id="lvcard">').replace('<span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}${S.rm.inbox.some(x => x.sent) ? '<i></i>' : ''}</button><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"`); },
+def('home4', { g: 'Phase 2 · Reminders & daily plan', t: 'Home + daily plan', r: () => { botsInit(); return SC.home2.r().replace('<div class="lvhero" id="ringw">', botStrip() + '<div class="lvhero mt12" id="ringw">').replace('<div class="lbl">In your bottle</div>', `<div class="lbl">${S.bots[S.botI].nick} bottle</div>`).replace('<div id="lvcard">', '<div id="planwrap">' + planCard() + '</div><div id="lvcard">').replace('<div class="list mt16" id="logl">', `<div class="hs-link"><span>Today's sips</span><button onclick="S.hv.tab='day';S.hv.d=0;go('hist')">See history ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div><div class="list mt8" id="logl">`).replace('<span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}${S.rm.inbox.some(x => x.sent) ? '<i></i>' : ''}</button><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"`); },
   after: () => runXray(),
   notes: ['Home B with the time targets card added above the stats. Home B itself is unchanged.', 'Inside a target: progress, a "By now" marker showing where you should be at this time, On track or "N sips behind", and time left.', 'Between targets: the next target and how the earlier ones went. After the last one: a summary for the day.', 'Near the end of a target, if behind, the app never says "drink it all now": missed amounts don\'t carry over (research report: kidneys clear only about 1 L an hour).', 'Try it: Simulate → "Time targets: clock" to move the demo time, then tap the bottle or add water by hand.'],
   refs: ['Time targets', 'Home'],
@@ -2605,6 +2788,7 @@ def('homefree', { g: 'No bottle · free user', t: 'Home: no bottle (add manually
   refs: ['Flowchart: Not now → use the app without a bottle'] });
 const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
+  ['Phase 2 · History', ['hist']],
   ['First tap · new bottle, not signed in', ['splash', 'scan', 'web', 'found', 'phone', 'otp', 'claimed']],
   ['First time only', ['consent', 'about', 'day', 'ready']],
   ['Home', ['home', 'home2', 'home3']],
@@ -2719,8 +2903,8 @@ function docSheet(name) { const P = name.startsWith('Privacy');
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.ccard .tx a'); if (!a) return; e.stopPropagation(); e.preventDefault(); docSheet(a.textContent.trim()); }, true);
 function resetAll() { Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, logs: [], lastTap: 0, moved: false, appInstalled: true, consent: { age: false, terms: false }, mf: { i: 0, right: 0 }, age: 29, gender: '', weight: 72, activity: 'moderate', city: 'Ahmedabad', conds: [], wake: 420, firstSip: 480, homeAt: 1140, bed: 1320, interval: 60, goalAdj: 0, sipCustom: false }); recalc(); S.sip = SIP; }
 function preset(id) { const own = () => { S.signedIn = true; S.consented = true; };
-  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios'].includes(id)) ttSeed();
-  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
+  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist'].includes(id)) ttSeed();
+  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
   else if (id === 'other') S.bottle = 'other';
   else if (id === 'moved' || id === 'takeback') { own(); S.bottle = 'moved'; S.hasBottle = false; S.nBottles = 0; }
   else if (id === 'added') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(2, S.nBottles); }
@@ -3030,6 +3214,14 @@ function panel() {
     <button onclick="S.rm.wkDay=!S.rm.wkDay;if(S.cur!=='home4')jump('home4');else rerender();toast(S.rm.wkDay?'Demo: Saturday':'Demo: weekday','Weekend setting: '+S.rm.wk,'clock')">Weekend day<small>toggle · uses weekend setting</small></button>
     <button onclick="rmMidnight()">After midnight<small>12:30 AM sip counts for today</small></button>
     <button onclick="rmHealth()">Health condition<small>toggle · doctor note, no boost</small></button>
+  </div></div>
+  <div class="p-sec"><h4>Phase 2 · History</h4><div class="p-grid">
+    <button onclick="S.hv={tab:'day',d:0,w:0,m:0};jump('hist')">Open History<small>today, live</small></button>
+    <button onclick="S.hv={tab:'day',d:1,w:0,m:0};jump('hist')">Yesterday<small>with a refill correction</small></button>
+    <button onclick="S.hv={tab:'day',d:8,w:0,m:0};jump('hist');setTimeout(()=>hsDel(8,1),300)">Delete an old sip<small>locked, read-only</small></button>
+    <button onclick="S.hv={tab:'day',d:6,w:0,m:0};jump('hist')">Hot day in history<small>goal 3.12 L</small></button>
+    <button onclick="S.hv={tab:'week',d:0,w:0,m:0};jump('hist')">This week<small>with the rest days</small></button>
+    <button onclick="S.hv={tab:'month',d:0,w:0,m:0};jump('hist');setTimeout(()=>toast('Rest days skip','Sat and Sun had reminders off: the streak carries on','clock'),300)">Rest day in streak<small>month view</small></button>
   </div></div>
   <div class="p-sec"><h4>Simulate</h4><div class="p-grid">
     <button onclick="tapLog('open')">Tap bottle<small>app open</small></button>
