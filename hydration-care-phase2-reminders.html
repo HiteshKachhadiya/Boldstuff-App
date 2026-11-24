@@ -1182,6 +1182,342 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .br2-b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3FC4EA,#0A8FBF)}
 .br2-f{display:flex;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
 .br2-f span{margin-left:auto;color:var(--ink-3);font-weight:600}
+/* ===== PHASE 2: LEARN + SHARE ===== */
+.ln-hero{position:relative;display:flex;align-items:center;gap:10px;width:100%;overflow:hidden;border-radius:28px;padding:18px;color:#fff;text-align:left;box-shadow:0 22px 40px -22px rgba(11,37,64,.8)}
+.ln-hl{position:relative;flex:1;min-width:0}
+.ln-ht{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:10px}
+.ln-hs{font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;line-height:1.4}
+.ln-go{display:inline-flex;align-items:center;gap:4px;margin-top:12px;height:30px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:12.5px;font-weight:800}
+.ln-hi{position:relative;flex:none;width:72px;height:72px;border-radius:24px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:rgba(255,255,255,.95)}
+.ln-ser{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -22px 0;padding:2px 22px 6px}
+.ln-ser::-webkit-scrollbar{display:none}
+.ln-ser button{flex:none;width:96px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px;border-radius:18px;background:#fff;border:1.5px solid rgba(11,37,64,.07);text-align:left}
+.ln-ser .d{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.ln-ser .ic{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:#E6F6FC;color:#0A86B3}
+.ln-ser .n{font-size:12px;font-weight:800;color:var(--ink);line-height:1.25}
+.ln-ser button.rd .ic{background:#0A9CC7;color:#fff}
+.ln-ser button.op{border-color:#0A9CC7}
+.ln-ser button.lk{background:rgba(255,255,255,.55)}.ln-ser button.lk .ic{background:rgba(11,37,64,.06);color:var(--ink-3)}.ln-ser button.lk .n{color:var(--ink-3)}
+.ln-f{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:18px -22px 0;padding:0 22px}
+.ln-f::-webkit-scrollbar{display:none}
+.ln-f button{flex:none;height:34px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(11,37,64,.05);color:var(--ink-2)}
+.ln-f button.on{background:var(--ink);color:#fff}
+.ln-row{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ln-row:last-child{border-bottom:0}
+.ln-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ln-ty{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ln-row .t{font-size:14.5px;font-weight:800;color:var(--ink);margin-top:1px;line-height:1.3}
+.ln-row .s{font-size:12.5px;color:var(--ink-3);margin-top:2px;line-height:1.35}
+.ln-rd{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#E3F6EA;color:#0F7A3D;margin-top:2px}
+.lc-hero{position:relative;overflow:hidden;border-radius:28px;padding:18px 18px 20px;color:#fff;box-shadow:0 22px 40px -22px rgba(11,37,64,.8)}
+.lc-ic{position:absolute;right:16px;top:16px;width:64px;height:64px;border-radius:22px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.lc-t{position:relative;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.22;margin-top:30px;padding-right:10px}
+.lc-ans{position:relative;display:inline-flex;margin-top:12px;height:30px;align-items:center;padding:0 13px;border-radius:99px;font-size:14px;font-weight:800;background:#fff}
+.lc-ans.m{color:#075E7E}.lc-ans.f{color:#0F7A3D}
+.lc-verse{margin-top:14px;padding:12px 14px;border-radius:16px;background:#FFF4E0;font-size:15px;font-weight:700;font-style:italic;color:#78350F}
+.lc-verse small{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:#B45309;margin-top:4px}
+.lc-b{font-size:17px;line-height:1.55;font-weight:600;color:var(--ink);margin-top:16px}
+.lc-src{display:grid;gap:4px;margin-top:16px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.9);border:1px solid rgba(11,37,64,.07)}
+.lc-sl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.lc-src b{font-size:14px;color:var(--ink)}
+.lc-cf{display:inline-flex;align-items:center;gap:4px;justify-self:start;height:22px;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:800}
+.lc-cf.ok,.lc-cf.tip{background:#E3F6EA;color:#0F7A3D}.lc-cf.part{background:#FFF1DC;color:#9A5B00}
+.lc-rev{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:var(--ink-3)}.lc-rev b{color:#9A5B00}
+.lc-help{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.lc-help span{flex:1}
+.lc-help button{width:44px;height:38px;border-radius:12px;background:rgba(11,37,64,.05);font-size:18px}
+.lc-help button.on{background:#E6F6FC;box-shadow:inset 0 0 0 2px #0A9CC7}
+.lc-act{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
+.lc-act .btn{height:52px;font-size:15px}
+.sh-k{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.sh-k button{flex:none;height:34px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(11,37,64,.05);color:var(--ink-2)}
+.sh-k button.on{background:var(--ink);color:#fff}
+.sh-stage{display:grid;place-items:center;margin-top:14px;padding:16px;border-radius:24px;background:repeating-conic-gradient(#EEF3F6 0 25%,#F7FAFC 0 50%) 0 0/20px 20px}
+.shc{position:relative;overflow:hidden;width:250px;border-radius:22px;padding:18px;color:#fff;display:flex;flex-direction:column;box-shadow:0 18px 34px -16px rgba(11,37,64,.6)}
+.shc.sq{height:250px}.shc.crt.sq{height:270px;padding:16px 14px}.shc.story{width:200px;height:356px;justify-content:center}
+.shc.glow{background:radial-gradient(120% 140% at 100% 0%,#22C3EE 0%,rgba(34,195,238,0) 55%),linear-gradient(135deg,#0B2540,#0E4466 55%,#0A86B3)}
+.shc.light{background:radial-gradient(100% 80% at 50% 0%,#D6F4FC,#fff 70%);color:var(--ink)}
+.shc.bold{background:linear-gradient(160deg,#111827,#1F2937);color:#fff}
+.shc.crt{background:linear-gradient(160deg,#FFFDF5,#FFF6DA);color:#3D2A00;text-align:center;align-items:center}
+.shc-frame{position:absolute;inset:8px;border:2px solid #E0A923;border-radius:16px;pointer-events:none}
+.shc-ct{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A87308;margin-top:4px}
+.shc-who{position:relative;display:flex;align-items:center;gap:8px}
+.shc.crt .shc-who{justify-content:center;margin-top:8px}
+.shc-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#7FE3F7;color:#0B2540}
+.shc.light .shc-av{background:#0A9CC7;color:#fff}.shc.bold .shc-av{background:#F5C94A;color:#111}.shc.crt .shc-av{background:#E0A923;color:#fff}
+.shc-who b{display:block;font-size:13px;font-weight:800}.shc-who small{display:block;font-size:10.5px;opacity:.75}
+.shc-art{position:relative;margin-top:auto;height:70px;display:flex;align-items:flex-end}
+.shc.story .shc-art{margin-top:24px;justify-content:center}
+.shc-art svg{width:56px;height:64px}
+.sh-ci{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.16)}.sh-ci svg{width:30px;height:30px}
+.shc.light .sh-ci{background:#E6F6FC;color:#0A86B3}
+.shc-big{position:relative;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:8px}
+.shc:not(.crt):not(:has(.shc-art)) .shc-big{margin-top:auto}
+.shc.bold .shc-big{font-size:38px;color:#F5C94A}
+.shc.crt{justify-content:center}.shc.crt .shc-big{font-size:46px;color:#B57A06;margin-top:6px}
+.shc-big small{font-size:14px;font-weight:700;margin-left:6px;letter-spacing:0;opacity:.8}
+.shc.crt .shc-big small{display:block;margin:0;font-size:13px;color:#7A5200}
+.shc-lab{position:relative;font-size:13px;font-weight:700;margin-top:4px;line-height:1.3}
+.shc-rare{position:relative;font-size:11.5px;margin-top:4px;opacity:.85;line-height:1.35}
+.shc.glow .shc-rare{color:#BDF3FF;opacity:1}
+.shc-seal{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin-top:6px;background:#E0A923;color:#fff;box-shadow:0 0 0 4px #FFF1C4}
+.shc-date{font-size:10.5px;color:#A87308;margin-top:6px;font-weight:700}
+.shc-ft{position:relative;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25);font-size:10px;font-weight:700;opacity:.85;width:100%}
+.shc-ft b{font-weight:800}
+.shc.story .shc-ft{margin-top:auto}
+.sh-tp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sh-tp button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:16px;background:#fff;border:1.5px solid rgba(11,37,64,.07);font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.sh-tp button.on{border-color:#0A9CC7;color:var(--ink)}
+.sh-tp .swt{width:100%;height:34px;border-radius:10px}
+.sh-tp .swt.glow{background:linear-gradient(135deg,#0B2540,#0A86B3)}.sh-tp .swt.light{background:linear-gradient(180deg,#D6F4FC,#fff);border:1px solid rgba(11,37,64,.08)}.sh-tp .swt.bold{background:linear-gradient(160deg,#111827,#374151)}
+.sh-fm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sh-fm button{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:14px;background:#fff;border:1.5px solid rgba(11,37,64,.07);font-size:13px;font-weight:800;color:var(--ink-2)}
+.sh-fm button.on{border-color:#0A9CC7;color:var(--ink)}
+.sh-fm i{display:inline-block;border:2px solid currentColor;border-radius:3px}.sh-fm i.sq{width:14px;height:14px}.sh-fm i.st{width:10px;height:16px}
+.sh-to{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
+.sh-to button{display:grid;justify-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.sh-to span{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800}
+.lt{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.9);border:1px solid rgba(11,37,64,.06)}
+.lt-n{font-size:17px;font-weight:800;color:var(--ink)}.lt-n small{font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.lt-b{height:6px;border-radius:99px;background:rgba(11,37,64,.07);margin-top:6px;overflow:hidden}.lt-b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3FC4EA,#0A8FBF)}
+.lt-st{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:14px;background:#FFF1E6;color:#C2410C;font-size:11.5px;font-weight:700;white-space:nowrap}
+.lt-st svg{width:15px;height:15px}.lt-st b{font-size:15px;font-weight:800}
+.lq{position:relative;display:block;width:100%;margin-top:12px;overflow:hidden;border-radius:28px;padding:18px;color:#fff;text-align:left;box-shadow:0 22px 40px -22px rgba(11,37,64,.85)}
+.lq-top{position:relative;display:flex;gap:8px;align-items:flex-start}
+.lq-l{position:relative;flex:1;min-width:0}
+.lq-q{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.22;margin-top:10px}
+.lq-s{font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;line-height:1.4}
+.lq-art{width:96px;height:96px;flex:none;margin:-6px -6px 0 0}
+.lq-wv{animation:hfWave 3s ease-in-out infinite}
+.lq-ic{position:absolute;right:18px;top:18px;width:68px;height:68px;border-radius:22px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.lq-btns{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.lq-btns button{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:18px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:16px;font-weight:800}
+.lq-btns button span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0B2540;font-size:13px}
+.lq-btns button:last-child{background:#fff;color:#0B2540;border-color:#fff}.lq-btns button:last-child span{background:#0A9CC7;color:#fff}
+.lq-hint{position:relative;font-size:11.5px;color:rgba(255,255,255,.7);text-align:center;margin-top:8px}
+.lq-res{position:relative;margin-top:14px;padding:12px 14px;border-radius:18px;font-size:14px;line-height:1.4}
+.lq-res.ok{background:rgba(52,211,153,.22)}.lq-res.no{background:rgba(255,255,255,.14)}
+.lq-res b{font-size:16px;font-weight:800;margin-right:4px}.lq-res.ok b{color:#A7F3D0}
+.lq-res span{display:block;margin-top:4px;color:rgba(255,255,255,.88);font-size:13px}
+.lq-more{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:10px;height:36px;padding:0 14px;border-radius:99px;background:#fff;color:#0B2540;font-size:13.5px;font-weight:800}
+.lj{position:relative;display:flex;justify-content:space-between;margin-top:12px;padding:0 4px}
+.lj-line{position:absolute;left:22px;right:22px;top:19px;height:4px;border-radius:99px;background:rgba(11,37,64,.08)}
+.lj-line i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3FC4EA,#0A8FBF)}
+.lj-n{position:relative;display:grid;justify-items:center;gap:5px}
+.lj-d{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid rgba(11,37,64,.1);color:var(--ink-3)}
+.lj-n.rd .lj-d{background:#0A9CC7;border-color:#0A9CC7;color:#fff}
+.lj-n.op .lj-d{border-color:#0A9CC7;color:#0A86B3}
+.lj-n.cur .lj-d{box-shadow:0 0 0 5px rgba(10,156,199,.18);animation:ljP 1.8s ease-in-out infinite}
+.lj-n small{font-size:10.5px;font-weight:800;color:var(--ink-3)}.lj-n.cur small{color:#0A86B3}
+@keyframes ljP{0%,100%{box-shadow:0 0 0 4px rgba(10,156,199,.18)}50%{box-shadow:0 0 0 9px rgba(10,156,199,.06)}}
+.lj-now{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:12px 14px;border-radius:18px;background:#E6F6FC;text-align:left}
+.lj-now span{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0A86B3;flex:none}
+.lj-now b{flex:1;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lj-now svg{color:#0A86B3;flex:none}
+.lc4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lc4-t{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:14px;border-radius:22px;background:#fff;border:1.5px solid rgba(11,37,64,.06);text-align:left;box-shadow:0 12px 24px -20px rgba(11,37,64,.5);overflow:hidden}
+.lc4-t::before{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--bg)}
+.lc4-i{position:relative;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:var(--g);color:#fff;box-shadow:0 8px 16px -8px var(--c)}
+.lc4-t b{position:relative;font-size:15px;font-weight:800;color:var(--ink);margin-top:10px}
+.lc4-t small{position:relative;font-size:11.5px;font-weight:600;color:var(--ink-3);margin-top:1px}
+.lc4-p{position:relative;width:100%;height:5px;border-radius:99px;background:rgba(11,37,64,.07);margin-top:10px;overflow:hidden}.lc4-p i{display:block;height:100%;background:var(--c);border-radius:99px}
+.lc4-t em{position:absolute;right:12px;bottom:18px;font-style:normal;font-size:11px;font-weight:800;color:var(--c)}
+.lc4-t.on{border-color:var(--c);box-shadow:0 0 0 3px var(--bg),0 12px 24px -16px var(--c)}
+.lc4-t em{bottom:auto;top:14px}
+.ltp{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:10px -22px 0;padding:2px 22px 8px;scroll-snap-type:x mandatory;scroll-padding:0 22px}
+.ltp::-webkit-scrollbar{display:none}
+.ltp button{flex:none;width:168px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;padding:14px;border-radius:22px;color:#fff;text-align:left;scroll-snap-align:start;box-shadow:0 14px 24px -18px rgba(4,120,87,.9)}
+.ltp-n{font-size:26px;font-weight:800;opacity:.35;line-height:1}
+.ltp b{font-size:15px;font-weight:800;margin-top:auto;line-height:1.25}
+.ltp small{font-size:12px;color:rgba(255,255,255,.85);margin-top:5px;line-height:1.35}
+.lfs{display:grid;gap:10px;margin-top:10px}
+.lf{display:flex;gap:12px;width:100%;text-align:left;padding:14px;border-radius:22px;background:#fff;border:1px solid rgba(11,37,64,.06);box-shadow:0 12px 24px -22px rgba(11,37,64,.5)}
+.lf-ic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;flex:none}
+.lf-m{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.lf-m i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+.lf-m em{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-style:normal;color:#0F7A3D;background:#E3F6EA;border-radius:99px;padding:2px 7px;letter-spacing:0;text-transform:none}
+.lf-t{font-size:15px;font-weight:800;color:var(--ink);line-height:1.3;margin-top:4px}
+.lf-s{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.4}
+.lf-ans{display:inline-flex;margin-top:7px;height:22px;align-items:center;padding:0 9px;border-radius:99px;font-size:11.5px;font-weight:800}
+.lf-ans.m{background:#E6F6FC;color:#075E7E}.lf-ans.f{background:#E3F6EA;color:#0F7A3D}
+.lf-clr{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--accent);text-transform:none;letter-spacing:0}
+.lc4-play{position:relative;display:inline-flex;align-items:center;gap:3px;margin-top:8px;font-size:11px;font-weight:800;color:var(--c);background:var(--bg);border-radius:99px;padding:3px 8px}
+#view .pg:has(> .ls){height:100%}
+.ls{position:relative;min-height:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:50px 20px 26px;color:#fff;overflow:hidden}
+.ls::before{content:"";position:absolute;right:-90px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 65%);pointer-events:none}
+.ls-bars{position:relative;display:flex;gap:4px}
+.ls-bars i{flex:1;height:3.5px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.ls-bars b{display:block;height:100%;background:#fff;border-radius:99px}
+.ls-bars b.run{animation:lsRun 6s linear forwards}
+@keyframes lsRun{from{width:0}to{width:100%}}
+.ls-hd{position:relative;z-index:3;display:flex;align-items:center;gap:8px;margin-top:12px}
+.ls-cat{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:13px;font-weight:800}
+.ls-ct{font-size:12.5px;font-weight:700;opacity:.8}
+.ls-x{margin-left:auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff}
+.ls-tap{position:absolute;inset:100px 0 130px;z-index:1;display:grid;grid-template-columns:1fr 2fr}
+.ls-art{position:relative;display:grid;place-items:center;height:250px;margin-top:10px;animation:lsIn .5s cubic-bezier(.2,.8,.2,1)}
+.ls-svg{width:240px;height:204px;overflow:visible}
+.ls-emo{font-size:110px;line-height:1;animation:lsBounce 1.6s ease-in-out infinite;filter:drop-shadow(0 16px 20px rgba(0,0,0,.25))}
+.ls-txt{position:relative;z-index:2;margin-top:6px;animation:lsUp .5s .1s cubic-bezier(.2,.8,.2,1) both}
+.ls-big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ls-sub{font-size:15px;font-weight:700;opacity:.85;margin-top:4px}
+.ls-t{font-size:20px;font-weight:800;margin-top:16px;letter-spacing:-.01em}
+.ls-p{font-size:16px;line-height:1.5;margin-top:6px;opacity:.92;font-weight:600}
+.ls-q{font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.ls-mf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ls-mf button{height:54px;border-radius:18px;font-size:17px;font-weight:800;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.ls-mf button:last-child{background:#fff;color:#0B2540}
+.ls-ans{display:inline-flex;margin-top:14px;height:32px;align-items:center;padding:0 14px;border-radius:99px;background:#fff;font-size:15px;font-weight:800;animation:bdPop .5s cubic-bezier(.2,1.4,.4,1)}
+.ls-ans.m{color:#075E7E}.ls-ans.f{color:#0F7A3D}
+.ls-ft{position:relative;z-index:3;display:flex;gap:8px;margin-top:auto;padding-top:18px}
+.ls-more{display:inline-flex;align-items:center;gap:5px;height:42px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:800}
+.ls-next{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:42px;padding:0 18px;border-radius:99px;background:#fff;color:#0B2540;font-size:14px;font-weight:800}
+.ls-end{position:relative;margin:auto 0;text-align:center;display:grid;justify-items:center;gap:8px;padding-top:40px}
+.ls-trophy{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);animation:bdPop .7s cubic-bezier(.2,1.4,.4,1)}
+.ls-end h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.ls-end p{font-size:15px;opacity:.85}
+.ls-cta{margin-top:16px;width:100%;height:52px;border-radius:18px;background:#fff;color:#0B2540;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.ls-ghost{height:44px;font-size:14px;font-weight:700;color:#fff;opacity:.85}
+.ls-rise{transform:translateY(160px);animation:lsRise 1.6s .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes lsRise{to{transform:translateY(var(--h))}}
+.ls-wave{animation:hfWave 2.4s ease-in-out infinite}
+.ls-drop{animation:lsDrop 2.1s ease-in infinite;opacity:0}
+@keyframes lsDrop{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+.ls-drop2{animation:lsDrop2 1.6s ease-in infinite;opacity:0}
+@keyframes lsDrop2{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(90px);opacity:0}}
+.ls-bar{transform-box:fill-box;transform-origin:left;animation:lsBar 2.4s ease-in-out infinite}
+@keyframes lsBar{0%{transform:scaleX(.05)}60%,100%{transform:scaleX(1)}}
+.ls-dash{stroke-dasharray:0 var(--c);animation:lsDash 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes lsDash{to{stroke-dasharray:var(--l) var(--c)}}
+.ls-pop{transform-box:fill-box;transform-origin:center;animation:lsPop .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes lsPop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+.ls-spin{animation:lsSpin 6s linear infinite}
+@keyframes lsSpin{to{transform:rotate(360deg)}}
+.ls-bob{animation:lsBob 2s ease-in-out infinite}
+@keyframes lsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ls-grow{animation:lsGrow 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes lsGrow{to{height:calc(var(--g) * -1);transform:translateY(var(--g))}}
+.ls-ekg{stroke-dasharray:320;stroke-dashoffset:320;animation:lsEkg 2.2s ease-in-out infinite}
+@keyframes lsEkg{60%,100%{stroke-dashoffset:0}}
+@keyframes lsIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes lsUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lsBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.ltp{cursor:grab;user-select:none}.ltp:active{cursor:grabbing}.ltp button{cursor:inherit}
+.ltp-nav{display:flex;gap:6px}.ltp-nav button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(11,37,64,.1);color:var(--ink);box-shadow:0 4px 10px -6px rgba(11,37,64,.4)}
+.ltp-dots{display:flex;justify-content:center;gap:5px;margin-top:4px}.ltp-dots i{width:6px;height:6px;border-radius:99px;background:rgba(11,37,64,.15);transition:.25s}.ltp-dots i.on{width:18px;background:#0A9CC7}
+#view .pg:has(> .lx){min-height:100%}
+.lx{position:relative;min-height:100%;padding-bottom:96px}
+.lx-top{position:relative;overflow:hidden;padding:52px 22px 54px;color:#fff;border-radius:0 0 34px 34px}
+.lx-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between}
+.lx-bar button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff}
+.lx-art{position:relative;display:grid;place-items:center;height:180px;margin-top:4px;animation:lsIn .5s cubic-bezier(.2,.8,.2,1)}
+.lx-art .ls-svg{width:200px;height:170px}
+.lx-t{position:relative;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.22;text-align:center;animation:lsUp .5s .1s both}
+.lx-stamp{position:absolute;right:20px;bottom:18px;z-index:3;padding:6px 14px;border:4px solid currentColor;border-radius:12px;font-size:24px;font-weight:900;letter-spacing:.12em;transform:rotate(-12deg);background:rgba(255,255,255,.95);box-shadow:0 10px 20px -8px rgba(0,0,0,.4);animation:lxStamp .55s .45s cubic-bezier(.2,1.6,.4,1) both}
+.lx-verd{position:relative;display:flex;justify-content:center;margin-top:12px;animation:lsUp .5s .25s both}
+.lx-verd span{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-radius:99px;font-size:15px;font-weight:800;background:#fff;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+.lx-verd span.m{color:#075E7E}.lx-verd span.m svg{color:#0A9CC7}.lx-verd span.f{color:#0F7A3D}
+@keyframes lxStamp{0%{transform:rotate(-12deg) scale(2.6);opacity:0}60%{opacity:1}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+.lx-stat{position:relative;display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:10px;animation:lsUp .5s .2s both}
+.lx-stat b{font-size:32px;font-weight:800;letter-spacing:-.02em;background:rgba(255,255,255,.18);border-radius:14px;padding:2px 12px}
+.lx-stat span{font-size:14px;font-weight:700;opacity:.88}
+.lx-sheet{position:relative;margin:-30px 14px 0;padding:20px 18px 16px;border-radius:28px;background:#fff;box-shadow:0 20px 40px -24px rgba(11,37,64,.5);animation:lsUp .5s .15s both}
+.lx-h{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lx-b{font-size:17px;line-height:1.6;font-weight:600;color:var(--ink);margin-top:8px}
+.lx-b mark{background:linear-gradient(transparent 55%,rgba(63,196,234,.35) 55%);color:#06506F;font-weight:800;padding:0 1px}
+.lx-src{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px;border-radius:18px;background:repeating-linear-gradient(90deg,#F6FAFC 0 10px,#F1F7FA 10px 20px);border:1.5px dashed rgba(10,134,179,.25)}
+.lx-seal{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:18px;font-weight:800;color:#fff;background:#12A150;box-shadow:0 0 0 4px #E3F6EA}
+.lx-seal.part{background:#D97706;box-shadow:0 0 0 4px #FFF1DC}
+.lx-src small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.lx-src b{display:block;font-size:14px;color:var(--ink);margin-top:2px;line-height:1.3}
+.lx-src em{display:block;font-style:normal;font-size:12px;font-weight:700;margin-top:2px}.lx-src em.ok,.lx-src em.tip{color:#0F7A3D}.lx-src em.part{color:#9A5B00}
+.lx-rev{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;color:var(--ink-3)}.lx-rev b{color:#9A5B00}
+.lx-help{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.lx-help span{flex:1;font-size:14px;font-weight:800;color:var(--ink)}
+.lx-help button{height:38px;padding:0 12px;border-radius:99px;background:rgba(11,37,64,.05);font-size:13px;font-weight:700;color:var(--ink-2)}
+.lx-help button.on{background:#E6F6FC;color:#075E7E;box-shadow:inset 0 0 0 2px #0A9CC7}
+.lx-dock{position:sticky;bottom:22px;z-index:6;display:flex;gap:10px;margin:18px 14px 0}
+.lx-dock::before{content:"";position:absolute;left:-14px;right:-14px;top:-26px;bottom:-24px;z-index:-1;background:linear-gradient(180deg,rgba(238,247,251,0),rgba(238,247,251,.95) 40%);pointer-events:none}
+.lx-sh{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 12px 24px -14px rgba(11,37,64,.5);border:1px solid rgba(11,37,64,.06)}
+.lx-nx{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px;border-radius:28px;color:#fff;text-align:left;background:linear-gradient(180deg,#1DBBE5,#0A8FBF);box-shadow:0 14px 26px -12px rgba(10,143,191,.8)}
+.lx-nx span{flex:1;min-width:0}.lx-nx small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.lx-nx b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-k{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:0 22px}
+.sx-k::-webkit-scrollbar{display:none}
+.sx-k{cursor:grab;user-select:none;-webkit-mask:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 34px),transparent)}.sx-k:active{cursor:grabbing}
+.sx-k button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:99px;font-size:13px;font-weight:700;background:#fff;border:1px solid rgba(11,37,64,.08);color:var(--ink-2)}
+.sx-k button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sx-stage{position:relative;display:grid;place-items:center;margin-top:14px;padding:20px 0}
+.sx-glow{position:absolute;inset:10% 15%;border-radius:50%;background:radial-gradient(circle,rgba(63,196,234,.45),rgba(63,196,234,0) 70%);filter:blur(10px)}
+.sx{position:relative;overflow:hidden;width:270px;border-radius:26px;padding:18px;display:flex;flex-direction:column;color:#fff;box-shadow:0 26px 40px -20px rgba(11,37,64,.65);animation:lsIn .4s cubic-bezier(.2,.8,.2,1)}
+.sx.sq{height:270px}.sx.story{width:214px;height:380px}
+.sx.ocean{background:radial-gradient(120% 90% at 100% 0%,#22C3EE 0%,rgba(34,195,238,0) 55%),linear-gradient(160deg,#0B2540 0%,#0E4466 60%,#0A86B3 100%)}
+.sx.fresh{background:radial-gradient(110% 80% at 50% 0%,#E6F8FC,#fff 70%);color:var(--ink)}
+.sx.night{background:radial-gradient(100% 80% at 0% 0%,#4338CA 0%,rgba(67,56,202,0) 60%),linear-gradient(160deg,#0F172A,#1E1B4B)}
+.sx-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:38%;pointer-events:none}
+.sx.ocean .w1{fill:rgba(127,227,247,.18)}.sx.ocean .w2{fill:rgba(127,227,247,.26)}
+.sx.fresh .w1{fill:rgba(63,196,234,.14)}.sx.fresh .w2{fill:rgba(63,196,234,.24)}
+.sx.night .w1{fill:rgba(129,140,248,.16)}.sx.night .w2{fill:rgba(245,201,74,.16)}
+.sx-b{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);pointer-events:none}
+.sx.fresh .sx-b{border-color:rgba(10,156,199,.25)}
+.sx-hd{position:relative;display:flex;align-items:center;gap:9px}
+.sx-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#7FE3F7;color:#0B2540;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.sx.fresh .sx-av{background:#0A9CC7;color:#fff;box-shadow:0 0 0 3px #E6F6FC}.sx.night .sx-av{background:#F5C94A;color:#111}
+.sx-hd b{display:block;font-size:13.5px;font-weight:800}.sx-hd small{display:block;font-size:10.5px;opacity:.75;margin-top:1px}
+.sx-tag{display:inline-flex;align-self:flex-start;height:22px;align-items:center;padding:0 9px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.18);color:#BDF3FF}
+.sx.fresh .sx-tag{background:#E6F6FC;color:#075E7E}.sx.night .sx-tag{background:rgba(245,201,74,.18);color:#FDE68A}
+.sx-medal svg{width:70px;height:80px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.sx-medal,.sx-ring,.sx-art,.sx-cal{position:relative;margin:auto 0 0;align-self:center}
+.sx.sq .sx-medal svg{width:58px;height:66px}
+.sx-ring{width:96px;height:96px;display:grid;place-items:center}.sx-ring svg{position:absolute;inset:0}.sx-ring>span svg{position:static;width:36px;height:36px}
+.sx.fresh .sx-ring circle:last-of-type{stroke:#0A9CC7}.sx.fresh .sx-ring>span{color:#EA580C}
+.sx.sq .sx-ring{width:76px;height:76px}.sx.sq .sx-ring svg{width:76px;height:76px}
+.sx-art .ls-svg{width:120px;height:100px}.sx.sq .sx-art .ls-svg{width:96px;height:80px}
+.sx.fresh .sx-art .ls-svg *{}
+.sx-cal{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:190px}
+.sx-cal i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.85)}.sx-cal i.r{background:rgba(255,255,255,.25)}.sx-cal i.m{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}.sx-cal i.f{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.sx.fresh .sx-cal i{background:#0A9CC7}.sx.fresh .sx-cal i.r{background:#D6EEF6}.sx.fresh .sx-cal i.m,.sx.fresh .sx-cal i.f{background:#fff;box-shadow:inset 0 0 0 1px rgba(11,37,64,.15)}
+.sx.night .sx-cal i{background:#F5C94A}
+.sx.sq .sx-cal{width:150px;gap:3px}
+.sx-body{position:relative;margin-top:auto;padding-top:10px}
+.sx-big{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-top:6px}
+.sx-big.lng{font-size:19px;line-height:1.22}
+.sx.night .sx-big{color:#FDE68A}
+.sx-big small{font-size:13px;font-weight:700;margin-left:6px;letter-spacing:0;opacity:.8}
+.sx-rare{position:relative;font-size:11.5px;margin-top:5px;line-height:1.35;opacity:.88}
+.sx.ocean .sx-rare{color:#BDF3FF;opacity:1}
+.sx-ft{position:relative;display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;font-size:10px;font-weight:700}
+.sx-inv{background:rgba(255,255,255,.18);border-radius:99px;padding:3px 8px}.sx.fresh .sx-inv{background:#E6F6FC;color:#075E7E}
+.sx-app{display:inline-flex;align-items:center;gap:4px;opacity:.85;margin-left:auto}
+.sx.crt{background:linear-gradient(160deg,#FFFDF5,#FFF3CF);color:#3D2A00;align-items:center;text-align:center;justify-content:center;padding:20px 16px}
+.sx-ct{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#A87308}
+.sx-av.c{margin-top:10px;background:#E0A923;color:#fff;box-shadow:0 0 0 4px #FFF1C4}
+.sx-nm{font-size:14px;font-weight:800;margin-top:6px}.sx-lv{font-size:10.5px;color:#A87308;font-weight:700}
+.sx-crt-n{font-size:52px;font-weight:900;color:#B57A06;line-height:1;margin-top:6px;letter-spacing:-.03em}.sx-crt-n small{display:block;font-size:13px;color:#7A5200;letter-spacing:0;margin-top:2px}
+.sx.crt .sx-rare{color:#7A5200}.sx-lab{font-size:12.5px;font-weight:700;margin-top:6px}
+.sx-date{font-size:10px;color:#A87308;margin-top:4px;font-weight:700}
+.sx.crt .sx-ft{width:100%;margin-top:8px}.sx.crt.sq{padding:14px 14px}.sx.crt.sq .sx-crt-n{font-size:40px}.sx.crt.sq .sx-lab{display:none}
+.sx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sx-seg{display:flex;padding:3px;border-radius:99px;background:rgba(11,37,64,.06)}
+.sx-seg button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.sx-seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px -2px rgba(11,37,64,.3)}
+.sx-seg i{display:inline-block;border:2px solid currentColor;border-radius:3px}.sx-seg i.sq{width:12px;height:12px}.sx-seg i.st{width:9px;height:14px}
+.sx-opts{display:flex;gap:6px;flex-wrap:wrap}
+.sx-opts button{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:99px;font-size:12px;font-weight:800;color:var(--ink-2);background:#fff;border:1.5px dashed rgba(11,37,64,.18)}
+.sx-opts button.on{border-style:solid;border-color:#0A9CC7;background:#E6F6FC;color:#075E7E}
+.sx-tp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.sx-tp button{display:grid;justify-items:center;gap:6px;padding:6px 6px 8px;border-radius:18px;background:#fff;border:2px solid transparent;box-shadow:0 8px 18px -14px rgba(11,37,64,.5)}
+.sx-tp button.on{border-color:#0A9CC7}
+.sx-tp b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.sx-mini{position:relative;width:88px;height:88px;border-radius:12px;overflow:hidden}
+.sx-sc{position:absolute;left:0;top:0;transform:scale(.326);transform-origin:0 0}
+.sx-sc .sx{animation:none;box-shadow:none}
+.sx-note{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:12px;font-size:11.5px;color:var(--ink-3);text-align:center}
+.sx-dock{position:sticky;bottom:22px;z-index:6;margin-top:16px;padding:12px;border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 18px 36px -18px rgba(11,37,64,.55);border:1px solid rgba(11,37,64,.06)}
+.sx-wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border-radius:16px;background:#25D366;color:#fff;font-size:15.5px;font-weight:800;box-shadow:0 10px 20px -10px rgba(37,211,102,.8)}
+.sx-wa span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#25D366;font-size:13px;font-weight:900}
+.sx-more{display:flex;justify-content:space-between;margin-top:10px;padding:0 6px}
+.sx-more span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
 .notif.rm{cursor:default}
 .notif .app{height:auto}
 .notif .nact{display:flex;gap:8px;margin-top:10px}
@@ -2557,6 +2893,7 @@ function hsMonthView() {
     <div class="hs-leg"><span><i style="background:#0A9CC7"></i>Goal met</span><span><i style="background:#BFE9F6"></i>Close (75%+)</span><span><i style="border:1.5px solid rgba(11,37,64,.15)"></i>Missed</span><span><i style="background:repeating-linear-gradient(135deg,#E6EAEE 0 3px,#F2F4F6 3px 6px)"></i>Rest day</span></div>
     <p class="xs mt8">Rest days (weekend reminders off) never break a streak, and don't add to it.</p>
     <div class="hs-stats"><div><b>${avg ? hsL(avg) : '–'}</b><small>Average a day</small></div><div><b>${(tot / 1000).toFixed(1)} L</b><small>Total this month</small></div></div>
+    <button class="btn s mt12" onclick="shOpen({kind:'month'})">${shIc(16)} Share this month</button>
     <div class="hs-h">Where your water came from</div>
     <div class="hs-by">${Object.entries(by).map(([k, v]) => v ? `<i style="width:${v / bt * 100}%;background:${HS_COL[k]}"></i>` : '').join('')}</div>
     <div class="hs-byl">${Object.entries(by).map(([k, v]) => `<span><i style="background:${HS_COL[k]}"></i>${k === 'Manual' ? 'Added manually' : k + ' bottle'}<b>${Math.round(v / bt * 100)}%</b></span>`).join('')}</div>`;
@@ -2637,7 +2974,7 @@ function cgComplete(id = 'streak7') { const c = S.cg.list.find(x => x.id === id)
   setTimeout(() => toast(`${c.name} complete!`, r.held ? `+${r.got} pts today, +${r.held} pts tomorrow (daily limit 150)` : `+${r.got} points`, 'star'), 250); }
 function bdShow(id, fresh) { const b = S.bd.list.find(x => x.id === id), L = $('#layer');
   L.innerHTML = `<div class="bd-pop" onclick="if(event.target===this)closeLayer()"><div>${bdSvg(b, 'big')}<div class="lbl mt8">${BD_LV[b.lv][2]} badge${fresh ? ' unlocked' : ''}</div><h3>${b.name}</h3><p>${b.got ? b.how : 'To unlock: ' + b.how}</p><span class="bd-rar">Only ${b.rar}% of users have this</span>
-    ${b.got ? `<button class="btn p mt16" onclick="closeLayer();toast('Share card','Coming with the Learn and sharing feature','star')">Share</button>` : ''}<button class="btn g" onclick="closeLayer()">Close</button></div></div>`; }
+    ${b.got ? `<button class="btn p mt16" onclick="shOpen({kind:'badge',bid:'${b.id}'})">Share</button>` : ''}<button class="btn g" onclick="closeLayer()">Close</button></div></div>`; }
 function bdUnlock(id = 'pace') { const b = S.bd.list.find(x => x.id === id); b.got = true; b.date = 'Today'; S.bd.list.push(S.bd.list.splice(S.bd.list.indexOf(b), 1)[0]); const r = ptAdd(`${b.name} badge`, 20); if (S.cur !== 'badges') jump('badges'); else rerender(); setTimeout(() => { celebrate(); bdShow(id, true); }, 250); }
 function rwAsk(id) { const R = RW.find(x => x.id === id);
   $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet"><div class="grab"></div><div class="row" style="gap:12px"><span class="wl-rw" style="padding:0;border:0"><span class="ri" style="background:${R.bg}">${R.ic}</span></span><div class="grow"><div class="h2">${R.t}</div><div class="xs">${R.cost.toLocaleString('en-IN')} points · you have ${S.pt.bal.toLocaleString('en-IN')}</div></div></div>
@@ -2703,6 +3040,7 @@ def('chald', { g: 'Phase 2 · Challenges & rewards', t: 'Challenge detail', r: (
       <li>Points are added when the challenge is complete, up to 150 points a day.</li></ul></div>
     ${c.st === 'avail' && !c.soon ? `<button class="btn p mt16" onclick="cgJoin('${c.id}');back()">Join challenge</button>` : ''}
     ${c.st === 'active' && !c.auto ? `<button class="btn g mt12" onclick="cgLeave('${c.id}')">Leave challenge</button>` : ''}
+    ${c.st === 'done' ? `<button class="btn p mt16" onclick="shOpen({kind:'chal'})">${shIc(16)} Share this</button>` : ''}
   </div>`; },
   notes: ['Day-by-day tracker: done, missed and rest days. Streak rules per challenge (CH-03): rest days are skipped, not broken.', 'Leave is allowed for joined challenges; automatic ones (streaks) cannot be left.'], refs: ['CH-03', 'CH-04'] });
 def('badges', { g: 'Phase 2 · Challenges & rewards', t: 'Badges', r: () => { const G = S.bd.list.filter(x => x.got), Lk = S.bd.list.filter(x => !x.got), last = G[G.length - 1], nx = Lk.slice().sort((x, y) => (y.p / y.t) - (x.p / x.t))[0];
@@ -2747,6 +3085,206 @@ def('wallet', { g: 'Phase 2 · Challenges & rewards', t: 'Points wallet', r: () 
     <div class="list mt8">${S.pt.led.map(l => { const ex = l.d.startsWith('Expired'), pl = l.v.startsWith('+'); return `<div class="wl-lg"><span class="hd ${ex ? 'z' : pl ? 'p' : 'm'}">${ex ? ic('clock', 14) : pl ? ic('plus', 14, 2.6) : ic('gift', 14)}</span><div class="grow"><b>${l.w}</b><small>${l.d}</small></div><span class="v ${ex ? 'z' : pl ? 'p' : 'm'}">${l.v}</span></div>`; }).join('')}</div>`}
   </div>`; },
   notes: ['Redesigned in the app\'s water colours. Rewards are tiles: Premium (main reward) and Boldstuff store coupons (second bottle or accessories only, never a first bottle).', 'If the balance is short, a tile shows how many points are still needed instead of a dead button. Without a bottle, store coupons are locked.', 'Caps protect the reward budget: 150 points a day, 1,500 a month (PTS-06). Extra points wait for the next day.', 'Every movement is in the ledger: earned, spent, expired (PTS-02). Points expire after 12 months; coupons are valid for 60 days; minimum spend 400 points (R-06, to confirm with finance).'], refs: ['PTS-01 to PTS-06', 'R-06'] });
+/* ===================== PHASE 2: LEARN + SHARE CARDS =====================
+   Every fact below comes from water-intake-research-report.html (sections 2, 3, 5, 6, 7, 8, 9 and the approved
+   Myth or Fact wording in section 10). Weak or wrong claims are never shown as facts.
+   conf: 'ok' = Confirmed in the original source (✓), 'part' = from a reliable summary (◐). */
+const LN_SV = {
+  mf: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/>',
+  sci: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2.1"/>',
+  tip: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>',
+  ayu: '<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M5 19c3-4 6-7 10-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+};
+const LN_T = { mf: ['Myth or Fact', '#0A86B3', '#E6F6FC', 'linear-gradient(135deg,#0B2540,#0E4466 55%,#0A86B3)'], sci: ['Science', '#0E7490', '#E3F7F7', 'linear-gradient(135deg,#083344,#0E7490 60%,#14B8A6)'], tip: ['Tip', '#047857', '#E7FAF1', 'linear-gradient(135deg,#064E3B,#047857 60%,#10B981)'], ayu: ['Ayurveda', '#B45309', '#FFF4E0', 'linear-gradient(135deg,#78350F,#B45309 60%,#F59E0B)'] };
+const lnI = (k, sz = 22) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24">${LN_SV[k]}</svg>`;
+const MF_SRC = [['Valtin 2002 · US National Academies', 'ok'], ['Killer 2014 · Maughan 2016', 'ok'], ['Valtin 2002 · ESPEN · CDC', 'ok'], ['Armstrong urine colour chart', 'part'], ['Kidney urine-output study', 'ok'], ['Research report, section 5', 'ok'], ['US National Academies · Maughan 2016', 'ok'], ['Research report, section 7', 'ok'], ['Kenefick 2004 · 2006 humidity study', 'part'], ['NIDDK (US National Institutes of Health)', 'ok'], ['ACSM / AAP guidance', 'part'], ['ESPEN · CDC', 'ok']];
+let _LN;
+const lnAll = () => _LN || (_LN = [
+  ...MF.map((m, i) => ({ id: 'mf' + i, type: 'mf', title: m.q, fact: m.fact, body: m.a, src: MF_SRC[i][0], conf: MF_SRC[i][1] })),
+  { id: 's1', type: 'sci', title: 'How much water do you need?', body: 'For a healthy Indian adult, about 2 litres a day from drinks (ICMR-NIN 2024). Food gives about 20% more. US figures for total water, food included, are about 3.7 L for men and 2.7 L for women. Needs go up in heat, with exercise and when you are ill.', src: 'ICMR-NIN 2024 · US National Academies', conf: 'ok' },
+  { id: 's2', type: 'sci', title: "Your kidneys' limit", body: 'Healthy kidneys can clear only about 0.8 to 1 litre of water an hour at rest. Drinking faster than that dilutes the salt in your blood. That is why small sips through the day work better than big gulps.', src: 'Kidney urine-output study', conf: 'ok' },
+  { id: 's3', type: 'sci', title: 'Where your water comes from', body: 'About 70% of your water comes from drinks, about 20% from food and about 10% is made by your body while digesting. Watermelon and spinach are almost all water, and milk is about 90% water.', src: 'Better Health · Mayo Clinic', conf: 'part' },
+  { id: 's4', type: 'sci', title: "Signs you're drinking enough", body: 'You rarely feel thirsty and your urine is colourless or light yellow. Signs you need more: strong thirst, tiredness, headache, dark urine and peeing less often.', src: 'Mayo Clinic · Better Health · Healthline', conf: 'ok' },
+  { id: 's5', type: 'sci', title: 'Too much, too fast', body: 'Drinking far too much water is rare in healthy adults and takes many litres in a short time. It can cause headache, nausea and confusion. Endurance athletes and small children who drink a lot quickly are most at risk.', src: 'Mayo Clinic · Better Health · Healthline', conf: 'ok' },
+  { id: 's6', type: 'sci', title: 'Water before meals', body: 'In one trial, adults aged 55 to 75 on a diet who drank about 500 ml of water 30 minutes before meals lost about 2 kg more over 12 weeks. It is one trial in older adults only.', src: 'Dennis and Davy 2010 (Obesity)', conf: 'ok' },
+  { id: 's7', type: 'sci', title: 'Hot days and sick days', body: 'You need more water in heat and when you are unwell. On hot days, do not wait to feel thirsty. For diarrhoea, use ORS (oral rehydration solution).', src: 'ICMR · CDC · ACSM', conf: 'ok' },
+  { id: 's8', type: 'sci', title: 'Milk hydrates well', body: 'In a study of 13 drinks, milk and ORS kept more fluid in the body than plain water over 2 hours. Tea and coffee were about the same as water.', src: 'Maughan et al. 2016 (American Journal of Clinical Nutrition)', conf: 'ok' },
+  { id: 's9', type: 'sci', title: 'Water and exercise', body: 'Start well hydrated, drink before, during and after exercise, and try not to lose more than 2% of your body weight in sweat. For most workouts under an hour, plain water is enough.', src: 'ACSM 2007 position statement', conf: 'ok' },
+  ...[['Carry your bottle everywhere', 'Work, gym, travel. If it is in sight, you sip more.'], ['A glass with each meal', 'And one between meals. Easy to remember, easy to keep.'], ['Before, during and after exercise', 'Sip before you start, during breaks and after you finish.'], ['Drink when you feel thirsty', 'For healthy adults, thirst is a good guide. Do not ignore it.'], ['Add flavour naturally', 'Lemon or lime, mint, cucumber or berries. Fruit ice cubes work too.'], ['Count tea, milk and food', 'Tea, milk, soups, dal and fruit all add to your water.'], ['Order water when eating out', 'It saves money and calories.'], ['Swap one sugary drink', 'Replace a cold drink with water, every day.']].map(([t, b], i) => ({ id: 't' + i, type: 'tip', title: t, body: b, src: 'Mayo Clinic · Healthline · Better Health', conf: 'tip' })),
+  { id: 'a1', type: 'ayu', title: 'A little, often', body: 'A classical verse says: too much water stops food digesting and too little causes the same problem, so drink water again and again, a little at a time. Modern science agrees: your kidneys handle water best in small amounts through the day.', verse: 'muhur muhur vāri pibed abhūri', src: 'Classical verse (exact chapter not found) · kidney urine-output study', conf: 'part' },
+  { id: 'a2', type: 'ayu', title: 'Before, during or after a meal?', body: 'Ashtanga Hridaya says water before a meal makes you thin, during the meal keeps you balanced, and after the meal makes you heavy. Science partly agrees: in one trial, water before meals helped older adults lose weight.', src: 'Ashtanga Hridaya, Sutrasthana 5 · Dennis and Davy 2010', conf: 'ok' },
+]);
+const LN_SER = ['s4', 's2', 'mf1', 'mf11', 'mf2', 's5', 'a1'], LN_SER_DAY = 3;
+S.ln = { f: 'all', cur: 'mf0', read: { s2: true, mf1: true, t0: true, s4: true }, help: {}, q: {} };
+const lnGet = id => lnAll().find(c => c.id === id);
+function lnToday() { if (S.rm && S.rm.hot) return 's7'; try { const p = rmPace(); if (p.diff <= -p.unit) return 's2'; } catch (e) {} return 'mf0'; }
+function lnOpen(id) { S.ln.cur = id; S.ln.read[id] = true; go('lcard'); }
+const lnTeaser = c => c.type === 'mf' ? (c.fact ? "It's a fact." : "It's a myth.") + ' Tap to see why.' : c.body.split('. ')[0] + '.';
+function lnRow(c) { const [tn, col, bg] = LN_T[c.type]; return `<button class="ln-row" onclick="lnOpen('${c.id}')"><span class="ln-ic" style="background:${bg};color:${col}">${lnI(c.type)}</span><div class="grow"><div class="ln-ty" style="color:${col}">${tn}</div><div class="t">${c.type === 'mf' ? '“' + c.title + '”' : c.title}</div><div class="s">${lnTeaser(c)}</div></div>${S.ln.read[c.id] ? `<span class="ln-rd">${ic('check', 12, 3)}</span>` : ''}</button>`; }
+S.ln.q = S.ln.q || {};
+function lnAns(id, v) { const c = lnGet(id); S.ln.q[id] = v; S.ln.read[id] = true; rerender(); if (v === c.fact) { celebrate(); buzz(); } }
+const LN_ART = `<svg viewBox="0 0 120 120" class="lq-art"><defs><linearGradient id="lqw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FE3F7"/><stop offset="1" stop-color="#0A8FBF"/></linearGradient><clipPath id="lqc"><path d="M34 26h52l-7 76a7 7 0 0 1-7 6H48a7 7 0 0 1-7-6z"/></clipPath></defs>
+  <circle cx="60" cy="64" r="52" fill="rgba(255,255,255,.08)"/><path d="M34 26h52l-7 76a7 7 0 0 1-7 6H48a7 7 0 0 1-7-6z" fill="rgba(255,255,255,.22)"/>
+  <g clip-path="url(#lqc)"><path class="lq-wv" d="M0 52c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0v80H0z" fill="url(#lqw)"/></g>
+  <path d="M34 26h52l-7 76a7 7 0 0 1-7 6H48a7 7 0 0 1-7-6z" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/>
+  <circle cx="92" cy="22" r="13" fill="#fff"/><text x="92" y="28" text-anchor="middle" font-size="17" font-weight="800" fill="#0A86B3">?</text></svg>`;
+function lnHero() { const c = lnGet(lnToday()), [tn, , , gr] = LN_T[c.type], a = S.ln.q[c.id];
+  if (c.type !== 'mf') return `<button class="lq" style="background:${gr}" onclick="lnOpen('${c.id}')"><span class="cx-glow"></span><div class="lq-l"><span class="cx-tag">Today's card · ${tn}</span><div class="lq-q" style="font-size:21px">${c.title}</div><div class="lq-s">${lnTeaser(c)}</div><span class="ln-go">Read · 1 min ${ic('back', 12).replace('<svg', '<svg style="transform:rotate(180deg)"')}</span></div><span class="lq-ic">${lnI(c.type, 50)}</span></button>`;
+  const right = a !== undefined && a === c.fact;
+  return `<div class="lq" style="background:${gr}"><span class="cx-glow"></span>
+    <div class="lq-top"><div class="lq-l"><span class="cx-tag">Today's quiz · Myth or fact?</span><div class="lq-q">“${c.title}”</div></div>${LN_ART}</div>
+    ${a === undefined ? `<div class="lq-btns"><button onclick="lnAns('${c.id}',false)"><span>✕</span>Myth</button><button onclick="lnAns('${c.id}',true)"><span>✓</span>Fact</button></div><div class="lq-hint">Tap your answer · 1 point of knowledge a day</div>`
+      : `<div class="lq-res ${right ? 'ok' : 'no'}"><b>${right ? 'You got it!' : 'Not quite.'}</b> It's a ${c.fact ? 'fact' : 'myth'}.<span>${c.body.split('. ')[0]}.</span></div><button class="lq-more" onclick="lnOpen('${c.id}')">Read why ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button>`}
+  </div>`; }
+function lnFeedCard(c) { const [tn, col, bg] = LN_T[c.type], rd = S.ln.read[c.id];
+  return `<button class="lf" onclick="lnOpen('${c.id}')"><span class="lf-ic" style="background:${bg};color:${col}">${lnI(c.type, 24)}</span><div class="grow"><div class="lf-m"><span style="color:${col}">${tn}</span><i></i>1 min${rd ? `<em>${ic('check', 10, 3.4)} Read</em>` : ''}</div><div class="lf-t">${c.type === 'mf' ? '“' + c.title + '”' : c.title}</div>${c.type === 'mf' ? `<span class="lf-ans ${c.fact ? 'f' : 'm'}">${c.fact ? 'Fact' : 'Myth'}</span>` : `<div class="lf-s">${c.body.split('. ')[0]}.</div>`}</div></button>`; }
+def('learn', { g: 'Phase 2 · Learn & share', t: 'Learn', r: () => { const A = lnAll(), td = lnToday(), nRead = A.filter(c => S.ln.read[c.id]).length, F = S.ln.f;
+  const cats = [['mf', 'Myth or Fact', 'Test what you know'], ['sci', 'Science', 'How water works'], ['tip', 'Tips', 'Easy daily habits'], ['ayu', 'Ayurveda', 'Old wisdom, new science']];
+  const feed = A.filter(c => c.id !== td && c.type !== 'tip' && (F === 'all' || c.type === F)).sort((x, y) => !!S.ln.read[x.id] - !!S.ln.read[y.id]);
+  return `${topBar('Learn')}
+  <div class="scr" style="padding-top:2px">
+    <div class="lt"><div class="grow"><div class="lt-n">${nRead}<small> of ${A.length} cards read</small></div><div class="lt-b"><i style="width:${nRead / A.length * 100}%"></i></div></div><span class="lt-st">${cgI('fire')}<b>3</b> day streak</span></div>
+    ${lnHero()}
+    <div class="ws-h"><span>Sip Smart Week</span><small>Day ${LN_SER_DAY} of 7</small></div>
+    <div class="lj"><span class="lj-line"><i style="width:${(LN_SER_DAY - 1) / 6 * 100}%"></i></span>${LN_SER.map((id, i) => { const c = lnGet(id), open = i < LN_SER_DAY, rd = S.ln.read[id], cur = i === LN_SER_DAY - 1; return `<button class="lj-n ${rd ? 'rd' : open ? 'op' : 'lk'} ${cur ? 'cur' : ''}" ${open ? `onclick="lnOpen('${id}')"` : `onclick="toast('Unlocks on day ${i + 1}','One part opens each day','clock')"`}><span class="lj-d">${rd ? ic('check', 14, 3.2) : open ? lnI(c.type, 16) : ic('lock', 12)}</span><small>Day ${i + 1}</small></button>`; }).join('')}</div>
+    <button class="lj-now" onclick="lnOpen('${LN_SER[LN_SER_DAY - 1]}')"><span>Today, day ${LN_SER_DAY}</span><b>${(c => c.type === 'mf' ? '“' + c.title + '”' : c.title)(lnGet(LN_SER[LN_SER_DAY - 1]))}</b>${ic('back', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button>
+    <div class="ws-h"><span>Explore</span><small>Quick stories · 1 min</small></div>
+    <div class="lc4">${cats.map(([k, n, d]) => { const [, col, bg, gr] = LN_T[k], all = A.filter(c => c.type === k), r = all.filter(c => S.ln.read[c.id]).length; return `<button class="lc4-t ${F === k ? 'on' : ''}" style="--g:${gr};--c:${col};--bg:${bg}" onclick="lsOpen('${k}')"><span class="lc4-i">${lnI(k, 26)}</span><b>${n}</b><small>${d}</small><span class="lc4-play">${ic('back', 10).replace('<svg', '<svg style="transform:rotate(180deg)"')} ${all.length} stories</span><span class="lc4-p"><i style="width:${r / all.length * 100}%"></i></span><em>${r}/${all.length}</em></button>`; }).join('')}</div>
+    ${`<div class="ws-h"><span>Quick tips</span><span class="ltp-nav"><button onclick="ltpGo(-1)" aria-label="Previous tip">${ic('back', 14)}</button><button onclick="ltpGo(1)" aria-label="Next tip">${ic('back', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></span></div>
+    <div class="ltp">${A.filter(c => c.type === 'tip').map((c, i) => `<button onclick="lnOpen('${c.id}')" style="background:${['linear-gradient(150deg,#047857,#10B981)', 'linear-gradient(150deg,#0E7490,#22D3EE)', 'linear-gradient(150deg,#0B2540,#0A86B3)', 'linear-gradient(150deg,#065F46,#34D399)'][i % 4]}"><span class="ltp-n">${String(i + 1).padStart(2, '0')}</span><b>${c.title}</b><small>${c.body}</small></button>`).join('')}</div><div class="ltp-dots">${A.filter(c => c.type === 'tip').map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`}
+    <p class="cx-foot">${ic('info', 13)} Every card comes from our fact-checked research. Not medical advice.</p>
+  </div>`; },
+  notes: ['Redesigned to feel like a daily habit: progress and a reading streak at the top, today\'s card as a one-tap Myth-or-Fact quiz (or a science card on hot or behind-pace days, CON-02), the week series as a journey path (CON-04), four colourful category tiles with progress, a swipeable tips carousel and a feed with unread cards first.', 'All text comes from water-intake-research-report.html; weak or wrong claims are never shown as facts. No card repeats within 30 days (CON-03).', 'Every card is reviewed by the nutritionist before it goes live (SRS 13.2).'], refs: ['CON-01 to CON-06', 'SRS 11.2'] });
+def('lcard', { g: 'Phase 2 · Learn & share', t: 'Learn card', r: () => { const c = lnGet(S.ln.cur), [tn, col, bg, gr] = LN_T[c.type], A = lnAll(), i = A.indexOf(c), nx = A[(i + 1) % A.length], h = S.ln.help[c.id], sh = LS_SHORT[c.id], mf = c.type === 'mf', tip = c.type === 'tip';
+  const art = mf ? lsArt('mf') : tip ? `<div class="ls-emo" style="font-size:92px">${LS_EMO[+c.id.slice(1)] || '💧'}</div>` : lsArt(sh[3]);
+  return `<div class="lx">
+    <div class="lx-top" style="background:${gr}"><span class="cx-glow"></span>
+      <div class="lx-bar"><button onclick="back()" aria-label="Back">${ic('back', 20)}</button><span class="ls-cat">${lnI(c.type, 15)} ${tn}</span><button onclick="shOpen({kind:'fact',id:'${c.id}'})" aria-label="Share">${shIc(18)}</button></div>
+      <div class="lx-art">${art}</div>
+      <div class="lx-t">${mf ? '“' + c.title + '”' : c.title}</div>
+      ${mf ? `<div class="lx-verd"><span class="${c.fact ? 'f' : 'm'}">${ic(c.fact ? 'check' : 'info', 15, 2.6)} It's a ${c.fact ? 'fact' : 'myth'}</span></div>` : sh && sh[0] !== c.title ? `<div class="lx-stat"><b>${sh[0]}</b><span>${sh[1]}</span></div>` : sh ? `<div class="lx-stat"><span>${sh[1]}</span></div>` : ''}
+    </div>
+    <div class="lx-sheet">
+      ${c.verse ? `<div class="lc-verse">“${c.verse}”<small>Classical Sanskrit verse · tradition, not medical advice</small></div>` : ''}
+      <div class="lx-h">${mf ? (c.fact ? "Here's why it's true" : "Here's the truth") : tip ? 'Try this today' : 'In plain words'}</div>
+      <p class="lx-b">${c.body.replace(/((?:\d[\d.]*\s(?:to|–)\s)?\d[\d.,–]*\s?(?:%|L|litres?|litre|ml|kg|hours?|minutes|weeks|cups|mg)(?:\s(?:an hour|a day))?)/g, '<mark>$1</mark>')}</p>
+      <div class="lx-src"><span class="lx-seal ${c.conf}">${c.conf === 'part' ? '◐' : ic('check', 16, 3)}</span><div class="grow"><small>Where this comes from</small><b>${c.src}</b><em class="${c.conf}">${c.conf === 'ok' ? 'Checked in the original source' : c.conf === 'part' ? 'From a reliable summary' : 'Common-sense habit tip'}</em></div></div>
+      <div class="lx-rev">${ic('user', 12)} Nutritionist review: <b>pending sign-off</b></div>
+      <div class="lx-help"><span>Was this useful?</span>${[[1, '👍', 'Yes'], [-1, '👎', 'Not really']].map(([v, e, l]) => `<button class="${h === v ? 'on' : ''}" onclick="S.ln.help['${c.id}']=${v};rerender();toast('${v > 0 ? 'Thanks!' : 'Thanks for telling us'}','${v > 0 ? 'We will show more like this' : 'We will show fewer cards like this'}','check')">${e} ${l}</button>`).join('')}</div>
+      <p class="xs c mt12">General wellness information, not medical advice.</p>
+    </div>
+    <div class="lx-dock"><button class="lx-sh" onclick="shOpen({kind:'fact',id:'${c.id}'})" aria-label="Share">${shIc(18)}</button><button class="lx-nx" onclick="lnOpen('${nx.id}')"><span><small>Up next · ${LN_T[nx.type][0]}</small><b>${nx.type === 'mf' ? '“' + nx.title + '”' : nx.title}</b></span>${ic('back', 16).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
+  </div>`; },
+  notes: ['Redesigned: a full-width coloured top with the moving picture, the claim, and a MYTH or FACT stamp (or the key number for science cards); a white sheet with the short explanation, key numbers highlighted, and the source as a checked "receipt".', 'Ayurveda cards show the verse as tradition next to the science, never as medical advice.', '"Nutritionist review" stays pending until each card is approved (SRS 13.2, LEG-08). A sticky bar shows what comes next.'], refs: ['SRS 11.1', 'SRS 13.2', 'LEG-08'] });
+/* ---- Learn stories: one short, animated slide per card (text shortened from the same report facts) ---- */
+const LS_SHORT = {
+  s1: ['≈ 2 L', 'a day from drinks', 'For a healthy Indian adult. Food adds about 20% more.', 'fill'],
+  s2: ['0.8–1 L', 'an hour, at most', 'That is all healthy kidneys can clear. So sip through the day, don\'t gulp.', 'kidney'],
+  s3: ['70 · 20 · 10', 'drinks · food · body', 'Most of your water comes from drinks, a fifth from food, a little is made by your body.', 'pie'],
+  s4: ['Light yellow', 'means you\'re on track', 'Rarely thirsty and light-yellow urine? You\'re drinking enough. Dark means drink more.', 'urine'],
+  s5: ['Rare', 'but real', 'It takes many litres in a short time. Small, steady sips keep you safe.', 'over'],
+  s6: ['500 ml', '30 min before meals', 'In one trial, older adults who did this lost about 2 kg more in 12 weeks.', 'meal'],
+  s7: ['Don\'t wait', 'for thirst in heat', 'You need more on hot days and when ill. For diarrhoea, use ORS.', 'sun'],
+  s8: ['Milk ≥ water', 'for staying hydrated', 'Milk kept more fluid in the body than water. Tea and coffee were about the same as water.', 'milk'],
+  s9: ['< 1 hour?', 'plain water is enough', 'Drink before, during and after. Long, very sweaty sessions may need electrolytes.', 'run'],
+  a1: ['A little, often', 'old wisdom, same science', 'An old verse says: drink again and again, a little at a time. Your kidneys agree.', 'drip'],
+  a2: ['Before · During · After', 'thin · balanced · heavy', 'Ashtanga Hridaya\'s rule for water and meals. One modern trial partly agrees.', 'meal3'],
+};
+const LS_EMO = ['🎒', '🍽️', '🏃', '💧', '🍋', '🍵', '🍴', '🥤'];
+function lsArt(k, c) {
+  const W = (inner, cls = '') => `<svg class="ls-svg ${cls}" viewBox="0 0 200 170">${inner}</svg>`;
+  const glass = (clip, h) => `<defs><clipPath id="${clip}"><path d="M70 30h60l-8 112a8 8 0 0 1-8 7H86a8 8 0 0 1-8-7z"/></clipPath></defs><path d="M70 30h60l-8 112a8 8 0 0 1-8 7H86a8 8 0 0 1-8-7z" fill="rgba(255,255,255,.18)"/><g clip-path="url(#${clip})"><g class="ls-rise" style="--h:${h}px"><path class="ls-wave" d="M20 0c12-7 24-7 36 0s24 7 36 0 24-7 36 0 24 7 36 0 24-7 36 0v200H20z" fill="#fff" opacity=".92"/></g></g><path d="M70 30h60l-8 112a8 8 0 0 1-8 7H86a8 8 0 0 1-8-7z" fill="none" stroke="#fff" stroke-width="3"/>`;
+  if (k === 'fill') return W(glass('lsg1', 52) + '<text x="152" y="58" font-size="16" font-weight="800" fill="#fff">2 L</text><path d="M134 54h12" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>');
+  if (k === 'kidney') return W(`<path d="M80 40c-26 0-38 26-34 52 4 28 22 44 40 40 14-3 12-18 8-28-4-11 6-16 6-30 0-20-8-34-20-34z" fill="rgba(255,255,255,.9)"/><path d="M120 40c26 0 38 26 34 52-4 28-22 44-40 40-14-3-12-18-8-28 4-11-6-16-6-30 0-20 8-34 20-34z" fill="rgba(255,255,255,.9)"/>${[0, 1, 2].map(i => `<path class="ls-drop" style="animation-delay:${i * .7}s" d="M100 8c-4 7-7 11-7 14a7 7 0 0 0 14 0c0-3-3-7-7-14z" fill="#BDF3FF"/>`).join('')}<rect x="66" y="146" width="68" height="16" rx="8" fill="rgba(255,255,255,.25)"/><rect class="ls-bar" x="66" y="146" width="68" height="16" rx="8" fill="#fff"/>`);
+  if (k === 'pie') { const C = 2 * Math.PI * 52, seg = (o, l, col, d) => `<circle class="ls-dash" style="--c:${C};--l:${l * C};animation-delay:${d}s" cx="100" cy="85" r="52" fill="none" stroke="${col}" stroke-width="22" stroke-dasharray="${l * C} ${C}" stroke-dashoffset="${-o * C}" transform="rotate(-90 100 85)"/>`; return W(`<circle cx="100" cy="85" r="52" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="22"/>${seg(0, .7, '#fff', 0)}${seg(.7, .2, '#BDF3FF', .5)}${seg(.9, .1, '#7FE3F7', .9)}<text x="100" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">70%</text>`); }
+  if (k === 'urine') return W(['#FFFBEA', '#FFF3B0', '#FDE68A', '#F59E0B', '#B45309'].map((c2, i) => `<rect class="ls-pop" style="animation-delay:${i * .15}s" x="${22 + i * 32}" y="50" width="28" height="70" rx="10" fill="${c2}"/>`).join('') + '<g class="ls-pop" style="animation-delay:.9s"><circle cx="68" cy="140" r="14" fill="#fff"/><path d="M61 140l5 5 9-10" stroke="#0F7A3D" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>');
+  if (k === 'over') return W(glass('lsg2', 8) + [0, 1, 2, 3].map(i => `<path class="ls-drop2" style="animation-delay:${i * .4}s" d="M${i % 2 ? 62 : 138} 40c-3 5-5 8-5 10a5 5 0 0 0 10 0c0-2-2-5-5-10z" fill="#fff"/>`).join(''));
+  if (k === 'meal') return W(`<circle cx="76" cy="96" r="44" fill="rgba(255,255,255,.18)"/><circle cx="76" cy="96" r="30" fill="rgba(255,255,255,.3)"/>${glass('lsg3', 40).replace(/M70 30h60l-8 112a8 8 0 0 1-8 7H86a8 8 0 0 1-8-7z/g, 'M132 50h40l-5 80a6 6 0 0 1-6 5h-18a6 6 0 0 1-6-5z')}<g class="ls-spin" style="transform-origin:76px 96px"><path d="M76 96V72" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><text x="76" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">30 min before</text>`);
+  if (k === 'sun') return W(`<g class="ls-spin" style="transform-origin:100px 72px">${Array.from({ length: 10 }, (_, i) => `<rect x="97" y="12" width="6" height="18" rx="3" fill="#FDE68A" transform="rotate(${i * 36} 100 72)"/>`).join('')}</g><circle cx="100" cy="72" r="30" fill="#FCD34D"/><path class="ls-bob" d="M100 104c-9 14-14 22-14 28a14 14 0 0 0 28 0c0-6-5-14-14-28z" fill="#fff"/>`);
+  if (k === 'milk') return W(`<rect x="40" y="120" width="40" height="0" rx="6" fill="#fff" class="ls-grow" style="--g:-74px"/><rect x="92" y="120" width="40" height="0" rx="6" fill="rgba(255,255,255,.6)" class="ls-grow" style="--g:-50px;animation-delay:.3s"/><rect x="144" y="120" width="40" height="0" rx="6" fill="rgba(255,255,255,.6)" class="ls-grow" style="--g:-50px;animation-delay:.6s"/><path d="M30 122h164" stroke="#fff" stroke-width="2"/><text x="60" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Milk</text><text x="112" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Water</text><text x="164" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Tea</text>`);
+  if (k === 'run') return W(`<path class="ls-ekg" d="M10 90h50l12-30 16 60 14-44 10 14h78" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${[0, 1, 2].map(i => `<path class="ls-drop" style="animation-delay:${i * .6}s" d="M${60 + i * 40} 20c-4 7-7 11-7 14a7 7 0 0 0 14 0c0-3-3-7-7-14z" fill="#BDF3FF"/>`).join('')}`);
+  if (k === 'drip') return W(glass('lsg4', 70) + '<path d="M84 10c-2-6 2-10 8-10" stroke="none"/>' + [0, 1, 2].map(i => `<path class="ls-drop" style="animation-delay:${i * .9}s" d="M100 0c-4 7-7 11-7 14a7 7 0 0 0 14 0c0-3-3-7-7-14z" fill="#FDE68A"/>`).join(''));
+  if (k === 'meal3') return W([['Before', 'Thin', 0], ['During', 'Balanced', 1], ['After', 'Heavy', 2]].map(([a, b2, i]) => `<g class="ls-pop" style="animation-delay:${i * .35}s"><circle cx="${40 + i * 60}" cy="78" r="${22 + i * 4}" fill="rgba(255,255,255,${.95 - i * .2})"/><text x="${40 + i * 60}" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${a}</text><text x="${40 + i * 60}" y="150" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.8)">${b2}</text></g>`).join(''));
+  if (k === 'mf') return W(`<g class="ls-bob"><circle cx="100" cy="82" r="56" fill="rgba(255,255,255,.18)"/><circle cx="100" cy="82" r="40" fill="#fff"/><text x="100" y="100" text-anchor="middle" font-size="52" font-weight="800" fill="#0A86B3">?</text></g>`);
+  return `<div class="ls-emo">${k}</div>`;
+}
+S.ls = { cat: 'sci', i: 0, rev: {} };
+const lsCards = () => lnAll().filter(c => c.type === S.ls.cat);
+function lsOpen(cat) { S.ls.cat = cat; S.ls.i = 0; go('lstory'); }
+function lsGo(d) { const n = lsCards().length; S.ls.i = Math.max(0, Math.min(n, S.ls.i + d)); const c = lsCards()[S.ls.i]; if (c) S.ln.read[c.id] = true; rerender(); }
+def('lstory', { g: 'Phase 2 · Learn & share', t: 'Learn story', r: () => { const L = lsCards(), i = S.ls.i, [tn, , , gr] = LN_T[S.ls.cat], c = L[i];
+  const bars = `<div class="ls-bars">${L.map((_, k) => `<i><b style="width:${k < i ? 100 : k === i ? 100 : 0}%" class="${k === i ? 'run' : ''}"></b></i>`).join('')}<i><b style="width:${i >= L.length ? 100 : 0}%"></b></i></div>`;
+  const head = `<div class="ls-hd"><span class="ls-cat">${lnI(S.ls.cat, 16)} ${tn}</span><span class="ls-ct">${Math.min(i + 1, L.length)} / ${L.length}</span><button class="ls-x" onclick="back()" aria-label="Close">${ic('x', 18)}</button></div>`;
+  if (!c) { const nx = ['sci', 'tip', 'ayu', 'mf'].find(k => k !== S.ls.cat); return `<div class="ls" style="background:${gr}">${bars}${head}<div class="ls-end"><div class="ls-trophy">${cgI('star').replace('<svg', '<svg width="56" height="56"')}</div><h2>All ${L.length} ${tn.toLowerCase()} cards done!</h2><p>Nice. A little knowledge a day keeps the habit going.</p>
+    <button class="ls-cta" onclick="S.ls.cat='${nx}';S.ls.i=0;rerender()">Next: ${LN_T[nx][0]} ${ic('back', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button><button class="ls-ghost" onclick="back()">Back to Learn</button></div></div>`; }
+  S.ln.read[c.id] = true;
+  const sh = LS_SHORT[c.id], tip = c.type === 'tip', mf = c.type === 'mf', rv = S.ls.rev[c.id];
+  const art = mf ? lsArt('mf') : tip ? `<div class="ls-emo">${LS_EMO[+c.id.slice(1)] || '💧'}</div>` : lsArt(sh[3]);
+  const body = mf ? `<div class="ls-q">“${c.title}”</div>${rv ? `<span class="ls-ans ${c.fact ? 'f' : 'm'}">${c.fact ? "It's a fact" : "It's a myth"}</span><p class="ls-p">${c.body}</p>` : `<div class="ls-mf"><button onclick="event.stopPropagation();S.ls.rev['${c.id}']=1;rerender()">Myth</button><button onclick="event.stopPropagation();S.ls.rev['${c.id}']=1;rerender()">Fact</button></div>`}`
+    : tip ? `<div class="ls-big">Tip ${+c.id.slice(1) + 1}</div><div class="ls-t">${c.title}</div><p class="ls-p">${c.body}</p>`
+    : `<div class="ls-big">${sh[0]}</div><div class="ls-sub">${sh[1]}</div>${sh[0] === c.title ? '' : `<div class="ls-t">${c.title}</div>`}<p class="ls-p">${sh[2]}</p>`;
+  return `<div class="ls" style="background:${gr}">${bars}${head}
+    <div class="ls-tap"><span onclick="lsGo(-1)"></span><span onclick="lsGo(1)"></span></div>
+    <div class="ls-art" key="${c.id}">${art}</div>
+    <div class="ls-txt">${body}</div>
+    <div class="ls-ft"><button class="ls-more" onclick="lnOpen('${c.id}')">${ic('info', 14)} Source & more</button><button class="ls-more" onclick="shOpen({kind:'fact',id:'${c.id}'})">${shIc(14)} Share</button><button class="ls-next" onclick="lsGo(1)">${i === L.length - 1 ? 'Finish' : 'Next'} ${ic('back', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
+  </div>`; },
+  notes: ['Tapping a category in Learn opens it as short, full-screen stories: one card per slide, a moving picture, one big number and one or two short lines. Tap the right side for next and the left side for back.', 'Myth or Fact slides ask the user to guess first, then show the answer.', '"Source & more" opens the full card with its source. The last slide says the category is done and suggests the next one.', 'Short text is a trimmed version of the same facts in water-intake-research-report.html; nothing new is claimed.'], refs: ['SRS 11.1', 'CON-01'] });
+/* Horizontal rows: drag with the mouse (desktop demo), wheel scrolls sideways, dots follow the position */
+function ltpDots(r) { const n = r.children.length, i = Math.round(r.scrollLeft / ((r.scrollWidth - r.clientWidth) || 1) * (n - 1)), d = r.nextElementSibling; if (d && d.classList.contains('ltp-dots')) [...d.children].forEach((x, k) => x.classList.toggle('on', k === i)); }
+function ltpGo(d) { const r = $('#view .ltp'); if (!r) return; const w = r.querySelector('button').offsetWidth + 10, a = r.scrollLeft, b = Math.max(0, Math.min(r.scrollWidth - r.clientWidth, a + d * w)), t0 = performance.now(); r.style.scrollSnapType = 'none';
+  const step = now => { const p = Math.min(1, (now - t0) / 320), e = 1 - Math.pow(1 - p, 3); r.scrollLeft = a + (b - a) * e; ltpDots(r); if (p < 1) requestAnimationFrame(step); else r.style.scrollSnapType = ''; }; requestAnimationFrame(step); setTimeout(() => { r.scrollLeft = b; ltpDots(r); r.style.scrollSnapType = ''; }, 400); }
+(function () {
+  const SEL = '.ltp,.bsw-row,.ln-ser,.ln-f,.sh-k,.sx-k';
+  let drag = null;
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; const r = e.target.closest(SEL); if (!r) return; drag = { r, x: e.clientX, sl: r.scrollLeft, moved: false }; r.style.scrollSnapType = 'none'; });
+  document.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 4) drag.moved = true; drag.r.scrollLeft = drag.sl - dx; if (drag.r.classList.contains('ltp')) ltpDots(drag.r); });
+  const end = () => { if (!drag) return; const r = drag.r; r.style.scrollSnapType = ''; if (drag.moved) { r.dataset.dragged = '1'; setTimeout(() => delete r.dataset.dragged, 60); } drag = null; };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  document.addEventListener('click', e => { const r = e.target.closest(SEL); if (r && r.dataset.dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+  document.addEventListener('wheel', e => { const r = e.target.closest(SEL); if (!r || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; if (r.scrollWidth <= r.clientWidth) return; r.scrollLeft += e.deltaY; if (r.classList.contains('ltp')) ltpDots(r); e.preventDefault(); }, { passive: false });
+  document.addEventListener('scroll', e => { const r = e.target; if (r.classList && r.classList.contains('ltp')) ltpDots(r); }, true);
+})();
+const shIc = (sz = 18) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v6a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-6"/></svg>`;
+/* ---- share cards ---- */
+S.sh = { kind: 'badge', bid: null, id: null, tpl: 0, fmt: 'sq', invite: false, litres: false, brand: true };
+function shOpen(o) { Object.assign(S.sh, { tpl: 0, fmt: 'sq', invite: false, litres: false }, o); closeLayer(); go('share'); }
+function shData() { const k = S.sh.kind, nm = S.name || 'Rahul Mehta', li = lvNow();
+  if (k === 'badge') { const b = S.bd.list.find(x => x.id === S.sh.bid) || S.bd.list.filter(x => x.got).slice(-1)[0]; return { tag: BD_LV[b.lv][2] + ' badge unlocked', big: b.name, rare: `Only ${b.rar}% of users have this`, art: `<div class="sx-medal">${bdSvg(b)}</div>`, nm, lv: LV[li][1] }; }
+  if (k === 'streak') return { tag: 'Certificate of Hydration', big: '30', unit: 'day streak', lab: 'Goal met 30 days in a row', rare: 'Only 12% of users reach this', nm, lv: LV[li][1], cert: true };
+  if (k === 'chal') return { tag: 'Challenge complete', big: '7-Day Streak', rare: '+100 points earned', art: `<div class="sx-ring">${cgRing(7, 7, '#fff', 96, 8, '')}<span>${cgI('fire')}</span></div>`, nm, lv: LV[li][1] };
+  if (k === 'month') { const D = Array.from({ length: 30 }, (_, i) => [2, 3, 9, 10, 16, 17, 23].includes(i) ? 'r' : [11, 25, 29].includes(i) ? 'm' : i > 23 ? 'f' : 'g'); return { tag: 'November recap', big: '21 of 24', unit: 'goal days', rare: S.sh.litres ? '72.1 litres this month' : 'Steady all month', art: `<div class="sx-cal">${D.map(x => `<i class="${x}"></i>`).join('')}</div>`, nm, lv: LV[li][1] }; }
+  const c = lnGet(S.sh.id), sh = LS_SHORT[c.id]; return { tag: c.type === 'mf' ? (c.fact ? "It's a fact" : "It's a myth") : LN_T[c.type][0], big: c.type === 'mf' ? '“' + c.title + '”' : sh && sh[0] !== c.title ? sh[0] : c.title, rare: c.type === 'mf' ? c.body.split('. ')[0] + '.' : sh ? sh[2] : c.body.split('. ')[0] + '.', art: `<div class="sx-art">${c.type === 'mf' ? lsArt('mf') : c.type === 'tip' ? `<div class="ls-emo" style="font-size:64px;animation:none">${LS_EMO[+c.id.slice(1)] || '💧'}</div>` : lsArt(sh[3])}</div>`, nm, fact: true };
+}
+const SX_T = [['ocean', 'Ocean'], ['fresh', 'Fresh'], ['night', 'Night']];
+function shCard(tpl = S.sh.tpl, fmt = S.sh.fmt) { const d = shData(), t = d.cert ? 'crt' : SX_T[tpl][0], ini = d.nm.split(' ').map(x => x[0]).join('').slice(0, 2);
+  const waves = `<svg class="sx-wave" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 50c50-24 100-24 150 0s100 24 150 0 100-24 100-24v94H0z" class="w1"/><path d="M0 72c60-20 120-20 180 0s120 20 180 0 40-12 40-12v60H0z" class="w2"/></svg>`;
+  const bub = [[14, 30, 6], [82, 18, 4], [70, 44, 9], [22, 62, 4], [90, 70, 5]].map(([x, y, r]) => `<i class="sx-b" style="left:${x}%;top:${y}%;width:${r * 2}px;height:${r * 2}px"></i>`).join('');
+  if (t === 'crt') return `<div class="sx crt ${fmt}"><span class="shc-frame"></span><div class="sx-ct">${d.tag}</div><div class="sx-av c">${ini}</div><b class="sx-nm">${d.nm}</b><small class="sx-lv">${d.lv}</small>
+    <div class="sx-crt-n">${d.big}<small>${d.unit}</small></div><div class="sx-lab">${d.lab}</div><div class="sx-rare">${d.rare}</div><div class="shc-seal">${ic('check', 18, 3)}</div><div class="sx-date">25 November 2026</div>${shFoot()}</div>`;
+  return `<div class="sx ${t} ${fmt}">${bub}${waves}
+    <div class="sx-hd">${d.fact ? `<span class="sx-tag">${d.tag}</span>` : `<span class="sx-av">${ini}</span><div><b>${d.nm}</b>${d.lv ? `<small>${d.lv}</small>` : ''}</div>`}</div>
+    ${d.art || ''}
+    <div class="sx-body">${d.fact ? '' : `<span class="sx-tag">${d.tag}</span>`}<div class="sx-big ${d.big.length > 22 ? 'lng' : ''}">${d.big}${d.unit ? `<small>${d.unit}</small>` : ''}</div><div class="sx-rare">${d.rare}</div></div>
+    ${shFoot()}</div>`; }
+const shFoot = () => S.sh.invite || S.sh.brand ? `<div class="sx-ft">${S.sh.invite ? '<span class="sx-inv">Join me · <b>RAHUL-7K2</b></span>' : '<span></span>'}${S.sh.brand ? `<span class="sx-app">${ic('drop', 11, 2.6)} Hydration Care</span>` : ''}</div>` : '';
+def('share', { g: 'Phase 2 · Learn & share', t: 'Share card', r: () => { const cert = shData().cert;
+  const K = [['badge', 'Badge', 'medal'], ['streak', 'Streak', 'fire'], ['chal', 'Challenge', 'star'], ['month', 'Month', 'cal'], ['fact', 'This card', 'drop']].filter(([k]) => k !== 'fact' || S.sh.id);
+  return `${topBar('Share your win')}
+  <div class="scr" style="padding-top:4px;padding-bottom:150px">
+    <div class="sx-k">${K.map(([k, l, i]) => `<button class="${S.sh.kind === k ? 'on' : ''}" onclick="S.sh.kind='${k}';rerender()">${i === 'medal' ? '🏅' : cgI(i).replace('<svg', '<svg width="15" height="15"')} ${l}</button>`).join('')}</div>
+    <div class="sx-stage"><span class="sx-glow"></span>${shCard()}</div>
+    <div class="sx-row">
+      <div class="sx-seg"><button class="${S.sh.fmt === 'sq' ? 'on' : ''}" onclick="S.sh.fmt='sq';rerender()"><i class="sq"></i>Post</button><button class="${S.sh.fmt === 'story' ? 'on' : ''}" onclick="S.sh.fmt='story';rerender()"><i class="st"></i>Story</button></div>
+      <div class="sx-opts"><button class="${S.sh.invite ? 'on' : ''}" onclick="S.sh.invite=!S.sh.invite;rerender()">${S.sh.invite ? ic('check', 12, 3) : '+'} Invite code</button>${S.sh.kind === 'month' ? `<button class="${S.sh.litres ? 'on' : ''}" onclick="S.sh.litres=!S.sh.litres;rerender()">${S.sh.litres ? ic('check', 12, 3) : '+'} Litres</button>` : ''}<button class="${S.sh.brand ? 'on' : ''}" onclick="S.sh.brand=!S.sh.brand;rerender()">${S.sh.brand ? ic('check', 12, 3) : '+'} App name</button></div>
+    </div>
+    ${cert ? '<p class="sx-note">🏆 30, 100 and 365-day streaks get this certificate design.</p>' : `<div class="ws-h"><span>Design</span><small>Tap to try</small></div>
+    <div class="sx-tp">${SX_T.map(([k, n], i) => `<button class="${S.sh.tpl === i ? 'on' : ''}" onclick="S.sh.tpl=${i};rerender()"><span class="sx-mini"><span class="sx-sc">${shCard(i, 'sq')}</span></span><b>${n}</b></button>`).join('')}</div>`}
+    <p class="sx-note">${ic('lock', 11)} No weight, health details or exact litres unless you add them. Invite code is off by default.</p>
+    <div class="sx-dock"><button class="sx-wa" onclick="toast('Sharing to WhatsApp','Demo: opens WhatsApp with this image','check')"><span>W</span>Share to WhatsApp</button>
+      <div class="sx-more">${[['Instagram', 'linear-gradient(45deg,#F59E0B,#E1306C,#7C3AED)', 'IG'], ['Facebook', '#1877F2', 'f'], ['X', '#111', 'X'], ['Save', '#0A86B3', '↓'], ['More', '#64748B', '⋯']].map(([n, c, t]) => `<button onclick="toast('${n === 'Save' ? 'Saved to your photos' : 'Sharing to ' + n}','Demo only','check')" aria-label="${n}"><span style="background:${c}">${t}</span></button>`).join('')}</div></div>
+  </div>`; },
+  notes: ['Redesigned: rich cards with water waves, bubbles, a big illustration and bold type. The person is the hero (name, initials or photo, level), with one big number and a rarity line (SRS 11.4).', 'Design picker shows live mini previews (Ocean, Fresh, Night). 30, 100 and 365-day streaks get a certificate design. Post (square) or Story (9:16) for Instagram stories and WhatsApp status.', 'Privacy: no weight, health data or exact litres unless the user adds them. Invite code is optional and off by default (SHR-03, R-15). No Boldstuff logo; a small "Hydration Care" line can be turned off.', 'WhatsApp is the main button (most used in India); Instagram, Facebook, X, Save and the phone share sheet sit beside it (SHR-01).'], refs: ['SRS 11.4', 'SHR-01 to SHR-03', 'R-15'] });
 /* ---- inbox ---- */
 def('rinbox', { g: 'Phase 2 · Reminders & daily plan', t: 'Reminders inbox', r: () => {
   const I = S.rm.inbox, ico = { sip: 'drop', behind: 'clock', praise: 'star', goal: 'check', eod: 'bell', hot: 'alert' };
@@ -2799,7 +3337,7 @@ function botSheet() { botsInit();
 function botAdd() { closeLayer(); toast('Add a bottle', 'Hold the new bottle to your phone. It is added in one tap, no OTP.', 'nfc'); }
 function botTapOther() { const run = () => { botsInit(); botSwitch((S.botI + 1) % S.bots.length, true); tapLog('open'); };
   if (S.cur !== 'home4') { jump('home4'); setTimeout(run, 400); } else run(); }
-def('home4', { g: 'Phase 2 · Reminders & daily plan', t: 'Home + daily plan', r: () => { botsInit(); return SC.home2.r().replace('<div class="lvhero" id="ringw">', botStrip() + '<div class="lvhero mt12" id="ringw">').replace('<div class="lbl">In your bottle</div>', `<div class="lbl">${S.bots[S.botI].nick} bottle</div>`).replace('<div id="lvcard">', '<div id="planwrap">' + planCard() + '</div><div id="lvcard">').replace(/(<button class="pill prem"[^>]*>[\s\S]*?<\/button>)/, m => m + `<button class="pill pts" onclick="S.cg.tab='active';go('chal')">${ic('star', 12)} ${S.pt.bal.toLocaleString('en-IN')} pts</button>`).replace('<div class="list mt16" id="logl">', `<div class="hs-link"><span>Today's sips</span><button onclick="S.hv.tab='day';S.hv.d=0;go('hist')">See history ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div><div class="list mt8" id="logl">`).replace('<span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}${S.rm.inbox.some(x => x.sent) ? '<i></i>' : ''}</button><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"`); },
+def('home4', { g: 'Phase 2 · Reminders & daily plan', t: 'Home + daily plan', r: () => { botsInit(); return SC.home2.r().replace('<div class="lvhero" id="ringw">', botStrip() + '<div class="lvhero mt12" id="ringw">').replace('<div class="lbl">In your bottle</div>', `<div class="lbl">${S.bots[S.botI].nick} bottle</div>`).replace('<div id="lvcard">', '<div id="planwrap">' + planCard() + '</div><div id="lvcard">').replace(/(<button class="pill prem"[^>]*>[\s\S]*?<\/button>)/, m => m + `<button class="pill pts" onclick="S.cg.tab='active';go('chal')">${ic('star', 12)} ${S.pt.bal.toLocaleString('en-IN')} pts</button>`).replace(`onclick="S.mf.i=0;go('myth')"`, `onclick="lnOpen(lnToday())"`).replace("Today's Myth or Fact", "Today's card · Learn").replace('<div class="list mt16" id="logl">', `<div class="hs-link"><span>Today's sips</span><button onclick="S.hv.tab='day';S.hv.d=0;go('hist')">See history ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div><div class="list mt8" id="logl">`).replace('<span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}${S.rm.inbox.some(x => x.sent) ? '<i></i>' : ''}</button><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"`); },
   after: () => runXray(),
   notes: ['Home B with the time targets card added above the stats. Home B itself is unchanged.', 'Inside a target: progress, a "By now" marker showing where you should be at this time, On track or "N sips behind", and time left.', 'Between targets: the next target and how the earlier ones went. After the last one: a summary for the day.', 'Near the end of a target, if behind, the app never says "drink it all now": missed amounts don\'t carry over (research report: kidneys clear only about 1 L an hour).', 'Try it: Simulate → "Time targets: clock" to move the demo time, then tap the bottle or add water by hand.'],
   refs: ['Time targets', 'Home'],
@@ -3195,6 +3733,7 @@ const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
   ['Phase 2 · History', ['hist']],
   ['Phase 2 · Challenges & rewards', ['chal', 'chald', 'badges', 'wallet']],
+  ['Phase 2 · Learn & share', ['learn', 'lstory', 'lcard', 'share']],
   ['First tap · new bottle, not signed in', ['splash', 'scan', 'web', 'found', 'phone', 'otp', 'claimed']],
   ['First time only', ['consent', 'about', 'day', 'ready']],
   ['Home', ['home', 'home2', 'home3']],
@@ -3309,8 +3848,8 @@ function docSheet(name) { const P = name.startsWith('Privacy');
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.ccard .tx a'); if (!a) return; e.stopPropagation(); e.preventDefault(); docSheet(a.textContent.trim()); }, true);
 function resetAll() { Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, logs: [], lastTap: 0, moved: false, appInstalled: true, consent: { age: false, terms: false }, mf: { i: 0, right: 0 }, age: 29, gender: '', weight: 72, activity: 'moderate', city: 'Ahmedabad', conds: [], wake: 420, firstSip: 480, homeAt: 1140, bed: 1320, interval: 60, goalAdj: 0, sipCustom: false }); recalc(); S.sip = SIP; }
 function preset(id) { const own = () => { S.signedIn = true; S.consented = true; };
-  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet'].includes(id)) ttSeed();
-  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
+  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share'].includes(id)) ttSeed();
+  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
   else if (id === 'other') S.bottle = 'other';
   else if (id === 'moved' || id === 'takeback') { own(); S.bottle = 'moved'; S.hasBottle = false; S.nBottles = 0; }
   else if (id === 'added') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(2, S.nBottles); }
@@ -3636,6 +4175,13 @@ function panel() {
     <button onclick="jump('wallet');setTimeout(()=>rwAsk('p1'),300)">Redeem Premium<small>1 month for 500 pts</small></button>
     <button onclick="jump('wallet');setTimeout(()=>rwAsk('ca'),300)">Redeem coupon<small>₹100 accessories</small></button>
     <button onclick="S.pt.today=140;cgComplete('early')">Daily cap reached<small>only 10 pts today</small></button>
+    <button onclick="S.ln.f='all';jump('learn')">Open Learn<small>today's card, series, feed</small></button>
+    <button onclick="if(!S.rm.hot){S.rm.hot=true;GOAL+=250;}S.ln.f='all';jump('learn');toast('Hot day','Today\'s card switches to the heat card','sun')">Hot-day card<small>today's card follows the day</small></button>
+    <button onclick="S.ln.cur='a1';S.ln.read.a1=true;jump('lcard')">Ayurveda card<small>verse + science</small></button>
+    <button onclick="S.ls={cat:'sci',i:0,rev:{}};jump('lstory')">Science stories<small>animated, 1 min</small></button>
+    <button onclick="shOpen({kind:'badge',bid:'night'});">Share a badge<small>3 designs, 2 sizes</small></button>
+    <button onclick="shOpen({kind:'streak'});">Share 30-day streak<small>certificate design</small></button>
+    <button onclick="shOpen({kind:'month'});">Share a month<small>litres hidden by default</small></button>
     <button onclick="S.pt.free=!S.pt.free;jump('wallet');toast(S.pt.free?'Free user, no bottle':'Bottle owner',S.pt.free?'Coupons locked, Premium only':'Coupons available','user')">Free user<small>toggle · Premium only</small></button>
   </div></div>
   <div class="p-sec"><h4>Simulate</h4><div class="p-grid">
