@@ -1645,6 +1645,16 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .lb-res h2{font-size:24px;font-weight:800;color:var(--ink);margin-top:14px}
 .lb-res p{font-size:13.5px;color:var(--ink-2);margin-top:4px}
 /* ===== Phase 2 · Bottom tab bar ===== */
+.bn-ed{width:32px;height:32px;margin-left:8px;border-radius:50%;display:grid;place-items:center;flex:none;background:#EEF4F8;color:var(--ink-2);cursor:pointer}
+.bn-f{display:flex;align-items:center;gap:8px;height:54px;padding:0 16px;border-radius:16px;background:#F2F6F9;box-shadow:inset 0 0 0 1.5px #0A9CC7}
+.bn-f input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:18px;font-weight:800;color:var(--ink);outline:none}
+.bn-f span{font-size:12px;font-weight:700;color:var(--ink-3)}
+.bn-sg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bn-sg button{height:32px;padding:0 12px;border-radius:99px;background:#F2F6F9;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.bn-sg button.on{background:#E0F4FA;color:#075E7E;box-shadow:inset 0 0 0 1.5px #0A9CC7}
+.hd-bsw{display:inline-flex;align-items:center;gap:4px;padding:0;white-space:nowrap;background:none;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);cursor:pointer}
+.hd-bsw svg{color:#0A86B3}
+.hd-bsw span{margin-left:4px;height:18px;padding:0 6px;border-radius:99px;background:#E0F4FA;color:#075E7E;font-size:10px;letter-spacing:0;display:inline-grid;place-items:center}
 #tabbar{position:absolute;left:0;right:0;bottom:0;z-index:30;display:none;padding:8px 12px 24px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -1px 0 rgba(11,37,64,.08),0 -12px 30px -18px rgba(11,37,64,.35)}
 #tabbar.on{display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:end}
 #tabbar.android{background:#F2F7FA;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -4080,12 +4090,30 @@ function botSwitch(i, quiet) { botsInit(); if (i === S.botI) return;
   if (!quiet) toast(`${b.nick} bottle`, 'Now showing this bottle. Your daily goal stays the same.', 'drop'); }
 function botSheet() { botsInit();
   $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet"><div class="grab"></div>
-    <div class="h2">My bottles</div><div class="xs mt4">Sips from every bottle count towards the same daily goal. Each bottle keeps its own sip size and water level.</div>
-    <div class="list mt16">${S.bots.map((b, i) => { const L = botLeft(b.model), c = MODELS[b.model][2]; return `<button class="li bsl" style="width:100%;text-align:left" onclick="closeLayer();botSwitch(${i})"><img src="${BOTTLES[b.model]}" alt=""><div class="grow"><div class="t">${b.nick} ${i === S.botI ? `<span class="pill good" style="height:22px;font-size:11px;margin-left:4px">Showing</span>` : ''}</div><div class="s">${mName(b.model)} · ${b.sip} ml per tap</div><div class="lv"><i style="width:${Math.round(L / c * 100)}%"></i></div></div><span class="xs" style="font-weight:700">${(Math.round(L / 10) * 10).toLocaleString('en-IN')} ml</span></button>`; }).join('')}</div>
+    <div class="h2">My bottles</div><div class="xs mt4">Sips from every bottle count towards the same daily goal. Tap ✎ to rename a bottle.</div>
+    <div class="list mt16">${S.bots.map((b, i) => { const L = botLeft(b.model), c = MODELS[b.model][2]; return `<button class="li bsl" style="width:100%;text-align:left" onclick="closeLayer();botSwitch(${i})"><img src="${BOTTLES[b.model]}" alt=""><div class="grow"><div class="t">${b.nick} ${i === S.botI ? `<span class="pill good" style="height:22px;font-size:11px;margin-left:4px">Showing</span>` : ''}</div><div class="s">${mName(b.model)} · ${b.sip} ml per tap</div><div class="lv"><i style="width:${Math.round(L / c * 100)}%"></i></div></div><span class="xs" style="font-weight:700">${(Math.round(L / 10) * 10).toLocaleString('en-IN')} ml</span><span class="bn-ed" role="button" aria-label="Rename ${b.nick}" onclick="event.stopPropagation();botRename(${i})">${ic('edit', 15)}</span></button>`; }).join('')}</div>
     <button class="btn s mt16" onclick="botAdd()">${ic('plus')} Add a bottle</button>
     <p class="xs c mt8">Tapping any of your bottles switches Home to that bottle.</p>
   </div>`; }
-function botAdd() { closeLayer(); toast('Add a bottle', 'Hold the new bottle to your phone. It is added in one tap, no OTP.', 'nfc'); }
+function botAdd() { closeLayer(); toast('Hold the new bottle to your phone', 'It is added in one tap, no OTP', 'nfc');
+  setTimeout(() => { botsInit(); const used = S.bots.map(b => b.model), m = Object.keys(MODELS).find(k => !used.includes(k)) || 'b2000-aqua'; S.bots.push({ nick: '', model: m, sip: 210 }); botRename(S.bots.length - 1, true); }, 1200); }
+const BN_SUG = ['Office', 'Gym', 'Home', 'Car', 'Bedside', 'College', 'Travel', 'Kids'];
+function botRename(i, fresh) { const b = S.bots[i]; S.bnI = i;
+  $('#layer').innerHTML = `<div class="scrim" onclick="${fresh ? '' : 'closeLayer()'}"></div><div class="sheet bn-sh"><div class="grab"></div>
+    <div class="row" style="gap:12px;align-items:center"><img src="${BOTTLES[b.model]}" alt="" style="width:40px;height:64px;object-fit:contain"><div class="grow"><div class="h2">${fresh ? 'New bottle added! 🎉' : 'Rename bottle'}</div><div class="xs">${mName(b.model)}</div></div></div>
+    <div class="bn-f mt16"><input id="bnIn" maxlength="16" value="${b.nick}" placeholder="${fresh ? 'Give it a name' : 'Bottle name'}" oninput="botNameChk()" aria-label="Bottle name"><span id="bnCt">${b.nick.length}/16</span></div>
+    <div class="bn-sg">${BN_SUG.map(n => `<button onclick="document.getElementById('bnIn').value='${n}';botNameChk()">${n}</button>`).join('')}</div>
+    <p class="xs mt8" id="bnMsg">Shows on Home, widgets and History.</p>
+    <button class="btn p mt12" id="bnGo" onclick="botNameSave(${i},${!!fresh})">${fresh ? 'Save and use it' : 'Save name'}</button>
+    ${fresh ? '' : `<button class="btn g" onclick="botSheet()">Cancel</button>`}</div>`;
+  setTimeout(() => { const x = $('#bnIn'); if (x) { x.focus(); botNameChk(); } }, 50); }
+function botNameChk() { const x = $('#bnIn'), v = x.value.trim(), dup = !!v && S.bots.some((b, k) => k !== S.bnI && b.nick.toLowerCase() === v.toLowerCase());
+  $('#bnCt').textContent = x.value.length + '/16'; const go = $('#bnGo'), m = $('#bnMsg');
+  m.textContent = !v ? 'Type a name or pick one below.' : dup ? 'You already have a bottle with this name.' : 'Shows on Home, widgets and History.'; m.style.color = dup ? '#B42318' : '';
+  go.disabled = !v || dup; go.style.opacity = go.disabled ? .45 : 1;
+  document.querySelectorAll('.bn-sg button').forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === v.toLowerCase())); }
+function botNameSave(i, fresh) { const v = $('#bnIn').value.trim(); if (!v) return; S.bots[i].nick = v; closeLayer();
+  if (fresh) { botSwitch(i, true); toast(`${v} bottle added`, 'Home now shows this bottle', 'check'); } else { render(); toast('Bottle renamed', v, 'edit'); setTimeout(botSheet, 300); } }
 function botTapOther() { const run = () => { botsInit(); botSwitch((S.botI + 1) % S.bots.length, true); tapLog('open'); };
   if (S.cur !== 'home4') { jump('home4'); setTimeout(run, 400); } else run(); }
 def('home4', { g: 'Phase 2 · Reminders & daily plan', t: 'Home + daily plan', r: () => { botsInit(); return SC.home2.r().replace('<div class="row"><div class="grow"><div class="sm">Good afternoon,</div>', `<div class="row"><button class="st-avh" onclick="go('me')" aria-label="Me and settings">${stIni()}</button><div class="grow" onclick="go('me')" style="cursor:pointer"><div class="sm">Good afternoon,</div>`).replace('<div class="lvhero" id="ringw">', botStrip() + '<div class="lvhero mt12" id="ringw">').replace('<div class="lbl">In your bottle</div>', `<div class="lbl">${S.bots[S.botI].nick} bottle</div>`).replace('<div id="lvcard">', '<div id="planwrap">' + planCard() + '</div><div id="lvcard">').replace(/(<button class="pill prem"[^>]*>[\s\S]*?<\/button>)/, m => m + `<button class="pill pts" onclick="S.cg.tab='active';go('chal')">${ic('star', 12)} ${S.pt.bal.toLocaleString('en-IN')} pts</button>`).replace(`onclick="S.mf.i=0;go('myth')"`, `onclick="lnOpen(lnToday())"`).replace("Today's Myth or Fact", "Today's card · Learn").replace('<div class="list mt16" id="logl">', `<div class="hs-link"><span>Today's sips</span><button onclick="S.hv.tab='day';S.hv.d=0;go('hist')">See history ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div><div class="list mt8" id="logl">`).replace('<span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}${S.rm.inbox.some(x => x.sent) ? '<i></i>' : ''}</button><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"`); },
@@ -4642,7 +4670,7 @@ def('sday', { g: 'Phase 2 · Settings & profile', t: 'Day & sleep', r: () => { c
 function stBotEdit(i) { const b = S.bots[i], N = ['Office', 'Gym', 'Home', 'Car', 'Bedside', 'College'];
   $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet st-sh"><div class="grab"></div>
     <div class="row" style="gap:12px"><img src="${BOTTLES[b.model]}" alt="" style="width:40px;height:64px;object-fit:contain"><div class="grow"><div class="h2">${b.nick} bottle</div><div class="xs">${mName(b.model)}</div></div></div>
-    <div class="st-ch mt16" style="font-size:14px">Name</div><div class="st-cg">${N.map(n => `<button class="${b.nick === n ? 'on' : ''}" onclick="S.bots[${i}].nick='${n}';stBotEdit(${i});rerender()">${n}</button>`).join('')}</div>
+    <div class="st-ch mt16" style="font-size:14px">Name <small><button style="background:none;color:var(--accent);font-weight:800;font-size:12px" onclick="botRename(${i})">✎ Type your own</button></small></div><div class="st-cg">${N.map(n => `<button class="${b.nick === n ? 'on' : ''}" onclick="S.bots[${i}].nick='${n}';stBotEdit(${i});rerender()">${n}</button>`).join('')}</div>
     <div class="st-ch mt16" style="font-size:14px">Sip size for this bottle</div><div class="st-seg" style="--n:4">${[100, 150, 200, 250].map(v => `<button class="${b.sip === v ? 'on' : ''}" onclick="S.bots[${i}].sip=${v};if(${i}===S.botI)S.sip=${v};stBotEdit(${i});rerender()">${v} ml</button>`).join('')}</div>
     ${S.st.defB !== i ? `<button class="btn s mt16" onclick="S.st.defB=${i};closeLayer();rerender();toast('${b.nick} is your default','Home opens on this bottle','drop')">Make default</button>` : `<p class="xs c mt16">${ic('check', 12, 3)} Home opens on this bottle</p>`}
     ${S.bots.length > 1 ? `<button class="rmv" onclick="stBotRm(${i})">Remove this bottle</button>` : ''}
@@ -5348,6 +5376,13 @@ function tbTap() { closeLayer(); const go = () => { const n = S.logs.length; tap
 const _tbH4 = SC.home4.r;
 SC.home4.r = () => { const h = _tbH4(); if (S.fu && !S.paid) return h; const c = S.cg.list.filter(x => x.st === 'active').sort((a, b) => (a.tgt - a.prog) - (b.tgt - b.prog))[0]; if (!c) return h;
   const left = c.tgt - c.prog; return h.replace('<div id="planwrap">', `<button class="tb-ch" onclick="S.cg.cd='${c.id}';go('chald')"><span class="ti">${cgI(c.ico)}</span><span><b>${c.name}</b> · ${c.prog} of ${c.tgt}</span><span class="br"><i style="width:${c.prog / c.tgt * 100}%"></i></span><em>${left ? left + ' to go' : 'Done'} ›</em></button><div id="planwrap">`); };
+
+/* Home header, simplified: avatar · greeting · points · bell. Premium status lives on Me; the bottle switcher is the bottle card's label. */
+const _hdH4 = SC.home4.r;
+SC.home4.r = () => { let h = _hdH4(); if (S.fu) return h;
+  h = h.replace(/<button class="pill prem"[^>]*>[\s\S]*?<\/button>/, '').replace(/<div class="bsw">[\s\S]*?<\/div><\/div>/, '');
+  if (S.bots) { const b = S.bots[S.botI]; h = h.replace(`<div class="lbl">${b.nick} bottle</div>`, `<button class="hd-bsw" onclick="botSheet()" aria-label="Switch bottle">${b.nick} <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span>${S.botI + 1}/${S.bots.length}</span></button>`); }
+  return h.replace('<div class="lvhero mt12" id="ringw">', '<div class="lvhero mt16" id="ringw">'); };
 
 const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
