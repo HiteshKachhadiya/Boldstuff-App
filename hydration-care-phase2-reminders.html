@@ -1242,6 +1242,39 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .pb-sw .tg{animation:pbTgB 1.6s ease-in-out infinite}
 @keyframes pbTg{0%,30%{left:3px}60%,100%{left:21px}}
 @keyframes pbTgB{0%,30%{background:#CBD5DD}60%,100%{background:#12A150}}
+/* ===== Phase 2 · Free user (no bottle) ===== */
+.fu-lock{text-align:center;padding:8px 2px 0}
+.fu-lock .ic{width:84px;height:84px;margin:6px auto 0;border-radius:28px;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#F5C94A,#D99A12);box-shadow:0 16px 30px -14px rgba(185,130,10,.9);position:relative}
+.fu-lock .ic svg{width:38px;height:38px}
+.fu-lock .ic i{position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#0B2540;color:#fff;box-shadow:0 0 0 3px var(--bg)}
+.fu-lock .ic i svg{width:15px;height:15px}
+.fu-lock .tg{display:inline-flex;align-items:center;gap:5px;margin-top:16px;height:24px;padding:0 10px;border-radius:99px;background:#FFF3D1;color:#8A5A00;font-size:11.5px;font-weight:800}
+.fu-lock h2{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:8px}
+.fu-lock > p{font-size:13.5px;line-height:1.45;color:var(--ink-2);margin-top:6px}
+.fu-bl{margin:16px 0 0;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--shadow);text-align:left}
+.fu-bl div{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.fu-bl div span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:#FFF3D1;color:#B58410}
+.fu-bl div span svg{width:15px;height:15px}
+.fu-pl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fu-pl button{padding:12px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left}
+.fu-pl button.on{box-shadow:inset 0 0 0 2px #0A9CC7;background:#F2FAFD}
+.fu-pl b{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.fu-pl em{display:block;font-style:normal;font-size:18px;font-weight:800;color:var(--ink);margin-top:4px}
+.fu-pl small{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.fu-bt{display:flex;gap:12px;align-items:center;width:100%;margin-top:14px;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,#E6F8FC,#fff);box-shadow:var(--shadow);text-align:left}
+.fu-bt img{width:34px;height:56px;object-fit:contain;flex:none}
+.fu-bt b{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.fu-bt small{font-size:12px;font-weight:600;color:var(--ink-3)}
+.fu-bt em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap}
+.fu-lc{margin-top:16px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#FFF6D6,#fff 75%);box-shadow:var(--shadow);text-align:left;display:flex;gap:12px;align-items:center}
+.fu-lc .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(160deg,#F5C94A,#D99A12);color:#fff}
+.fu-lc b{display:block;font-size:14.5px;font-weight:800;color:var(--ink)}
+.fu-lc small{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.fu-lc button{margin-left:auto;height:34px;padding:0 13px;border-radius:99px;background:#0B2540;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.fu-gb{border-radius:28px;padding:20px 18px;text-align:center;background:radial-gradient(100% 80% at 50% 0%,#D8F3FB,#fff 70%);box-shadow:var(--shadow)}
+.fu-gb img{height:150px;filter:drop-shadow(0 14px 18px rgba(11,37,64,.3))}
+.fu-gb h2{font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:10px}
+.fu-gb p{font-size:13.5px;color:var(--ink-2);margin-top:4px;line-height:1.45}
 .cg-trk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
 .cg-trk span{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(11,37,64,.05);color:var(--ink-3)}
 .cg-trk span.ok{background:#12A150;color:#fff}.cg-trk span.no{background:#FDECEC;color:#B42318}.cg-trk span.rs{background:repeating-linear-gradient(135deg,#E6EAEE 0 5px,#F2F4F6 5px 10px)}
@@ -2910,7 +2943,7 @@ function planCard() {
   const per = rmPer(), dots = Array.from({ length: rmSL() }, (_, i) => { const t = a + i * S.interval, st = t > now ? '' : rmCum(Math.min(now, t + S.interval)) >= (i + .5) * per ? 'd' : 'm'; return `<span class="dot ${st}" style="left:${X(t)}%"></span>`; }).join('');
   const tb = (S.tt && !S.tt.skip ? ttToday() : []).map(w => `<span class="tb" style="left:${X(w.s)}%;width:${X(w.e) - X(w.s)}%;background:${TT_COL[(w.id - 1) % TT_COL.length]}"></span>`).join('');
   if (rmOffToday()) return `${rmBanners()}<div class="pc" id="plancard"><div class="pc-hd"><span class="lbl">Today's plan · weekend</span><span class="pc-chip q">Reminders off</span></div><div class="pc-next"><b>Rest day</b><span>No reminders today. Logging still counts.</span></div><div class="pc-ft">Change it in Reminder settings · Weekends</div></div>`;
-  if (nuD1() && !logged()) return `${rmBanners()}<div class="pc" id="plancard"><div class="pc-hd"><span class="lbl">Today's plan</span><span class="pc-chip ah">${ic('star', 11)} Day 1</span></div><div class="pc-next"><b>First sip</b><span>whenever you're ready</span></div><div class="pc-sg">${Array.from({ length: rmSL() }, (_, i) => `<i class="${i ? '' : 'n'}"></i>`).join('')}</div><div class="pc-mt"><span>0 of ${rmSL()} sips</span><span>${fmtT(rmFS())} – ${fmtT(rmLast())}</span></div><div class="pc-bt"><span><b>Tap your bottle</b> to log it, or add it by hand</span></div><div class="nu-hint">${ic('info', 14)}<span>Day 1 counts from now. No catching up needed.</span></div></div>`;
+  if (nuD1() && !logged()) return `${rmBanners()}<div class="pc" id="plancard"><div class="pc-hd"><span class="lbl">Today's plan</span><span class="pc-chip ah">${ic('star', 11)} Day 1</span></div><div class="pc-next"><b>First sip</b><span>whenever you're ready</span></div><div class="pc-sg">${Array.from({ length: rmSL() }, (_, i) => `<i class="${i ? '' : 'n'}"></i>`).join('')}</div><div class="pc-mt"><span>0 of ${rmSL()} sips</span><span>${fmtT(rmFS())} – ${fmtT(rmLast())}</span></div><div class="pc-bt"><span>${S.fu ? '<b>Add your first drink</b> with one tap' : '<b>Tap your bottle</b> to log it, or add it by hand'}</span></div><div class="nu-hint">${ic('info', 14)}<span>Day 1 counts from now. No catching up needed.</span></div></div>`;
   const [nb, ns] = rmNext(), p = rmPace(), w = p.tt, left = Math.max(0, GOAL - logged()), sips = Math.ceil(left / S.sip), n = rmSL(), dn = Math.min(n, Math.floor(logged() / per + 1e-6));
   const seg = Array.from({ length: n }, (_, i) => `<i class="${i < dn ? 'd' : i === dn && left ? 'n' : ''}"></i>`).join('');
   return `${rmBanners()}<div class="pc" id="plancard">
@@ -2918,7 +2951,7 @@ function planCard() {
     <div class="pc-next"><b>${nb}</b><span>${ns}</span></div>
     <div class="pc-sg">${seg}</div>
     <div class="pc-mt"><span>${dn} of ${n} sips</span><span>${fmtT(a)} – ${fmtT(last)}</span></div>
-    <div class="pc-bt"><span>${left ? `<b>${sips} more sip${sips > 1 ? 's' : ''}</b> of ${S.sip} ml` : `<b>Goal reached.</b> Well done.`}</span>${w ? `<button onclick="go('targets')"><i style="background:${TT_COL[(w.id - 1) % TT_COL.length]}"></i>${w.name} · ${fmtDur((w.e - now + 1440) % 1440)} left ›</button>` : ''}</div>
+    <div class="pc-bt"><span>${left ? `<b>${sips} more ${S.fu ? 'drink' : 'sip'}${sips > 1 ? 's' : ''}</b> of ${S.sip} ml` : `<b>Goal reached.</b> Well done.`}</span>${w && !(S.fu && !S.paid) ? `<button onclick="go('targets')"><i style="background:${TT_COL[(w.id - 1) % TT_COL.length]}"></i>${w.name} · ${fmtDur((w.e - now + 1440) % 1440)} left ›</button>` : ''}</div>
     ${rmHC() ? `<div class="pc-doc">${ic('info', 16)}<span>You told us about a health condition. <b>Check your daily water amount with your doctor.</b></span></div>` : ''}
   </div>`;
 }
@@ -2930,7 +2963,7 @@ function rmSend(kind, title, body, why, plus = true) {
   S.rm.lastBody = body; rmLog(kind, title, body, true, why);
   const L = $('#layer'); L.querySelectorAll('.notif').forEach(n => n.remove());
   const n = document.createElement('div'); n.className = 'notif rm';
-  n.innerHTML = `<div class="app"><i>${ic('drop', 11, 2.4)}</i>Hydration Care · now</div><b>${title}</b><p>${body}</p>${plus ? `<div class="nact"><button class="pr" data-a="plus">+1 sip · ${S.sip} ml</button><button data-a="open">Open</button></div>` : ''}`;
+  n.innerHTML = `<div class="app"><i>${ic('drop', 11, 2.4)}</i>Hydration Care · now</div><b>${title}</b><p>${body}</p>${plus ? `<div class="nact"><button class="pr" data-a="plus">${S.fu ? '+' + S.sip + ' ml' : '+1 sip · ' + S.sip + ' ml'}</button><button data-a="open">Open</button></div>` : ''}`;
   n.onclick = e => { const a = e.target.closest('button'); if (!a) { n.remove(); return; }
     if (a.dataset.a === 'open') { n.remove(); if (S.cur !== 'home4') jump('home4'); return; }
     if (a.classList.contains('done')) return;
@@ -3097,7 +3130,7 @@ const HS = hsGen();
 function hsDay(d) {
   if (d === 0) { const bn = m => (S.bots || []).find(b => b.model === m); return { d: 0, goal: GOAL, hot: S.rm.hot, rest: rmOffToday(), live: true,
     E: S.logs.filter(l => !l.del).map(l => ({ id: l.id, mn: l.mn != null ? l.mn : nowMin(), ml: l.ml, src: l.src === 'adjust' ? 'adjust' : l.via === 'notif' ? 'notif' : l.src === 'manual' ? 'manual' : 'nfc', bottle: l.src === 'nfc' ? ((bn(l.bm) || {}).nick || 'Office') : null, note: l.note, uns: l.uns, qr: l.qr })).sort((x, y) => x.mn - y.mn) }; }
-  const D = HS[d]; return D ? { ...D, E: D.E.filter(e => !e.del) } : null;
+  const D = HS[d]; return D ? { ...D, E: D.E.filter(e => !e.del && !(S.fu && e.src === 'adjust')).map(e => S.fu ? { ...e, src: 'manual', bottle: null } : e) } : null;
 }
 const hsTot = D => D ? Math.max(0, D.E.reduce((x, e) => x + e.ml, 0)) : 0;
 const hsMet = D => D && !D.rest && hsTot(D) >= D.goal;
@@ -3627,7 +3660,7 @@ def('rsettings', { g: 'Phase 2 · Reminders & daily plan', t: 'Reminder settings
 function botsInit() {
   if (!S.bots) { const alt = (a, b) => S.model === a ? b : a;
     S.bots = [{ nick: 'Office', model: S.model, sip: S.sip }, { nick: 'Gym', model: alt('b1700-black', 'b2000-aqua'), sip: 150 }, { nick: 'Home', model: alt('b4000-black', 'b4000-green'), sip: 250 }]; S.botI = 0; }
-  const b = S.bots[S.botI]; b.model = S.model; b.sip = S.sip; S.hasBottle = true; S.nBottles = S.bots.length;
+  if (S.fu) return; const b = S.bots[S.botI]; b.model = S.model; b.sip = S.sip; S.hasBottle = true; S.nBottles = S.bots.length;
 }
 function botLeft(m) { const k = S.model; S.model = m; const v = leftMl(); S.model = k; return v; }
 function botStrip() { botsInit();
@@ -4048,28 +4081,28 @@ const stRow = (o) => `<button class="st-row ${o.red ? 'red' : ''}" onclick="${o.
 const stL = v => (v / 1000).toFixed(2).replace(/0$/, '') + ' L';
 const stHC = () => S.conds.some(c => c !== 'None');
 const stMed = () => S.conds.some(c => ['Kidney', 'Heart', 'Liver', 'Kidney condition', 'Other'].includes(c));
-function stPlanLbl() { return !S.paid ? 'Free period' : S.plan === 'life' ? 'Lifetime' : 'Yearly'; }
+function stPlanLbl() { return S.fu && !S.paid ? 'Free' : !S.paid ? 'Free period' : S.plan === 'life' ? 'Lifetime' : 'Yearly'; }
 def('me', { g: 'Phase 2 · Settings & profile', t: 'Me', r: () => { botsInit(); const li = lvNow();
   return `${topBar('Me')}
   <div class="scr" style="padding-top:4px">
     <div class="st-hero">
       <button class="r1" onclick="stEdit()" aria-label="Edit profile"><span class="st-av">${stIni()}</span>
-        <div class="grow"><div class="nm">${S.name}</div><div class="lv">${LV[li][1]} · ${S.paid ? stPlanLbl() + ' Premium' : 'Premium'}</div></div>${ic('back', 18).replace('<svg', '<svg class="chv"')}</button>
-      <div class="st-stats"><button onclick="go('sgoal')"><b>${stL(GOAL)}</b><small>Daily goal</small></button><button onclick="S.cg.tab='active';go('chal')"><b>${S.nu ? (nuStreak() ? nuStreak() + ' day' + (nuStreak() > 1 ? 's' : '') : 'Today') : '9 days'}</b><small>${S.nu && !nuStreak() ? 'Streak starts' : 'Streak'}</small></button><button onclick="go('wallet')"><b>${S.pt.bal.toLocaleString('en-IN')}</b><small>Points</small></button></div>
+        <div class="grow"><div class="nm">${S.name}</div><div class="lv">${S.fu && !S.paid ? 'Free plan · no bottle yet' : `${LV[li][1]} · ${S.paid ? stPlanLbl() + ' Premium' : 'Premium'}`}</div></div>${ic('back', 18).replace('<svg', '<svg class="chv"')}</button>
+      <div class="st-stats"><button onclick="go('sgoal')"><b>${stL(GOAL)}</b><small>Daily goal</small></button>${S.fu && !S.paid ? `<button onclick="go('hist')"><b>${stL(logged())}</b><small>Today</small></button><button onclick="go('splan')"><b>Free</b><small>Your plan</small></button>` : `<button onclick="S.cg.tab='active';go('chal')"><b>${S.nu ? (nuStreak() ? nuStreak() + ' day' + (nuStreak() > 1 ? 's' : '') : 'Today') : '9 days'}</b><small>${S.nu && !nuStreak() ? 'Streak starts' : 'Streak'}</small></button><button onclick="go('wallet')"><b>${S.pt.bal.toLocaleString('en-IN')}</b><small>Points</small></button>`}</div>
     </div>
     ${S.st.del ? `<div class="st-del">${ic('alert', 18)}<span>Your account will be deleted on <b>${S.st.del}</b>.</span><button onclick="stKeep()">Keep it</button></div>` : ''}
     <div class="st-sec">Your daily plan</div>
     <div class="st-grp">
-      ${stRow({ i: ic('drop', 18), t: 'My goal', s: `${S.sip} ml a sip · an estimate`, v: GOAL.toLocaleString('en-IN') + ' ml', on: "go('sgoal')" })}
+      ${stRow({ i: ic('drop', 18), t: 'My goal', s: `${S.sip} ml a ${S.fu ? 'drink' : 'sip'} · an estimate`, v: GOAL.toLocaleString('en-IN') + ' ml', on: "go('sgoal')" })}
       ${stRow({ i: cgI('moon'), b: '#EEEAFE', c: '#6D28D9', t: 'Day & sleep', s: `Wake ${fmtT(S.wake)} · bed ${fmtT(S.bed)}`, v: `${SLOTS} sips`, on: "go('sday')" })}
       ${stRow({ i: ic('bell', 18), b: '#FFF1DC', c: '#C77700', t: 'Reminders', s: S.rm.perm === 'on' ? `Every ${S.interval} min · quiet at night` : 'Notifications are off', v: S.rm.perm === 'on' ? 'On' : 'Off', on: "go('rsettings')" })}
-      ${stRow({ i: ic('nfc', 18), b: '#E3F6EA', c: '#12A150', t: 'My bottles', s: S.bots.map(b => b.nick).join(', '), v: S.bots.length, on: "go('sbots')" })}
+      ${S.fu ? stRow({ i: ic('nfc', 18), b: '#E3F6EA', c: '#12A150', t: 'Get a Boldstuff bottle', s: 'Log every sip with one tap', v: '', on: "go('sbots')" }) : stRow({ i: ic('nfc', 18), b: '#E3F6EA', c: '#12A150', t: 'My bottles', s: S.bots.map(b => b.nick).join(', '), v: S.bots.length, on: "go('sbots')" })}
     </div>
     <div class="st-sec">Account</div>
     <div class="st-grp">
       ${stRow({ i: ic('user', 18), t: 'Profile', s: `${S.age} yrs · ${S.weight} kg · ${S.city}`, v: '', on: "stEdit()" })}
-      ${stRow({ i: ic('star', 18), b: '#FFF3D1', c: '#B58410', t: 'Premium & plan', s: S.paid ? (S.plan === 'life' ? 'Pay once · never renews' : 'Renews 17 Nov 2027') : 'Free until 9 Dec', v: stPlanLbl(), on: "go('splan')" })}
-      ${stRow({ i: ic('gift', 18), b: '#EEEAFE', c: '#6D28D9', t: 'Points & rewards', s: `Worth ${Math.floor(S.pt.bal / 500)} months of Premium`, v: S.pt.bal.toLocaleString('en-IN'), on: "go('wallet')" })}
+      ${stRow({ i: ic('star', 18), b: '#FFF3D1', c: '#B58410', t: 'Premium & plan', s: S.fu && !S.paid ? 'Basics free forever · upgrade any time' : S.paid ? (S.plan === 'life' ? 'Pay once · never renews' : 'Renews 17 Nov 2027') : 'Free until 9 Dec', v: stPlanLbl(), on: "go('splan')" })}
+      ${S.fu && !S.paid ? stRow({ i: ic('gift', 18), b: '#EEEAFE', c: '#6D28D9', t: 'Points & rewards', s: 'Part of Premium', v: ic('lock', 13), on: "go('wallet')" }) : stRow({ i: ic('gift', 18), b: '#EEEAFE', c: '#6D28D9', t: 'Points & rewards', s: `Worth ${Math.floor(S.pt.bal / 500)} months of Premium`, v: S.pt.bal.toLocaleString('en-IN'), on: "go('wallet')" })}
       ${stRow({ i: ic('shield', 18), b: '#E3F6EA', c: '#12A150', t: 'Privacy & data', s: 'Export, delete, what we store', v: '', on: "go('sdata')" })}
     </div>
     <div class="st-sec">Support</div>
@@ -4150,9 +4183,9 @@ def('sgoal', { g: 'Phase 2 · Settings & profile', t: 'My goal', r: () => { cons
       ${GOAL - hot !== Math.round((P.raw + S.goalAdj) / 10) * 10 ? `<p class="xs mt8">Kept between 1,800 and 4,000 ml.</p>` : ''}
       <button class="st-q" style="width:100%;background:none" onclick="stEdit()"><span class="ti" style="--b:#E0F4FA;--c:#0A8FBF">${ic('user', 16)}</span><b>Change weight, activity or health</b><span>Profile ›</span></button>
     </div>
-    <div class="st-card"><div class="st-ch">Sip size <small>${S.sipCustom ? 'set by you' : 'worked out for you'}</small></div>
+    <div class="st-card"><div class="st-ch">${S.fu ? 'Drink size' : 'Sip size'} <small>${S.sipCustom ? 'set by you' : 'worked out for you'}</small></div>
       <div class="st-seg" style="--n:4"><button class="${!S.sipCustom ? 'on' : ''}" onclick="stSip('auto')">Auto<small>${SIP} ml</small></button>${[150, 200, 250].map(v => `<button class="${S.sipCustom && S.sip === v ? 'on' : ''}" onclick="stSip(${v})">${v} ml<small>${Math.ceil(GOAL / v)} sips</small></button>`).join('')}</div>
-      <p class="xs mt8">One tap logs this much. 250 ml is the most per sip.</p></div>
+      <p class="xs mt8">${S.fu ? 'Quick add and reminders use this amount.' : 'One tap logs this much. 250 ml is the most per sip.'}</p></div>
     <div class="st-card"><div class="st-ch">${ic('info', 16)} Why this number</div>
       <ul class="st-why">
         <li><span>It's an <b>estimate, not a medical rule</b>. Health bodies give amounts by sex and age: roughly <b>2.0 to 3.0 L a day from drinks for men</b> and <b>1.6 to 2.2 L for women</b>.</span></li>
@@ -4419,6 +4452,97 @@ function pbFailHand() { pbFailReset(); addManual(S.sip); }
 function pbFailReset() { S.pb.fail = 0; S.pb.failNext = false; closeLayer(); }
 function pbClear() { S.logs.forEach(l => delete l.uns); Object.assign(S.pb, { off: false, offDays: 0, noNfc: false, nfcOff: false, fail: 0, failNext: false, synced: 0, seen: {}, heldFirst: false }); }
 
+/* ===================== PHASE 2: FREE USER (NO BOTTLE) =====================
+   Option B: logging, goal, reminders and history are free; challenges, points, badges, time targets and the full Learn
+   library are Premium. Bottle-only things are hidden, never shown broken. One gentle bottle offer per screen at most.
+   Coupons still never apply to a first bottle. */
+S.fu = false;
+function fuSet(on) {
+  if (on && !S.fu) { S.fuBk = { hasBottle: S.hasBottle, paid: S.paid, sip: S.sip, sipCustom: S.sipCustom, free: S.pt.free, bottle: S.bottle, nB: S.nBottles };
+    S.fuBk.logs = S.logs; S.logs = S.logs.map(l => l.src === 'adjust' ? null : { ...l, src: 'manual', ml: l.src === 'nfc' ? 250 : l.ml, sim: false }).filter(Boolean);
+    Object.assign(S, { fu: true, hasBottle: false, paid: false, sip: 250, sipCustom: true, bottle: 'none', nBottles: 0 }); S.pt.free = true; if (S.pb) Object.assign(S.pb, { noNfc: false, nfcOff: false, fail: 0, failNext: false }); }
+  else if (!on && S.fu) { const B = S.fuBk || {}; if (B.logs) S.logs = B.logs; Object.assign(S, { fu: false, hasBottle: B.hasBottle !== false, paid: !!B.paid, sip: B.sip || SIP, sipCustom: !!B.sipCustom, bottle: B.bottle || 'mine', nBottles: B.nB || 1 }); S.pt.free = !!B.free; }
+}
+const fuLocked = () => S.fu && !S.paid;
+function fuBuy(k) { S.plan = k; paySheet(); }
+const _fuPay = payNow;
+payNow = function () { if (!S.fu) return _fuPay(); const b = $('#payb'); if (!b || b.disabled) return; b.disabled = true; b.textContent = 'Processing…';
+  setTimeout(() => { S.paid = true; closeLayer(); rerender(); buzz(); celebrate(); toast('Welcome to Premium', planInfo().toast, 'star'); }, 1200); };
+const FU_SV = { fire: cgI('fire'), star: cgI('star'), gift: ic('gift', 15), clock: ic('clock', 15), info: ic('info', 15) };
+function fuLock(t, sub, top) { return `${topBar('')}
+  <div class="scr" style="padding-top:0">
+    <div class="fu-lock"><span class="ic">${top}<i>${ic('lock', 15)}</i></span><span class="tg">${ic('star', 11)} Premium</span><h2>${t}</h2><p>${sub}</p>
+      <div class="fu-bl"><div><span>${FU_SV.fire}</span>Streaks, challenges and badges</div><div><span>${FU_SV.gift}</span>Points you can spend on Premium</div><div><span>${FU_SV.clock}</span>Time targets for your day</div><div><span>${FU_SV.info}</span>The full Learn library</div></div>
+      <div class="fu-pl"><button class="${S.plan !== 'life' ? 'on' : ''}" onclick="fuBuy('year')"><b>Yearly</b><em>₹1,499</em><small>about ₹125 a month</small></button><button class="${S.plan === 'life' ? 'on' : ''}" onclick="fuBuy('life')"><b>Lifetime</b><em>₹2,500</em><small>pay once</small></button></div>
+      <button class="fu-bt" onclick="shopOpen('A bottle adds tap-to-log and 6 months Premium')"><img src="${BOTTLES[S.model]}" alt=""><span><b>Or get a Boldstuff bottle</b><small>Tap-to-log, and 6 months Premium included</small></span><em>Shop ›</em></button>
+      <p class="xs mt12">Adding water, your goal, reminders and history stay free forever.</p></div>
+  </div>`; }
+/* Premium screens: locked for a free user; bottle-only items hidden once they pay */
+[['chal', 'Challenges are part of Premium', 'Turn steady days into streaks, challenges and badges.', () => cgI('fire')], ['chald', 'Challenges are part of Premium', 'Turn steady days into streaks, challenges and badges.', () => cgI('fire')],
+ ['badges', 'Badges are part of Premium', 'Collect bronze, silver and gold badges for steady habits.', () => cgI('star')], ['wallet', 'Points are part of Premium', 'Earn points for steady days and spend them on more Premium.', () => ic('gift', 38)]].forEach(([id, t, sub, top]) => {
+  const R = SC[id].r; SC[id].r = () => { if (fuLocked()) return fuLock(t, sub, top()); if (!S.fu) return R();
+    const cg = S.cg.list, bd = S.bd.list; S.cg.list = cg.filter(c => c.id !== 'two'); S.bd.list = bd.filter(b => b.id !== 'refill'); try { return R(); } finally { S.cg.list = cg; S.bd.list = bd; } }; });
+/* Learn: today's card stays free, the library is Premium */
+const _fuLearn = SC.learn.r;
+SC.learn.r = () => { let h = _fuLearn(); if (!fuLocked()) return h; const a = h.indexOf('<div class="ws-h"><span>Sip Smart Week'), b = h.indexOf('<p class="cx-foot">');
+  h = h.replace(/<span class="lt-st">[\s\S]*?<\/span><\/div>/, '</div>');
+  if (a > -1 && b > a) h = h.slice(0, a) + `<div class="fu-lc"><span class="ti">${ic('lock', 20)}</span><div class="grow"><b>The full library is Premium</b><small>Today's card is free, every day.</small></div><button onclick="go('splan')">See Premium</button></div>` + h.slice(b);
+  return h; };
+/* History: no bottles, so "where your water came from" becomes "time of day" */
+const _fuHist = SC.hist.r;
+SC.hist.r = () => { let h = _fuHist(); if (!S.fu || S.hv.tab !== 'month') return h;
+  const t = [0, 0, 0], L = ['Morning', 'Afternoon', 'Evening'], C = ['#F5B83D', '#0A9CC7', '#6D28D9'];
+  for (let d = 0; d <= HS_DAYS; d++) { const D = hsDay(d); if (!D) continue; D.E.forEach(e => { if (e.ml > 0) t[e.mn < 720 ? 0 : e.mn < 1020 ? 1 : 2] += e.ml; }); }
+  const tot = t.reduce((x, y) => x + y, 0) || 1;
+  return h.replace(/<div class="hs-h">Where your water came from<\/div>[\s\S]*$/, `<div class="hs-h">When you drink</div><div class="hs-by">${t.map((v, i) => `<i style="width:${v / tot * 100}%;background:${C[i]}"></i>`).join('')}</div><div class="hs-byl">${t.map((v, i) => `<span><i style="background:${C[i]}"></i>${L[i]}<b>${Math.round(v / tot * 100)}%</b></span>`).join('')}</div></div></div>`); };
+/* Home: in free-user mode, Home is the no-bottle Home, with avatar, bell and the daily plan */
+const _fuH4 = SC.home4.r; SC.home4.r = () => S.fu ? SC.homefree.r() : _fuH4();
+const _fuHF = SC.homefree.r;
+SC.homefree.r = () => { let h = _fuHF();
+  h = h.replace('<div class="row"><div class="grow"><div class="sm">Good afternoon,</div>', `<div class="row"><button class="st-avh" onclick="go('me')" aria-label="Me and settings">${stIni()}</button><div class="grow" onclick="go('me')" style="cursor:pointer"><div class="sm">Good afternoon,</div>`)
+       .replace('<span style="display:grid;gap:6px;justify-items:end"><span class="hf-pill">', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}</button><span style="display:grid;gap:6px;justify-items:end"><span class="hf-pill">`)
+       .replace('<div class="hf-h"><span>Quick add</span>', `<div id="planwrap">${planCard()}</div><div class="hf-h"><span>Quick add</span>`);
+  if (S.paid) h = h.replace(/<button class="pill prem" onclick="go\('premium'\)">[\s\S]*?<\/button>/, `<button class="pill prem" onclick="go('splan')">${ic('star', 12)} Premium</button>`);
+  else h = h.replace(`<button class="pill prem" onclick="go('premium')">`, `<button class="pill prem" onclick="go('splan')">`);
+  return h; };
+/* no bottle: nothing to tap */
+const _fuTap = tapLog;
+tapLog = function (mode) { if (S.fu) { toast('No bottle yet', 'Add water by hand, or get a Boldstuff bottle', 'plus'); return sipSheet('add'); } return _fuTap(mode); };
+/* Settings: My bottles becomes "get your first bottle"; Premium shows the free plan; help questions fit */
+const _fuBots = SC.sbots.r;
+SC.sbots.r = () => !S.fu ? _fuBots() : `${topBar('Get a bottle')}
+  <div class="scr" style="padding-top:6px">
+    <div class="fu-gb"><img src="${BOTTLES[S.model]}" alt=""><h2>Skip the typing</h2><p>Hold your phone to a Boldstuff bottle and the sip is logged. No app to open, nothing to type.</p></div>
+    <div class="st-grp mt16">
+      ${stRow({ i: ic('nfc', 18), t: 'One tap logs a sip', s: 'From the bottle, even with the app closed', on: '', v: null })}
+      ${stRow({ i: ic('drop', 18), b: '#E3F6EA', c: '#12A150', t: 'See what is left in the bottle', s: 'Water level from your sips and refills', on: '', v: null })}
+      ${stRow({ i: ic('star', 18), b: '#FFF3D1', c: '#B58410', t: '6 months Premium included', s: 'Challenges, points, badges and more', on: '', v: null })}
+      ${stRow({ i: ic('shield', 18), b: '#EEEAFE', c: '#6D28D9', t: 'Warranty linked to you', s: 'No bill to keep', on: '', v: null })}
+    </div>
+    <button class="btn p mt16" onclick="shopOpen('Boldstuff bottles with tap-to-log')">${ic('cart', 18)} Shop bottles</button>
+    <button class="btn g" onclick="toast('Hold your phone to the bottle','It is added to your account in one tap','nfc')">Already have one? Tap it to add</button>
+    <p class="xs c mt8">Your history and goal stay exactly as they are.</p>
+  </div>`;
+const _fuPlan = SC.splan.r;
+SC.splan.r = () => !fuLocked() ? _fuPlan() : `${topBar('Premium & plan')}
+  <div class="scr" style="padding-top:6px">
+    <div class="st-pm free"><span class="ic">${ic('star', 26)}</span><span class="st">Free plan</span><h3>Free basics</h3><p>Adding water, your goal, reminders and history. Free forever.</p></div>
+    <div class="st-sec">Premium adds</div>
+    <div class="st-inc">${[['fire', 'Streaks & challenges'], ['gift', 'Points & rewards'], ['clock', 'Time targets'], ['info', 'Full Learn library']].map(([k, t]) => `<div><span>${k === 'fire' ? cgI('fire') : ic(k, 15)}</span>${t}</div>`).join('')}</div>
+    <div class="fu-pl"><button class="${S.plan !== 'life' ? 'on' : ''}" onclick="fuBuy('year')"><b>Yearly</b><em>₹1,499</em><small>about ₹125 a month</small></button><button class="${S.plan === 'life' ? 'on' : ''}" onclick="fuBuy('life')"><b>Lifetime</b><em>₹2,500</em><small>pay once</small></button></div>
+    <button class="fu-bt" onclick="go('sbots')"><img src="${BOTTLES[S.model]}" alt=""><span><b>Or get a Boldstuff bottle</b><small>6 months Premium included</small></span><em>See ›</em></button>
+    <div class="st-grp mt16">${stRow({ i: ic('undo', 18), t: 'Restore purchase', s: 'New phone? Get your plan back', v: '', on: "toast('Restore purchase','No purchase found on this account','star')" })}</div>
+    <p class="xs c mt12">Billing is handled by ${S.platform === 'ios' ? 'the App Store' : 'Google Play'}. Demo only, no money is taken.</p>
+  </div>`;
+const ST_FAQ_FU = [
+  ['How do I log water?', 'Tap a quick-add size on Home (glass, cup or bottle), or <b>Add water</b> for any amount. Reminders have a one-tap <b>+250 ml</b> button too.'],
+  ['Can I add a bottle later?', 'Yes. Hold your phone to a Boldstuff bottle and it is added in one tap. Your history and goal stay as they are. <span class="lnk" onclick="go(\'sbots\')">About the bottle ›</span>'],
+  ['How do I change my goal?', '<span class="lnk" onclick="go(\'sgoal\')">My goal ›</span> shows how it is worked out. Drag to change it, or update your weight and activity in Profile.'],
+  ['Reminders are not coming', `Check that notifications are on, and quiet hours. <span class="lnk" onclick="go('rsettings')">Reminder settings ›</span>`],
+];
+const _fuHelp = SC.shelp.r;
+SC.shelp.r = () => { if (!S.fu) return _fuHelp(); const k = ST_FAQ.slice(); ST_FAQ.splice(0, ST_FAQ.length, ...ST_FAQ_FU); try { return _fuHelp().replace(/<div class="st-grp mt16">[\s\S]*?Warranty[\s\S]*?<\/button>\s*<\/div>/, ''); } finally { ST_FAQ.splice(0, ST_FAQ.length, ...k); } };
+
 const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
   ['Phase 2 · History', ['hist']],
@@ -4545,8 +4669,9 @@ function preset(id) { const own = () => { S.signedIn = true; S.consented = true;
   else if (id === 'moved' || id === 'takeback') { own(); S.bottle = 'moved'; S.hasBottle = false; S.nBottles = 0; }
   else if (id === 'added') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(2, S.nBottles); }
   else if (id === 'unknown') S.bottle = 'unknown';
-  else if (id === 'homefree') { own(); S.hasBottle = false; S.bottle = 'none'; S.nBottles = 0; }
-  else if (id === 'splash') resetAll(); }
+  else if (id === 'homefree') { own(); fuSet(true); }
+  if (['home', 'home2', 'home3'].includes(id) && S.fu) fuSet(false);
+  else if (id === 'splash') { fuSet(false); resetAll(); } }
 function simMoved() { S.signedIn = true; S.consented = true; S.bottle = 'moved'; S.nBottles = Math.max(0, S.nBottles - 1); S.hasBottle = S.nBottles > 0; S.stack = ['home']; S.cur = 'home'; S.dir = 'f'; render(); setTimeout(() => notif('Hydration Care', 'Your bottle is now with Priya', 'You keep your history. +1 Premium month.', () => goRaw('moved')), 300); }
 function iosSheet(done) {
   $('#layer').innerHTML = `<div class="scrim"></div><div class="ios-scan"><h3>Ready to Scan</h3><div class="ph">${ic('phone', 46, 1.6)}</div><p style="font-size:16px">Hold your iPhone near the tag on your bottle</p><button onclick="closeLayer()">Cancel</button></div>`;
@@ -4752,7 +4877,7 @@ function addSip(src, ml = S.sip) {
   const rw = $('#ringw'); if (rw) { const a = $('#area').getBoundingClientRect(), r = rw.getBoundingClientRect(), sc = a.width / 390, cx = (r.left + r.width / 2 - a.left) / sc, cy = (r.top + r.height / 2 - a.top) / sc;
     for (let i = 0; i < 2; i++) { const d = document.createElement('div'); d.className = 'ripple'; Object.assign(d.style, { width: '200px', height: '200px', left: (cx - 100) + 'px', top: (cy - 100) + 'px', animationDelay: i * .18 + 's' }); $('#layer').appendChild(d); setTimeout(() => d.remove(), 1300); }
     const f = document.createElement('div'); f.className = 'floater'; f.textContent = `+${ml} ml`; Object.assign(f.style, { left: (cx - 40) + 'px', top: (cy - 150) + 'px' }); $('#layer').appendChild(f); setTimeout(() => f.remove(), 1300); }
-  if (S.cur === 'homefree') hfUpd();
+  if (S.cur === 'homefree' || S.fu) hfUpd();
   toast(`+${ml} ml logged`, lim || `${logged().toLocaleString('en-IN')} of ${GOAL.toLocaleString('en-IN')} ml · ${src === 'manual' ? 'by hand' : 'bottle tap'}`, lim ? 'clock' : 'drop', () => { e.del = true; S.lastTap = 0; render(); });
 }
 function buzz() { const p = $('#phone'); p.classList.remove('buzz'); void p.offsetWidth; p.classList.add('buzz'); }
@@ -4874,6 +4999,13 @@ function panel() {
     <button onclick="shOpen({kind:'streak'});">Share 30-day streak<small>certificate design</small></button>
     <button onclick="shOpen({kind:'month'});">Share a month<small>litres hidden by default</small></button>
     <button onclick="S.pt.free=!S.pt.free;jump('wallet');toast(S.pt.free?'Free user, no bottle':'Bottle owner',S.pt.free?'Coupons locked, Premium only':'Coupons available','user')">Free user<small>toggle · Premium only</small></button>
+  </div></div>
+  <div class="p-sec"><h4>Phase 2 · Free user (no bottle)</h4><div class="p-grid">
+    <button onclick="fuSet(!S.fu);jump(S.fu?'homefree':'home4');toast(S.fu?'Free user · no bottle':'Bottle owner',S.fu?'Logs by hand · basics free':'Back to Rahul with 3 bottles','user')">Free user · no bottle<small>toggle on / off</small></button>
+    <button onclick="fuSet(true);S.paid=false;S.cg.tab='active';jump('chal')">Premium locked<small>challenges, points, badges</small></button>
+    <button onclick="fuSet(true);S.paid=!S.paid;jump('me');toast(S.paid?'Free user bought Premium':'Free plan',S.paid?'Everything unlocks, bottle features stay hidden':'Basics only','star')">Buys Premium<small>toggle · no bottle still</small></button>
+    <button onclick="fuSet(true);jump('homefree');setTimeout(()=>rmFire('sip'),500)">Reminder<small>+250 ml button</small></button>
+    <button onclick="fuSet(true);jump('sbots')">Get a bottle<small>My bottles, no bottle</small></button>
   </div></div>
   <div class="p-sec"><h4>Phase 2 · Problems</h4><div class="p-grid">
     <button onclick="S.pb.off?pbOnline():pbOffline()">Go offline / online<small>toggle · sips sync later</small></button>
