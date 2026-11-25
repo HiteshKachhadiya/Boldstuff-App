@@ -1372,6 +1372,43 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .wg-tip b{display:block;font-size:14px;font-weight:800;color:var(--ink)}.wg-tip small{font-size:12px;font-weight:600;color:var(--ink-3)}
 .wg-tip .go{margin-left:auto;height:32px;padding:0 12px;border-radius:99px;background:#0B2540;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
 .wg-tip .x{color:var(--ink-3)}
+/* ===== Phase 2 · Weekly summary ===== */
+.wk-h{position:relative;overflow:hidden;border-radius:28px;padding:18px;color:#fff;text-align:left;background:radial-gradient(110% 80% at 100% 0%,rgba(34,196,238,.5),rgba(34,196,238,0) 60%),linear-gradient(160deg,#0E3557,#0B2540 75%);box-shadow:0 22px 40px -24px rgba(11,37,64,.8)}
+.wk-h .rg{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9DC3D8}
+.wk-h .vd{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.wk-h .bg{display:flex;align-items:baseline;gap:8px;margin-top:10px}
+.wk-h .bg b{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.wk-h .bg span{font-size:14px;font-weight:700;color:#BFD9E8}
+.wk-dd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.wk-dd div{text-align:center;font-size:10.5px;font-weight:800;color:#8FB0C4}
+.wk-dd i{display:grid;place-items:center;height:34px;border-radius:12px;margin-bottom:5px;background:rgba(255,255,255,.08);color:#fff}
+.wk-dd i.met{background:linear-gradient(160deg,#22C4EE,#0A8FBF)}
+.wk-dd i.part{background:rgba(34,196,238,.28)}
+.wk-dd i.rest{background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 5px,rgba(255,255,255,.16) 5px 10px)}
+.wk-dd i.none{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.wk-dd i svg{width:14px;height:14px}
+.wk-cmp{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:12.5px;font-weight:700;color:#DDEFF6}
+.wk-cmp svg{flex:none}
+.wk-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wk-st div{padding:12px 10px;border-radius:18px;background:#fff;box-shadow:var(--shadow);text-align:left}
+.wk-st b{display:block;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.wk-st small{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.wk-c{margin-top:12px;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--shadow);text-align:left}
+.wk-c .k{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c,#0A8FBF)}
+.wk-c .k svg{width:14px;height:14px}
+.wk-c b{display:block;font-size:15px;font-weight:800;color:var(--ink);margin-top:6px}
+.wk-c p{font-size:13px;line-height:1.45;color:var(--ink-2);margin-top:3px}
+.wk-c .src{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.wk-c .src button{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--accent);background:none}
+.wk-c.tip{background:linear-gradient(160deg,#E7FAF3,#fff 70%)}
+.wk-c.nx{background:linear-gradient(160deg,#F3EEFF,#fff 70%)}
+.wk-c.pt{background:linear-gradient(160deg,#FFF6E5,#fff 70%)}
+.wk-rd{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#0E3557,#0B2540);color:#fff;text-align:left;width:100%}
+.wk-rd .ti{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.12)}
+.wk-rd b{display:block;font-size:14px;font-weight:800}.wk-rd small{font-size:12px;color:#9DC3D8;font-weight:600}
+.wk-rd .go{margin-left:auto;height:32px;padding:0 12px;border-radius:99px;background:#22C4EE;color:#0B2540;font-size:12.5px;font-weight:800;display:grid;place-items:center;white-space:nowrap}
+.wk-rd .x{color:#9DC3D8}
+.wk-lnk{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;height:44px;border-radius:14px;background:#EAF6FB;color:#075E7E;font-size:13.5px;font-weight:800}
 .cg-trk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
 .cg-trk span{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(11,37,64,.05);color:var(--ink-3)}
 .cg-trk span.ok{background:#12A150;color:#fff}.cg-trk span.no{background:#FDECEC;color:#B42318}.cg-trk span.rs{background:repeating-linear-gradient(135deg,#E6EAEE 0 5px,#F2F4F6 5px 10px)}
@@ -2997,7 +3034,7 @@ function hbCard(st, n) {
    Sip size (B): pace is measured in ml, never in taps. A bigger sip size means fewer sips, same reminder times.
    +1 sip on a notification (C): logs once, then shows "Logged". The 45-second rule still applies.
    Corrections (D): count in the total, but never fire an alert on their own. */
-S.rm = { on: { sip: true, behind: true, praise: true, goal: true, eod: true, hot: true }, ign: 0, slowSkip: false, bcount: 0, goalSent: false, hot: false, q2: false, inbox: [], qi: 0, lastBody: '' };
+S.rm = { on: { sip: true, behind: true, praise: true, goal: true, eod: true, hot: true, week: true }, ign: 0, slowSkip: false, bcount: 0, goalSent: false, hot: false, q2: false, inbox: [], qi: 0, lastBody: '' };
 /* ---- step 2 state: permission, battery saver, weekend, health ---- */
 Object.assign(S.rm, { perm: 'on', blocked: false, battOk: false, brand: 'Xiaomi', wk: 'later', wkDay: false });
 const rmSh = () => S.rm.wkDay && S.rm.wk === 'later' ? 120 : 0;
@@ -3692,6 +3729,7 @@ function shData() { const k = S.sh.kind, nm = S.name || 'Rahul Mehta', li = lvNo
   if (k === 'badge') { const b = S.bd.list.find(x => x.id === S.sh.bid) || S.bd.list.filter(x => x.got).slice(-1)[0]; return { tag: BD_LV[b.lv][2] + ' badge unlocked', big: b.name, rare: `Only ${b.rar}% of users have this`, art: `<div class="sx-medal">${bdSvg(b)}</div>`, nm, lv: LV[li][1] }; }
   if (k === 'streak') return { tag: 'Certificate of Hydration', big: '30', unit: 'day streak', lab: 'Goal met 30 days in a row', rare: 'Only 12% of users reach this', nm, lv: LV[li][1], cert: true };
   if (k === 'chal') return { tag: 'Challenge complete', big: '7-Day Streak', rare: '+100 points earned', art: `<div class="sx-ring">${cgRing(7, 7, '#fff', 96, 8, '')}<span>${cgI('fire')}</span></div>`, nm, lv: LV[li][1] };
+  if (k === 'week') { const W = wsData(); return { tag: 'My week · ' + W.range, big: W.few ? W.logged + ' days' : W.met + ' of 7', unit: W.few ? 'logged' : 'days on goal', rare: W.verdict, art: `<div class="sx-cal" style="grid-template-columns:repeat(7,1fr);width:168px">${W.days.map(x => `<i class="${x.st === 'met' ? '' : x.st === 'rest' ? 'r' : x.st === 'none' ? 'f' : 'm'}"></i>`).join('')}</div>`, nm, lv: LV[li][1] }; }
   if (k === 'month') { const D = Array.from({ length: 30 }, (_, i) => [2, 3, 9, 10, 16, 17, 23].includes(i) ? 'r' : [11, 25, 29].includes(i) ? 'm' : i > 23 ? 'f' : 'g'); return { tag: 'November recap', big: '21 of 24', unit: 'goal days', rare: S.sh.litres ? '72.1 litres this month' : 'Steady all month', art: `<div class="sx-cal">${D.map(x => `<i class="${x}"></i>`).join('')}</div>`, nm, lv: LV[li][1] }; }
   const c = lnGet(S.sh.id), sh = LS_SHORT[c.id]; return { tag: c.type === 'mf' ? (c.fact ? "It's a fact" : "It's a myth") : LN_T[c.type][0], big: c.type === 'mf' ? '“' + c.title + '”' : sh && sh[0] !== c.title ? sh[0] : c.title, rare: c.type === 'mf' ? c.body.split('. ')[0] + '.' : sh ? sh[2] : c.body.split('. ')[0] + '.', art: `<div class="sx-art">${c.type === 'mf' ? lsArt('mf') : c.type === 'tip' ? `<div class="ls-emo" style="font-size:64px;animation:none">${LS_EMO[+c.id.slice(1)] || '💧'}</div>` : lsArt(sh[3])}</div>`, nm, fact: true };
 }
@@ -3708,7 +3746,7 @@ function shCard(tpl = S.sh.tpl, fmt = S.sh.fmt) { const d = shData(), t = d.cert
     ${shFoot()}</div>`; }
 const shFoot = () => `<div class="sx-ft">${S.sh.invite ? '<span class="sx-inv">Join me · <b>RAHUL-7K2</b></span>' : '<span></span>'}<span class="sx-app">${ic('drop', 11, 2.6)} Hydration Care</span></div>`;
 def('share', { g: 'Phase 2 · Learn & share', t: 'Share card', r: () => { const cert = shData().cert;
-  const K = [['badge', 'Badge', 'medal'], ['streak', 'Streak', 'fire'], ['chal', 'Challenge', 'star'], ['month', 'Month', 'cal'], ['fact', 'This card', 'drop']].filter(([k]) => k !== 'fact' || S.sh.id);
+  const K = [['badge', 'Badge', 'medal'], ['streak', 'Streak', 'fire'], ['chal', 'Challenge', 'star'], ['month', 'Month', 'cal'], ['week', 'Week', 'cal'], ['fact', 'This card', 'drop']].filter(([k]) => k !== 'fact' || S.sh.id);
   return `${topBar('Share your win')}
   <div class="scr" style="padding-top:4px;padding-bottom:150px">
     <div class="sx-k">${K.map(([k, l, i]) => `<button class="${S.sh.kind === k ? 'on' : ''}" onclick="S.sh.kind='${k}';rerender()">${i === 'medal' ? '🏅' : cgI(i).replace('<svg', '<svg width="15" height="15"')} ${l}</button>`).join('')}</div>
@@ -3737,7 +3775,7 @@ def('rinbox', { g: 'Phase 2 · Reminders & daily plan', t: 'Reminders inbox', r:
 /* ---- settings ---- */
 function rmTg(k) { S.rm.on[k] = !S.rm.on[k]; rerender(); }
 def('rsettings', { g: 'Phase 2 · Reminders & daily plan', t: 'Reminder settings', r: () => {
-  const R = [['sip', 'Sip reminders', 'When a slot arrives and you have not sipped'], ['behind', 'Behind pace', 'Up to 3 a day, with a short tip'], ['praise', 'Praise', 'When you are on pace or ahead'], ['goal', 'Goal met', 'Once a day, at 100%'], ['eod', 'End-of-day summary', 'At bedtime, if you were active this week'], ['hot', 'Hot day', 'Morning, when your city is very hot']];
+  const R = [['sip', 'Sip reminders', 'When a slot arrives and you have not sipped'], ['behind', 'Behind pace', 'Up to 3 a day, with a short tip'], ['praise', 'Praise', 'When you are on pace or ahead'], ['goal', 'Goal met', 'Once a day, at 100%'], ['eod', 'End-of-day summary', 'At bedtime, if you were active this week'], ['hot', 'Hot day', 'Morning, when your city is very hot'], ['week', 'Weekly summary', 'Sunday 7 PM, one card about your week']];
   return `${topBar('Reminder settings')}
   <div class="scr" style="padding-top:8px">
     <div class="card"><div class="row"><div class="grow"><div class="lbl">Your day</div><div class="h3 mt4" style="font-size:15px">Every ${S.interval} min · ${fmtT(S.firstSip)} to ${fmtT(rmLast())}</div><div class="xs mt4">Wake ${fmtT(S.wake)} · Home ${fmtT(S.homeAt)} · Bed ${fmtT(S.bed)} · ${SLOTS} slots</div></div><button class="pill acc" onclick="go('sday')">${ic('edit', 12)} Edit</button></div></div>
@@ -4724,9 +4762,71 @@ def('wgadd', { g: 'Phase 2 · Widgets', t: 'Add a widget', r: () => `${topBar('W
   notes: ['Opened from Me › Widgets, or from a one-time tip on Home after day 3. Shows both sizes live, and 3 steps to add one.', 'Android can add the widget from the app (system dialog). iPhone needs the user to add it, so we show the steps only.', 'Options: bottle level on the medium widget, pinned progress on the Android lock screen, and the +1 sip size.'], refs: ['WID-05'] });
 function wgPin() { $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet" style="text-align:center"><div class="grab"></div><div class="h3">Add widget to home screen?</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:200px;margin:16px auto 0">${wgSmall()}</div><p class="xs mt12">Hydration Care · 2×2. You can move or resize it later.</p><button class="btn p mt16" onclick="closeLayer();jump('wgh');toast('Widget added','Hydration Care · small','check')">Add</button><button class="btn g" onclick="closeLayer()">Cancel</button></div>`; }
 
+/* ===================== PHASE 2: WEEKLY SUMMARY =====================
+   Sunday 7 PM, one card about the finished week (Mon–Sun). Calm words, never "failed"; one pattern; one tip that fits,
+   only from the research report (Learn cards); one small goal for next week, never "drink more than your goal". */
+S.ws = { mode: 'real', ready: false, x: false };
+const wsFmt = v => (v / 1000).toFixed(2).replace(/0$/, '') + ' L';
+function wsReal(w0) { const days = [], tod = [0, 0, 0]; let low = 0, wkd = 0, hot = 0;
+  for (let i = 0; i < 7; i++) { const d = w0 - i, D = hsDay(d); if (!D) { days.push({ st: 'none' }); continue; }
+    const t = hsTot(D); if (D.hot) hot++;
+    days.push({ st: D.rest ? 'rest' : hsMet(D) ? 'met' : t >= D.goal * .75 ? 'part' : t > 0 ? 'miss' : 'none', tot: t, hot: D.hot });
+    D.E.forEach(e => { if (e.ml > 0) tod[e.mn < 720 ? 0 : e.mn < 1020 ? 1 : 2] += e.ml; });
+    if (i < 5 && !D.rest) { wkd++; if (D.E.filter(e => e.mn >= 840 && e.mn < 1020).reduce((x, e) => x + e.ml, 0) < 3 * (D.goal / SLOTS) * .75) low++; } }
+  return { days, tod, low, wkd, hot }; }
+function wsData() { const mon = hsWd(0) + 7, prevMon = mon + 7, R = wsReal(mon), P = wsReal(prevMon);
+  const fmt = d => hsDate(d).getDate(), range = `${fmt(mon)}–${fmt(mon - 6)} ${hsDate(mon - 6).toLocaleDateString('en-IN', { month: 'short' })}`;
+  const M = { great: ['met', 'met', 'met', 'met', 'met', 'met', 'met'], slow: ['met', 'miss', 'part', 'miss', 'met', 'miss', 'part'], few: ['met', 'none', 'none', 'part', 'none', 'none', 'none'] }[S.ws.mode];
+  const days = M ? M.map((st, i) => ({ st, tot: st === 'met' ? 2900 + i * 20 : st === 'part' ? 2300 : st === 'miss' ? 1500 : 0 })) : R.days;
+  const met = days.filter(x => x.st === 'met').length, logged = days.filter(x => x.st !== 'none' && x.st !== 'rest').length, real = days.filter(x => x.tot > 0 && x.st !== 'rest');
+  const avg = real.length ? Math.round(real.reduce((a, x) => a + x.tot, 0) / real.length) : 0, prevMet = S.ws.mode === 'great' ? 4 : S.ws.mode === 'slow' ? 5 : P.days.filter(x => x.st === 'met').length;
+  let run = 0, best = 0; days.forEach(x => { if (x.st === 'rest') return; if (x.st === 'met') best = Math.max(best, ++run); else run = 0; });
+  const tod = M ? (S.ws.mode === 'slow' ? [50, 20, 30] : [40, 32, 28]) : R.tod, ti = tod.indexOf(Math.max(...tod)), few = logged < 3;
+  const pat = M ? (S.ws.mode === 'slow' ? 'mid' : null) : (R.wkd >= 2 && R.low >= 2 ? 'aft' : null);
+  const hot = M ? 0 : R.hot, hc = S.conds.some(c => c !== 'None');
+  const verdict = few ? 'A quiet week' : met >= 6 ? 'A steady week' : met >= 4 ? 'A good week' : 'A slower week, that\'s okay';
+  const tip = hc ? 's4' : few ? 's4' : pat === 'aft' ? 't0' : hot ? 's7' : met >= 6 ? 's2' : 't1';
+  const next = few ? 'Log on 3 days next week. Adding by hand counts too.' : pat === 'aft' ? 'Try one sip at 3 PM on weekdays.' : met >= 6 ? 'Keep the same rhythm. No need to drink more than your goal.' : `Aim for ${Math.min(7, met + 1)} days on goal. Small sips, all day.`;
+  return { range, days, met, logged, avg, prevMet, best, ti, few, pat, low: M ? 3 : R.low, wkd: M ? 5 : R.wkd, hot, verdict, tip, next, hc }; }
+function wsNotify() { const W = wsData();
+  if (!S.rm.on.week) return rmSkip('week', 'Weekly summary', 'Weekly summary is switched off in Reminder settings.');
+  S.ws.ready = true; S.ws.x = false; if (S.cur === 'home4' || S.cur === 'homefree') rerender();
+  rmSend('week', 'Your week 💧', W.few ? 'A quiet week. Here\'s one easy idea for the next one.' : `${W.met} of 7 days on goal. ${W.verdict}.`, 'Sunday 7 PM, inside waking hours. Sent once a week.', false);
+  const n = $('#layer .notif.rm'); if (n) n.onclick = () => { n.remove(); jump('wsum'); }; }
+def('wsum', { g: 'Phase 2 · History', t: 'Weekly summary', r: () => {
+  if (S.nu) { const sun = hsDate(-(6 - hsWd(0))); return `${topBar('Your week')}<div class="scr" style="padding-top:6px">${nuEmpty('clock', 'Your first summary is on its way', `It comes on Sunday, ${sun.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}, at 7 PM, once you've had a full week. Keep logging, every sip counts.`, `<button class="btn p mt16" style="height:46px" onclick="go('hist')">See today so far</button>`)}</div>`; }
+  const W = wsData(), L = lnGet(W.tip), D = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], d = W.met - W.prevMet, TOD = ['Mornings', 'Afternoons', 'Evenings'];
+  const ico = st => st === 'met' ? ic('check', 14, 3) : st === 'part' ? '' : st === 'rest' ? '' : st === 'miss' ? '·' : '';
+  return `${topBar('Your week')}
+  <div class="scr" style="padding-top:6px">
+    <div class="wk-h"><span class="cx-glow"></span><div class="rg">Week of ${W.range}</div><div class="vd">${W.verdict}</div>
+      <div class="bg"><b>${W.few ? W.logged : W.met}</b><span>${W.few ? `day${W.logged === 1 ? '' : 's'} logged` : 'of 7 days on goal'}</span></div>
+      <div class="wk-dd">${W.days.map((x, i) => `<div><i class="${x.st}">${ico(x.st)}</i>${D[i]}</div>`).join('')}</div>
+      ${W.few ? '' : `<div class="wk-cmp">${ic(d > 0 ? 'star' : 'drop', 15)}<span>${d > 0 ? `+${d} day${d > 1 ? 's' : ''} on goal compared with last week` : d === 0 ? 'About the same as last week' : 'A few less than last week. Weeks go up and down.'}</span></div>`}</div>
+    ${W.few ? '' : `<div class="wk-st"><div><b>${W.avg ? wsFmt(W.avg) : '–'}</b><small>Average a day</small></div><div><b>${TOD[W.ti]}</b><small>Most of your water</small></div><div><b>${W.best} day${W.best === 1 ? '' : 's'}</b><small>Longest run</small></div></div>`}
+    ${W.hot ? `<div class="wk-c pt" style="--c:#C2410C"><div class="k">${cgI('sun')} Hot days</div><b>${W.hot} hot day${W.hot > 1 ? 's' : ''} this week</b><p>Your goal went up by 250 ml on ${W.hot > 1 ? 'those days' : 'that day'}.</p></div>` : ''}
+    ${W.pat === 'aft' ? `<div class="wk-c pt" style="--c:#B45309"><div class="k">${ic('clock', 14)} One pattern</div><b>Quiet afternoons</b><p>2 PM to 5 PM was below plan on ${W.low} of ${W.wkd} weekdays.</p></div>`
+      : W.pat === 'mid' ? `<div class="wk-c pt" style="--c:#B45309"><div class="k">${ic('clock', 14)} One pattern</div><b>Strong mornings, slower afternoons</b><p>Most of your water came before lunch. The rest of the day had room for a few sips.</p></div>`
+      : !W.few ? `<div class="wk-c" style="--c:#0F7A3D"><div class="k">${ic('check', 14, 3)} What went well</div><b>Your sips were spread across the day</b><p>That's exactly how your body likes it.</p></div>` : ''}
+    <div class="wk-c tip" style="--c:#047857"><div class="k">${ic('info', 14)} A tip for your week</div><b>${L.title}</b><p>${L.body}</p><div class="src">${L.conf === 'tip' ? '' : ic('check', 11, 3)} ${L.src}<button onclick="lnOpen('${L.id}')">Read ›</button></div></div>
+    <div class="wk-c nx" style="--c:#6D28D9"><div class="k">${cgI('star')} Next week</div><b>${W.next}</b></div>
+    ${W.hc ? `<div class="st-note">${ic('info', 16)}<span>You told us about a health condition. <b>Your doctor's fluid advice comes first.</b></span></div>` : ''}
+    <button class="btn p mt16" onclick="shOpen({kind:'week'})">${shIc(16)} Share my week</button>
+    <button class="btn g" onclick="S.hv={tab:'week',d:0,w:1,m:0};go('hist')">See full history</button>
+  </div>`; },
+  notes: ['Sent Sunday 7 PM (inside waking hours, never in quiet hours), once a week. Can be turned off in Reminder settings.', 'Calm verdict (steady / good / slower, that\'s okay / quiet), days on goal with rest days striped, average, time of day with most water, longest run, and one gentle comparison with last week.', 'One pattern if there is one (quiet afternoons), otherwise what went well. One tip that fits the week, taken only from Learn cards (research report), with its source. One small goal for next week, never "drink more than your goal".', 'Fewer than 3 days logged: short version, no comparison. New user: "your first summary comes on Sunday". Health condition: no push to drink more, doctor note.'], refs: ['NOT-08', 'HIS-04'] });
+/* Home: "Your week is ready" card after the Sunday notification */
+const wsCard = () => S.ws.ready && !S.ws.x ? (W => `<button class="wk-rd" onclick="go('wsum')"><span class="ti">${ic('star', 18)}</span><span class="grow"><b>Your week is ready</b><small>${W.few ? 'A quiet week · one easy idea' : `${W.met} of 7 days on goal`}</small></span><span class="go">Open</span><span class="x" onclick="event.stopPropagation();S.ws.x=true;rerender()" aria-label="Dismiss">${ic('x', 16)}</span></button>`)(wsData()) : '';
+const _wsH4 = SC.home4.r; SC.home4.r = () => { const h = _wsH4(), c = wsCard(); return c ? h.replace('<div id="planwrap">', c + '<div id="planwrap">') : h; };
+/* History › Week: a link to the summary for finished weeks */
+const _wsHist = SC.hist.r;
+SC.hist.r = () => { let h = _wsHist(); if (S.hv.tab !== 'week' || S.nu) return h;
+  const l = S.hv.w >= 1 ? `<button class="wk-lnk" onclick="go('wsum')">${ic('star', 15)} See your week summary</button>` : `<div class="wk-lnk" style="background:#F2F6F9;color:var(--ink-3)">${ic('clock', 15)} This week's summary comes on Sunday, 7 PM</div>`;
+  const i = h.lastIndexOf('</div>'); return h.slice(0, i) + l + h.slice(i); };
+
 const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
-  ['Phase 2 · History', ['hist']],
+  ['Phase 2 · History', ['hist', 'wsum']],
   ['Phase 2 · Challenges & rewards', ['chal', 'chald', 'badges', 'wallet']],
   ['Phase 2 · Learn & share', ['learn', 'lstory', 'lcard', 'share']],
   ['Phase 2 · Widgets', ['wgh', 'wgl', 'wgw', 'wgadd']],
@@ -4845,8 +4945,8 @@ function docSheet(name) { const P = name.startsWith('Privacy');
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.ccard .tx a'); if (!a) return; e.stopPropagation(); e.preventDefault(); docSheet(a.textContent.trim()); }, true);
 function resetAll() { Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, logs: [], lastTap: 0, moved: false, appInstalled: true, consent: { age: false, terms: false }, mf: { i: 0, right: 0 }, age: 29, gender: '', weight: 72, activity: 'moderate', city: 'Ahmedabad', conds: [], wake: 420, firstSip: 480, homeAt: 1140, bed: 1320, interval: 60, goalAdj: 0, sipCustom: false }); recalc(); S.sip = SIP; }
 function preset(id) { const own = () => { S.signedIn = true; S.consented = true; };
-  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd'].includes(id)) ttSeed();
-  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
+  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'wsum'].includes(id)) ttSeed();
+  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'wsum', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
   else if (id === 'other') S.bottle = 'other';
   else if (id === 'moved' || id === 'takeback') { own(); S.bottle = 'moved'; S.hasBottle = false; S.nBottles = 0; }
   else if (id === 'added') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(2, S.nBottles); }
@@ -5181,6 +5281,14 @@ function panel() {
     <button onclick="shOpen({kind:'streak'});">Share 30-day streak<small>certificate design</small></button>
     <button onclick="shOpen({kind:'month'});">Share a month<small>litres hidden by default</small></button>
     <button onclick="S.pt.free=!S.pt.free;jump('wallet');toast(S.pt.free?'Free user, no bottle':'Bottle owner',S.pt.free?'Coupons locked, Premium only':'Coupons available','user')">Free user<small>toggle · Premium only</small></button>
+  </div></div>
+  <div class="p-sec"><h4>Phase 2 · Weekly summary</h4><div class="p-grid">
+    <button onclick="S.ws.mode='real';if(S.cur!=='home4')jump('home4');setTimeout(wsNotify,400)">Sunday 7 PM summary<small>notification, then open</small></button>
+    <button onclick="S.ws.mode='great';jump('wsum')">Great week<small>7 of 7 · keep the rhythm</small></button>
+    <button onclick="S.ws.mode='slow';jump('wsum')">Slow week<small>calm words, small goal</small></button>
+    <button onclick="S.ws.mode='few';jump('wsum')">Fewer than 3 days<small>short version</small></button>
+    <button onclick="nuSet(true,1);jump('wsum')">New user's first week<small>comes on Sunday</small></button>
+    <button onclick="S.ws.mode=S.ws.mode||'real';shOpen({kind:'week'})">Share my week<small>new share design</small></button>
   </div></div>
   <div class="p-sec"><h4>Phase 2 · Widgets</h4><div class="p-grid">
     <button onclick="if(S.cur!=='wgh')jump('wgh');setTimeout(wgLog,300)">Tap widget +1 sip<small>logs, no app</small></button>
