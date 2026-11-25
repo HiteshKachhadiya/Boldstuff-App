@@ -854,6 +854,15 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .pc-tt .r{margin-left:auto;font-weight:700;color:var(--ink-3)}
 .pc-ft{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
 .pc-ft b{color:var(--ink-2)}
+.pc-sg{display:flex;gap:4px;margin-top:14px}
+.pc-sg i{flex:1;height:8px;border-radius:99px;background:rgba(11,37,64,.08)}
+.pc-sg i.d{background:linear-gradient(90deg,#1AABD8,#0E8FC0)}
+.pc-sg i.n{background:rgba(26,171,216,.28);box-shadow:inset 0 0 0 1.5px #1AABD8}
+.pc-mt{display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.pc-bt{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(11,37,64,.07);font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.pc-bt b{color:var(--ink-2)}
+.pc-bt button{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink-2);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.pc-bt button i{width:8px;height:8px;border-radius:50%}
 .pc-hot{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;background:#FFE9D6;color:#A04A0B;font-size:11.5px;font-weight:800;margin-left:6px}
 .rm-ban{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:20px;background:#E6F6FC;border:1.5px solid rgba(10,156,199,.3);text-align:left}
 .rm-ban.warn{background:#FFF6E8;border-color:rgba(245,158,11,.4)}
@@ -981,6 +990,30 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .cg-hero .bi svg{width:30px;height:30px}
 .cg-hero h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:12px}
 .cg-hero p{font-size:14px;color:rgba(255,255,255,.85);margin-top:4px;line-height:1.4}
+.ccal{margin-top:12px;padding:14px 12px 12px;border-radius:24px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(11,37,64,.05),0 18px 34px -24px rgba(11,37,64,.45)}
+.ccal-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ccal-st div{padding:9px 10px;border-radius:14px;background:var(--b);text-align:left}
+.ccal-st b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--c)}
+.ccal-st span{font-size:11px;font-weight:700;color:var(--ink-3)}
+.ccal-hd{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
+.ccal-hd b{font-size:15px;font-weight:800;color:var(--ink)}
+.ccal-hd button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(11,37,64,.05);color:var(--ink-2)}
+.ccal-hd button:disabled{opacity:.3}
+.ccal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px 4px}
+.ccal-g .wd{font-size:10.5px;font-weight:800;color:var(--ink-3);text-align:center;padding-bottom:2px}
+.ccal-g .c{position:relative;height:40px;border-radius:12px;display:grid;place-items:center;font-size:13.5px;font-weight:800;color:rgba(11,37,64,.25)}
+.ccal-g .c.in{color:var(--ink-2);background:rgba(26,171,216,.07)}
+.ccal-g .c.ok{color:#fff;background:linear-gradient(160deg,#22C4EE,#0A8FBF);box-shadow:0 6px 12px -8px rgba(10,143,191,.9)}
+.ccal-g .c.ok::after{content:"";position:absolute;right:4px;top:4px;width:11px;height:11px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230A8FBF' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px no-repeat}
+.ccal-g .c.no{color:var(--ink-3);background:#F4F6F8}
+.ccal-g .c.no::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:#E5484D}
+.ccal-g .c.rs{color:var(--ink-3);background:repeating-linear-gradient(135deg,#E9EDF1 0 5px,#F5F7F9 5px 10px)}
+.ccal-g .c.td{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.ccal-g .c.td::after{content:"Today";position:absolute;bottom:-3px;font-size:8px;font-weight:800;letter-spacing:.02em;background:var(--ink);color:#fff;padding:0 4px;border-radius:5px}
+.ccal-g .c.td.st::after{content:"Start"}
+.ccal-lg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.ccal-lg i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.ccal-soon{display:flex;gap:10px;align-items:center;margin-top:12px;padding:14px;border-radius:18px;background:rgba(11,37,64,.04);font-size:13px;font-weight:700;color:var(--ink-2)}
 .cg-trk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
 .cg-trk span{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(11,37,64,.05);color:var(--ink-3)}
 .cg-trk span.ok{background:#12A150;color:#fff}.cg-trk span.no{background:#FDECEC;color:#B42318}.cg-trk span.rs{background:repeating-linear-gradient(135deg,#E6EAEE 0 5px,#F2F4F6 5px 10px)}
@@ -1101,11 +1134,11 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .wt-rib{position:absolute;top:12px;right:-30px;transform:rotate(35deg);width:110px;text-align:center;background:#0B2540;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;padding:3px 0}
 .wt-art svg{width:44px;height:44px}
 .wt-big{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:8px}
-.wt-sub{font-size:12.5px;font-weight:700;color:var(--ink-3)}
-.wt-need{display:flex;align-items:center;gap:6px;width:100%;margin-top:8px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.wt-sub{font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:10px}
+.wt-need{display:flex;align-items:center;gap:6px;width:100%;margin-top:8px;margin-bottom:10px;font-size:11px;font-weight:700;color:var(--ink-3)}
 .wt-need span{flex:1;height:5px;border-radius:99px;background:rgba(11,37,64,.08);overflow:hidden}
 .wt-need span i{display:block;height:100%;background:#0A9CC7;border-radius:99px}
-.wt button{margin-top:10px;width:100%;height:36px;border-radius:99px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:800}
+.wt button{margin-top:auto;width:100%;height:36px;border-radius:99px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:800}
 .wt.pr button{background:linear-gradient(180deg,#F5C94A,#E0A923);color:#3D2A00}
 .wt.cp button{background:linear-gradient(180deg,#1DBBE5,#0A8FBF)}
 .wt button:disabled{background:rgba(11,37,64,.07)!important;color:var(--ink-3)!important}
@@ -2639,15 +2672,14 @@ function planCard() {
   const per = rmPer(), dots = Array.from({ length: rmSL() }, (_, i) => { const t = a + i * S.interval, st = t > now ? '' : rmCum(Math.min(now, t + S.interval)) >= (i + .5) * per ? 'd' : 'm'; return `<span class="dot ${st}" style="left:${X(t)}%"></span>`; }).join('');
   const tb = (S.tt && !S.tt.skip ? ttToday() : []).map(w => `<span class="tb" style="left:${X(w.s)}%;width:${X(w.e) - X(w.s)}%;background:${TT_COL[(w.id - 1) % TT_COL.length]}"></span>`).join('');
   if (rmOffToday()) return `${rmBanners()}<div class="pc" id="plancard"><div class="pc-hd"><span class="lbl">Today's plan · weekend</span><span class="pc-chip q">Reminders off</span></div><div class="pc-next"><b>Rest day</b><span>No reminders today. Logging still counts.</span></div><div class="pc-ft">Change it in Reminder settings · Weekends</div></div>`;
-  const [nb, ns] = rmNext(), p = rmPace(), w = p.tt, left = Math.max(0, GOAL - logged()), sips = Math.ceil(left / S.sip);
+  const [nb, ns] = rmNext(), p = rmPace(), w = p.tt, left = Math.max(0, GOAL - logged()), sips = Math.ceil(left / S.sip), n = rmSL(), dn = Math.min(n, Math.floor(logged() / per + 1e-6));
+  const seg = Array.from({ length: n }, (_, i) => `<i class="${i < dn ? 'd' : i === dn && left ? 'n' : ''}"></i>`).join('');
   return `${rmBanners()}<div class="pc" id="plancard">
-    <div class="pc-hd"><span class="lbl">Today's plan${S.rm.wkDay && S.rm.wk === 'later' ? ' · weekend, 2 h later' : ''}${S.rm.hot ? '<span class="pc-hot">Hot day +250 ml</span>' : ''}</span>${rmChip()}</div>
+    <div class="pc-hd"><span class="lbl">Today's plan${S.rm.wkDay && S.rm.wk === 'later' ? ' · weekend' : ''}${S.rm.hot ? '<span class="pc-hot">Hot day +250 ml</span>' : ''}</span>${rmChip()}</div>
     <div class="pc-next"><b>${nb}</b><span>${ns}</span></div>
-    <div class="pc-tl"><span class="home" style="left:${X((S.homeAt + rmSh()))}%;right:0"></span>${tb}${dots}${now >= a && now <= b ? `<span class="now" style="left:${X(now)}%"></span>` : ''}
-      <span class="lb" style="left:${X(a)}%">${fmtT(a)}</span><span class="lb" style="left:${X((S.homeAt + rmSh()))}%">Home ${fmtT((S.homeAt + rmSh()))}</span><span class="lb" style="left:${X(last)}%">${fmtT(last)}</span></div>
-    <div class="pc-leg"><span><i style="background:#1AABD8"></i>Done</span><span><i style="background:#FFF7EA;border:2px solid #F59E0B"></i>Missed</span><span><i style="border:2px solid #C9D6DF"></i>Coming up</span><span><i style="border-radius:3px;background:rgba(124,58,237,.18)"></i>At home</span></div>
-    ${w ? `<button class="pc-tt" style="width:100%" onclick="go('targets')"><i style="background:${TT_COL[(w.id - 1) % TT_COL.length]}"></i><span><b>${w.name}</b> · ${fmtL2(Math.round(p.done))} of ${fmtL2(w.ml)}</span><span class="r">${fmtDur((w.e - now + 1440) % 1440)} left ›</span></button>` : ''}
-    <div class="pc-ft">${left ? `<b>${sips} more sip${sips > 1 ? 's' : ''} of ${S.sip} ml</b> to reach ${GOAL.toLocaleString('en-IN')} ml` : `<b>Goal reached.</b> Well done today.`}</div>
+    <div class="pc-sg">${seg}</div>
+    <div class="pc-mt"><span>${dn} of ${n} sips</span><span>${fmtT(a)} – ${fmtT(last)}</span></div>
+    <div class="pc-bt"><span>${left ? `<b>${sips} more sip${sips > 1 ? 's' : ''}</b> of ${S.sip} ml` : `<b>Goal reached.</b> Well done.`}</span>${w ? `<button onclick="go('targets')"><i style="background:${TT_COL[(w.id - 1) % TT_COL.length]}"></i>${w.name} · ${fmtDur((w.e - now + 1440) % 1440)} left ›</button>` : ''}</div>
     ${rmHC() ? `<div class="pc-doc">${ic('info', 16)}<span>You told us about a health condition. <b>Check your daily water amount with your doctor.</b></span></div>` : ''}
   </div>`;
 }
@@ -2924,9 +2956,9 @@ const CG_SV = {
 const cgI = k => `<svg viewBox="0 0 24 24">${CG_SV[k]}</svg>`;
 const CG_GR = { streak: 'linear-gradient(135deg,#F97316,#DC2626)', early: 'linear-gradient(135deg,#F59E0B,#EA580C)', pace: 'linear-gradient(135deg,#0EA5E9,#2563EB)', month: 'linear-gradient(135deg,#7C3AED,#4C1D95)', summer: 'linear-gradient(135deg,#F43F5E,#F59E0B)', two: 'linear-gradient(135deg,#10B981,#0E7490)', welcome: 'linear-gradient(135deg,#22D3EE,#0A8FBF)' };
 S.cg = { tab: 'active', cd: 'streak7', list: [
-  { id: 'streak7', g: 'streak', ico: 'fire', name: '7-Day Streak', rule: 'Meet your goal 7 days in a row. Rest days are skipped.', pts: 100, st: 'active', auto: true, prog: 5, tgt: 7, unit: 'days', ends: 'Ongoing', trk: ['ok', 'ok', 'rs', 'rs', 'ok', 'ok', 'ok', '', ''] },
+  { id: 'streak7', g: 'streak', ico: 'fire', name: '7-Day Streak', rule: 'Meet your goal 7 days in a row. Rest days are skipped.', pts: 100, st: 'active', auto: true, prog: 5, tgt: 7, unit: 'days', ends: 'Ongoing', trk: ['ok', 'ok', 'ok', 'rs', 'rs', 'ok', 'ok', '', ''] },
   { id: 'early', g: 'early', ico: 'sun', name: 'Early Sipper', rule: 'First sip before 9 AM on 5 days this week.', pts: 60, st: 'active', prog: 3, tgt: 5, unit: 'days', ends: '4 days left', trk: ['ok', 'ok', 'ok', '', ''] },
-  { id: 'month', g: 'month', ico: 'cal', name: 'Steady Month', rule: 'Meet your goal on 20 of 30 days.', pts: 250, st: 'active', prog: 14, tgt: 20, unit: 'days', ends: '17 days left' },
+  { id: 'month', g: 'month', ico: 'cal', name: 'Steady Month', rule: 'Meet your goal on 20 of 30 days.', pts: 250, st: 'active', prog: 14, tgt: 20, unit: 'days', ends: '12 days left' },
   { id: 'pace4', g: 'pace', ico: 'clock', name: 'On Pace at 4', rule: 'Be on pace at 4 PM on 10 days.', pts: 120, st: 'avail', prog: 0, tgt: 10, unit: 'days', ends: '30 days to finish' },
   { id: 'two', g: 'two', ico: 'two', name: 'Two Bottles, One Goal', rule: 'Log from 2 different bottles on 5 days.', pts: 80, st: 'avail', prog: 0, tgt: 5, unit: 'days', ends: '14 days to finish' },
   { id: 'summer', g: 'summer', ico: 'sun', name: 'Summer Heat', rule: 'Meet your goal on 10 hot days, April to June.', pts: 200, st: 'avail', soon: 'Opens 1 April', hot: true, prog: 0, tgt: 10, unit: 'hot days' },
@@ -3027,12 +3059,48 @@ def('chal', { g: 'Phase 2 · Challenges & rewards', t: 'Challenges', r: () => {
     <p class="cx-foot">${ic('drop', 13)} Challenges reward steady days, never drinking more than your goal.</p>
   </div>`; },
   notes: ['Simplified: Points and Badges as two small tiles, then the tabs. Every active challenge uses the same card: what it is, how many days are left in plain words, a box per day and the reward.', 'The challenge closest to finishing is marked "Almost there" and listed first.', 'Levels from lifetime points: Sipper, Steady Sipper, Hydro Hero, Hydration Legend (SRS 11.4).', 'All launch challenges reward consistency and pace, never volume above the goal (safety).'], refs: ['CH-01 to CH-05', 'SRS 11.4'] });
+/* calendar view for a challenge: builds dated days for the challenge window */
+function cgDays(c) {
+  const T = new Date(HS_BASE), add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const mW = /of (\d+) days/.exec(c.rule), mF = /(\d+) days to finish/.exec(c.ends || ''), mL = /(\d+) days? left/.exec(c.ends || '');
+  let st = [], start;
+  if (c.st === 'done') {
+    const W = mW ? +mW[1] : /first 7 days/.test(c.rule) ? 7 : c.tgt, miss = W - c.prog, mo = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }, [dd, mm] = c.date.split(' ');
+    const end = new Date(2026, mo[mm], +dd); start = add(end, -(W - 1));
+    const gap = miss > 0 ? W / miss : 0; st = Array.from({ length: W }, (_, i) => 'ok'); for (let k = 0; k < miss; k++) st[Math.min(W - 1, Math.floor(k * gap + gap / 2))] = 'no';
+  } else if (c.st === 'avail') {
+    const W = mF ? +mF[1] : mW ? +mW[1] : c.tgt; start = T; st = Array.from({ length: W }, (_, i) => i ? 'in' : 'td st');
+  } else if (c.trk) {
+    const W = /this week/.test(c.rule) ? Math.max(7, c.trk.length) : c.trk.length, past = c.trk.findIndex(x => !x); start = add(T, -past);
+    st = Array.from({ length: W }, (_, i) => i < past ? c.trk[i] : i === past ? 'td' : 'in');
+  } else {
+    const W = mW ? +mW[1] : 30, left = mL ? +mL[1] : 1, past = W - left, miss = past - c.prog, gap = miss > 0 ? past / miss : 0; start = add(T, -past);
+    st = Array.from({ length: W }, (_, i) => i < past ? 'ok' : i === past ? 'td' : 'in'); for (let k = 0; k < miss; k++) st[Math.min(past - 1, Math.floor(k * gap + gap / 2))] = 'no';
+  }
+  return st.map((x, i) => ({ d: add(start, i), s: x }));
+}
+function cgCal(c) {
+  if (c.soon) return `<div class="ccal-soon">${ic('clock', 18)}<span>${c.soon}. Your calendar appears here once it starts.</span></div>`;
+  const days = cgDays(c), key = d => d.getFullYear() * 12 + d.getMonth(), map = {}; days.forEach(x => map[x.d.toDateString()] = x.s);
+  const k0 = key(days[0].d), k1 = key(days[days.length - 1].d), anchor = days.find(x => x.s.startsWith('td')) || days[days.length - 1];
+  if (S.cg.cmFor !== c.id) { S.cg.cmFor = c.id; S.cg.cm = key(anchor.d); }
+  const cm = Math.max(k0, Math.min(k1, S.cg.cm)), y = Math.floor(cm / 12), m = cm % 12, first = new Date(y, m, 1), nd = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const n = t => days.filter(x => x.s === t).length, ok = n('ok'), no = n('no'), need = Math.max(0, c.tgt - c.prog);
+  const cells = Array.from({ length: lead }, () => '<span></span>').join('') + Array.from({ length: nd }, (_, i) => { const s = map[new Date(y, m, i + 1).toDateString()]; return `<span class="c ${s || ''}">${i + 1}</span>`; }).join('');
+  const nav = (dir, dis) => `<button ${dis ? 'disabled' : ''} onclick="S.cg.cm=${cm + dir};rerender()" aria-label="${dir < 0 ? 'Previous' : 'Next'} month">${ic('back', 15).replace('<svg', dir > 0 ? '<svg style="transform:rotate(180deg)"' : '<svg')}</button>`;
+  return `<div class="ccal">
+    <div class="ccal-st"><div style="--b:#E6F7FC;--c:#0A8FBF"><b>${ok}</b><span>Goal met</span></div><div style="--b:#FDF0F0;--c:#C2353A"><b>${no}</b><span>Missed</span></div><div style="--b:rgba(11,37,64,.05);--c:var(--ink)"><b>${c.st === 'done' ? ic('check', 18, 3) : need}</b><span>${c.st === 'done' ? 'Completed' : 'Still needed'}</span></div></div>
+    <div class="ccal-hd">${nav(-1, cm <= k0)}<b>${first.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</b>${nav(1, cm >= k1)}</div>
+    <div class="ccal-g">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span class="wd">${x}</span>`).join('')}${cells}</div>
+    <div class="ccal-lg"><span><i style="background:#0A9CC7"></i>Goal met</span><span><i style="background:#F4F6F8;box-shadow:inset 0 0 0 1px #E5484D"></i>Missed</span>${days.some(x => x.s === 'rs') ? '<span><i style="background:repeating-linear-gradient(135deg,#DDE3E8 0 3px,#F5F7F9 3px 6px)"></i>Rest day</span>' : ''}${c.st !== 'done' ? '<span><i style="background:rgba(26,171,216,.15)"></i>To come</span>' : ''}</div>
+  </div>`;
+}
 def('chald', { g: 'Phase 2 · Challenges & rewards', t: 'Challenge detail', r: () => { const c = S.cg.list.find(x => x.id === S.cg.cd), trk = c.trk || Array.from({ length: Math.min(c.tgt, 21) }, (_, i) => i < c.prog ? 'ok' : '');
   return `${topBar('')}
   <div class="scr" style="padding-top:6px">
     <div class="cg-hero" style="background:${CG_GR[c.g]}"><span class="bi">${cgI(c.ico)}</span><h2>${c.name}</h2><p>${c.rule}</p></div>
     <div class="row mt16"><div class="grow"><div class="lbl">${c.st === 'done' ? 'Completed ' + c.date : c.st === 'active' ? 'Your progress' : c.soon || 'Not joined yet'}</div><div class="h2 mt4">${c.prog} of ${c.tgt} ${c.unit}</div></div><span class="pill" style="background:#EDE9FE;color:#5B21B6;height:30px;font-size:14px">+${c.pts} pts</span></div>
-    <div class="cg-trk">${(() => { let k = 0; return trk.map(x => { if (x !== 'rs') k++; return `<span class="${x}">${x === 'ok' ? ic('check', 13, 3) : x === 'rs' ? '' : 'Day ' + k}</span>`; }).join(''); })()}</div>
+    ${cgCal(c)}
     ${c.trk && c.trk.includes('rs') ? '<p class="xs mt8">Striped days were rest days (weekend reminders off). They don\'t break the streak.</p>' : ''}
     <div class="card mt16"><div class="h3" style="font-size:15px">How it counts</div><ul class="cg-rules">
       <li>Only days you meet your goal count. Drinking more than your goal never adds anything.</li>
@@ -3267,7 +3335,7 @@ function shCard(tpl = S.sh.tpl, fmt = S.sh.fmt) { const d = shData(), t = d.cert
     ${d.art || ''}
     <div class="sx-body">${d.fact ? '' : `<span class="sx-tag">${d.tag}</span>`}<div class="sx-big ${d.big.length > 22 ? 'lng' : ''}">${d.big}${d.unit ? `<small>${d.unit}</small>` : ''}</div><div class="sx-rare">${d.rare}</div></div>
     ${shFoot()}</div>`; }
-const shFoot = () => S.sh.invite || S.sh.brand ? `<div class="sx-ft">${S.sh.invite ? '<span class="sx-inv">Join me · <b>RAHUL-7K2</b></span>' : '<span></span>'}${S.sh.brand ? `<span class="sx-app">${ic('drop', 11, 2.6)} Hydration Care</span>` : ''}</div>` : '';
+const shFoot = () => `<div class="sx-ft">${S.sh.invite ? '<span class="sx-inv">Join me · <b>RAHUL-7K2</b></span>' : '<span></span>'}<span class="sx-app">${ic('drop', 11, 2.6)} Hydration Care</span></div>`;
 def('share', { g: 'Phase 2 · Learn & share', t: 'Share card', r: () => { const cert = shData().cert;
   const K = [['badge', 'Badge', 'medal'], ['streak', 'Streak', 'fire'], ['chal', 'Challenge', 'star'], ['month', 'Month', 'cal'], ['fact', 'This card', 'drop']].filter(([k]) => k !== 'fact' || S.sh.id);
   return `${topBar('Share your win')}
@@ -3276,7 +3344,7 @@ def('share', { g: 'Phase 2 · Learn & share', t: 'Share card', r: () => { const 
     <div class="sx-stage"><span class="sx-glow"></span>${shCard()}</div>
     <div class="sx-row">
       <div class="sx-seg"><button class="${S.sh.fmt === 'sq' ? 'on' : ''}" onclick="S.sh.fmt='sq';rerender()"><i class="sq"></i>Post</button><button class="${S.sh.fmt === 'story' ? 'on' : ''}" onclick="S.sh.fmt='story';rerender()"><i class="st"></i>Story</button></div>
-      <div class="sx-opts"><button class="${S.sh.invite ? 'on' : ''}" onclick="S.sh.invite=!S.sh.invite;rerender()">${S.sh.invite ? ic('check', 12, 3) : '+'} Invite code</button>${S.sh.kind === 'month' ? `<button class="${S.sh.litres ? 'on' : ''}" onclick="S.sh.litres=!S.sh.litres;rerender()">${S.sh.litres ? ic('check', 12, 3) : '+'} Litres</button>` : ''}<button class="${S.sh.brand ? 'on' : ''}" onclick="S.sh.brand=!S.sh.brand;rerender()">${S.sh.brand ? ic('check', 12, 3) : '+'} App name</button></div>
+      <div class="sx-opts"><button class="${S.sh.invite ? 'on' : ''}" onclick="S.sh.invite=!S.sh.invite;rerender()">${S.sh.invite ? ic('check', 12, 3) : '+'} Invite code</button>${S.sh.kind === 'month' ? `<button class="${S.sh.litres ? 'on' : ''}" onclick="S.sh.litres=!S.sh.litres;rerender()">${S.sh.litres ? ic('check', 12, 3) : '+'} Litres</button>` : ''}</div>
     </div>
     ${cert ? '<p class="sx-note">🏆 30, 100 and 365-day streaks get this certificate design.</p>' : `<div class="ws-h"><span>Design</span><small>Tap to try</small></div>
     <div class="sx-tp">${SX_T.map(([k, n], i) => `<button class="${S.sh.tpl === i ? 'on' : ''}" onclick="S.sh.tpl=${i};rerender()"><span class="sx-mini"><span class="sx-sc">${shCard(i, 'sq')}</span></span><b>${n}</b></button>`).join('')}</div>`}
@@ -3322,8 +3390,7 @@ function botsInit() {
 }
 function botLeft(m) { const k = S.model; S.model = m; const v = leftMl(); S.model = k; return v; }
 function botStrip() { botsInit();
-  return `<div class="bsw"><div class="bsw-h"><span>My bottles · ${S.bots.length}</span><button onclick="botSheet()">Manage ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
-    <div class="bsw-row">${S.bots.map((b, i) => `<button class="bsw-c ${i === S.botI ? 'on' : ''}" onclick="botSwitch(${i})" aria-pressed="${i === S.botI}"><img src="${BOTTLES[b.model]}" alt=""><span><b>${b.nick}</b><small>${MODELS[b.model][0]} · ${MODELS[b.model][1]}</small></span></button>`).join('')}<button class="bsw-add" onclick="botAdd()" aria-label="Add a bottle">${ic('plus', 20)}</button></div></div>`; }
+  return `<div class="bsw"><div class="bsw-h"><span>${S.bots.length} bottles</span><button onclick="botSheet()">My bottles ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div></div>`; }
 function botSwitch(i, quiet) { botsInit(); if (i === S.botI) return;
   const b = S.bots[i]; S.botI = i; S.model = b.model; S.sip = b.sip; if (typeof sync === 'function') sync(); render();
   if (!quiet) toast(`${b.nick} bottle`, 'Now showing this bottle. Your daily goal stays the same.', 'drop'); }
