@@ -1043,7 +1043,7 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .st-del{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px 14px;border-radius:18px;background:#FDECEC;color:#8A1F1F;font-size:12.5px;font-weight:600;text-align:left}
 .st-del button{margin-left:auto;height:32px;padding:0 12px;border-radius:99px;background:#fff;color:#B42318;font-size:12.5px;font-weight:800;white-space:nowrap}
 .st-avh + .grow{min-width:0}.st-avh + .grow .sm{white-space:nowrap;font-size:12.5px}
-.st-avh ~ .rm-bell{width:36px;height:36px;border-radius:12px;margin-right:6px}
+.st-avh ~ .rm-bell{width:36px;height:36px;border-radius:12px;margin:0 0 0 8px;order:3;align-self:flex-start}
 .st-avh{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#22C4EE,#0A7FAE);box-shadow:0 0 0 2px #fff,0 6px 14px -8px rgba(10,127,174,.9);margin-right:9px}
 .st-card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px;text-align:left}
 .st-card + .st-card{margin-top:12px}
@@ -1644,6 +1644,45 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .lb-res .md.g{background:radial-gradient(circle at 35% 30%,#FFF0B8,#E0A923);color:#5A3E00}
 .lb-res h2{font-size:24px;font-weight:800;color:var(--ink);margin-top:14px}
 .lb-res p{font-size:13.5px;color:var(--ink-2);margin-top:4px}
+/* ===== Phase 2 · Bottom tab bar ===== */
+#tabbar{position:absolute;left:0;right:0;bottom:0;z-index:30;display:none;padding:8px 12px 24px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -1px 0 rgba(11,37,64,.08),0 -12px 30px -18px rgba(11,37,64,.35)}
+#tabbar.on{display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:end}
+#tabbar.android{background:#F2F7FA;backdrop-filter:none;-webkit-backdrop-filter:none}
+.tb-i{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 0;background:none;color:#7A8CA0;font-size:10.5px;font-weight:700}
+.tb-i .ic{position:relative;display:grid;place-items:center;width:52px;height:30px;border-radius:99px;transition:.2s}
+.tb-i svg{width:22px;height:22px}
+.tb-i.on{color:#0A86B3}
+#tabbar.ios .tb-i.on .ic{transform:translateY(-1px)}
+#tabbar.android .tb-i.on .ic{background:#CDEBF6}
+.tb-i .dot{position:absolute;top:2px;right:12px;width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 2px #fff}
+.tb-log{position:relative;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-30px;background:none;color:#0A86B3;font-size:10.5px;font-weight:800}
+.tb-log .b{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#22C4EE,#0A7FAE);box-shadow:0 0 0 5px #fff,0 14px 24px -10px rgba(10,127,174,.9);transition:.2s}
+#tabbar.android .tb-log .b{border-radius:22px;box-shadow:0 0 0 5px #F2F7FA,0 14px 24px -10px rgba(10,127,174,.9)}
+.tb-log .b svg{width:28px;height:28px}
+.tb-log.ok .b{background:linear-gradient(160deg,#2BD47A,#12A150)}
+.tb-log.pulse .b{animation:tbPulse 1.6s ease-in-out infinite}
+@keyframes tbPulse{0%,100%{box-shadow:0 0 0 5px #fff,0 0 0 5px rgba(34,196,238,.5),0 14px 24px -10px rgba(10,127,174,.9)}50%{box-shadow:0 0 0 5px #fff,0 0 0 14px rgba(34,196,238,0),0 14px 24px -10px rgba(10,127,174,.9)}}
+#view.has-tb .hdock,#view.has-tb .hf-dock{display:none}
+#view.has-tb .scr{padding-bottom:120px}
+.tb-sub{display:flex;gap:4px;margin:2px 20px 4px;padding:4px;border-radius:16px;background:rgba(11,37,64,.06)}
+.tb-sub button{flex:1;height:34px;border-radius:12px;background:none;font-size:12.5px;font-weight:800;color:var(--ink-3);position:relative}
+.tb-sub button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,37,64,.14)}
+.tb-sub button i{position:absolute;top:6px;right:8px;width:6px;height:6px;border-radius:50%;background:#E5484D}
+.tb-lg h3{font-size:20px;font-weight:800;color:var(--ink)}
+.tb-tap{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#0A9CC7,#0A7FAE);color:#fff;text-align:left;box-shadow:0 14px 26px -16px rgba(10,143,191,.9)}
+.tb-tap .ti{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.18)}
+.tb-tap b{display:block;font-size:16px;font-weight:800}.tb-tap small{font-size:12.5px;opacity:.85;font-weight:600}
+.tb-or{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tb-or::before,.tb-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.tb-qs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tb-qs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;background:#F2F6F9;font-size:13px;font-weight:800;color:var(--ink)}
+.tb-qs button small{font-size:10.5px;font-weight:600;color:var(--ink-3)}
+.tb-qs button.p{background:#E0F4FA;box-shadow:inset 0 0 0 1.5px #0A9CC7}
+.tb-ch{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#FFF1EA,#fff);box-shadow:var(--shadow);text-align:left;font-size:13px;font-weight:700;color:var(--ink-2)}
+.tb-ch .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#F97316,#DC2626);color:#fff}.tb-ch .ti svg{width:15px;height:15px}
+.tb-ch b{color:var(--ink)}
+.tb-ch .br{flex:none;width:48px;height:5px;border-radius:99px;background:rgba(11,37,64,.1);overflow:hidden}.tb-ch .br i{display:block;height:100%;background:#F97316}
+.tb-ch em{margin-left:auto;font-style:normal;color:var(--accent);font-weight:800}
 .cg-trk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
 .cg-trk span{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(11,37,64,.05);color:var(--ink-3)}
 .cg-trk span.ok{background:#12A150;color:#fff}.cg-trk span.no{background:#FDECEC;color:#B42318}.cg-trk span.rs{background:repeating-linear-gradient(135deg,#E6EAEE 0 5px,#F2F4F6 5px 10px)}
@@ -2475,6 +2514,7 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
       <div id="area">
         <div class="statusbar" id="sbar"><span>9:41</span><span class="isl"></span><span class="sb-r"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.5" fill="currentColor"/></svg></span></div>
         <div id="view"></div>
+        <div id="tabbar"></div>
         <div id="layer"></div>
         <div class="homebar" id="hbar"></div>
       </div>
@@ -5269,6 +5309,46 @@ SC.home4.r = () => { const h = _fmH4(); if (!S.fam.has || !S.fam.m.length) retur
 const _fmWs = SC.wsum.r;
 SC.wsum.r = () => { const h = _fmWs(); if (S.nu) return h; return h.replace(`<button class="btn g" onclick="S.hv={tab:'week',d:0,w:1,m:0};go('hist')">See full history</button>`, `<button class="btn g" onclick="S.hv={tab:'week',d:0,w:1,m:0};go('hist')">See full history</button><button class="btn g" style="margin-top:-6px" onclick="go(S.lb.on?'lbres':'lbjoin')">See how friends did</button>`); };
 
+/* ===================== PHASE 2: BOTTOM TAB BAR =====================
+   Layout A: Home · History · (Log) · Challenges · Learn. Me via the avatar, inbox via the bell, Family via the Home strip and Me.
+   Shown only on the main screens; detail screens keep their back arrow. Challenges holds four top tabs:
+   Challenges · Badges · Points · Friends. Dots: Challenges (something finished today), History (weekly summary ready), Learn (today's card unread). */
+S.tb = { ch: 'chal', flash: 0, chSeen: false, wsSeen: false };
+const TB_SV = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  hist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg>',
+  chal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8M9 17h6v4H9z"/></svg>',
+  learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M9 8h7M9 12h5"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg>' };
+const TB_ROOT = { home4: 'home', homefree: 'home', hist: 'hist', chal: 'chal', badges: 'chal', wallet: 'chal', lb: 'chal', learn: 'learn' };
+const TB_SUB = [['chal', 'Challenges'], ['badges', 'Badges'], ['wallet', 'Points'], ['lb', 'Friends']];
+function tbGo(t) { const id = t === 'home' ? 'home4' : t === 'chal' ? (S.tb.ch || 'chal') : t;
+  if (TB_ROOT[S.cur] === t && S.cur === id) { $('#view').scrollTo({ top: 0, behavior: 'smooth' }); return; } jump(id); }
+function tbDots() { return { chal: !S.tb.chSeen && (S.cg.list.some(c => c.date === 'Today') || S.bd.list.some(b => b.date === 'Today')), hist: S.ws.ready && !S.tb.wsSeen, learn: !S.ln.read[lnToday()] }; }
+function tbRender() { const bar = $('#tabbar'), v = $('#view'), t = TB_ROOT[S.cur]; if (!bar) return;
+  if (!t) { bar.className = ''; bar.innerHTML = ''; v.classList.remove('has-tb'); return; }
+  if (t === 'chal') { S.tb.ch = S.cur; S.tb.chSeen = true; } if (S.cur === 'wsum' || (t === 'hist' && S.ws.ready)) S.tb.wsSeen = true;
+  v.classList.add('has-tb'); bar.className = 'on ' + S.platform;
+  const D = tbDots(), it = (k, l) => `<button class="tb-i ${t === k ? 'on' : ''}" onclick="tbGo('${k}')" aria-label="${l}"><span class="ic">${TB_SV[k]}${D[k] && t !== k ? '<i class="dot"></i>' : ''}</span>${l}</button>`;
+  const ok = Date.now() - S.tb.flash < 1600, pulse = nuD1() && !logged();
+  bar.innerHTML = it('home', 'Home') + it('hist', 'History') + `<button class="tb-log ${ok ? 'ok' : ''} ${pulse ? 'pulse' : ''}" onclick="tbLog()" aria-label="Log water"><span class="b">${ok ? ic('check', 26, 3) : S.fu ? ic('plus', 28, 2.8) : TB_SV.drop}</span>${ok ? '+' + S.tb.ml + ' ml' : S.fu ? 'Add' : 'Log'}</button>` + it('chal', 'Challenges') + it('learn', 'Learn');
+  /* main screens: no back arrow; Challenges gets its four top tabs */
+  const b = v.querySelector('.top .ib'); if (b) b.outerHTML = '<span class="ib"></span>';
+  if (t === 'chal') { const top = v.querySelector('.top'); if (top) { const tt = top.querySelector('.t'); if (tt) tt.textContent = 'Challenges';
+    top.insertAdjacentHTML('afterend', `<div class="tb-sub">${TB_SUB.map(([id, l]) => `<button class="${S.cur === id ? 'on' : ''}" onclick="S.tb.ch='${id}';jump('${id}')">${l}</button>`).join('')}</div>`); } }
+}
+function tbLog() { const q = S.fu ? [[150, 'Cup'], [250, 'Glass'], [500, 'Bottle']] : [[S.sip, '1 sip'], [150, 'Cup'], [250, 'Glass']];
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet tb-lg"><div class="grab"></div><h3>${S.fu ? 'Add water' : 'Log water'}</h3><p class="sm mt4">${logged().toLocaleString('en-IN')} of ${GOAL.toLocaleString('en-IN')} ml today</p>
+    ${S.fu ? '' : `<button class="tb-tap" onclick="tbTap()"><span class="ti">${ic('nfc', 26)}</span><span><b>Tap your bottle</b><small>Hold your phone to the ${S.bots ? S.bots[S.botI].nick : ''} bottle</small></span></button><div class="tb-or">or add manually</div>`}
+    <div class="tb-qs" ${S.fu ? 'style="margin-top:14px"' : ''}>${q.map(([ml, l], i) => `<button class="${i === 0 ? 'p' : ''}" onclick="tbAdd(${ml})">${ml} ml<small>${l}</small></button>`).join('')}<button onclick="closeLayer();sipSheet('add')">Other<small>any amount</small></button></div></div>`; }
+function tbAdd(ml) { closeLayer(); const n = S.logs.length; addManual(ml); if (S.logs.length > n) { S.tb.flash = Date.now(); S.tb.ml = ml; tbRender(); setTimeout(() => { if (TB_ROOT[S.cur]) tbRender(); }, 1650); if (S.cur === 'home4' || S.cur === 'homefree') { const pw = $('#planwrap'); if (pw) pw.innerHTML = planCard(); } } }
+function tbTap() { closeLayer(); const go = () => { const n = S.logs.length; tapLog('open'); setTimeout(() => { if (S.logs.length > n) { S.tb.flash = Date.now(); S.tb.ml = S.sip; tbRender(); setTimeout(() => { if (TB_ROOT[S.cur]) tbRender(); }, 1650); } }, 900); };
+  if (S.cur !== 'home4') { jump('home4'); setTimeout(go, 350); } else go(); }
+/* Home: active challenge line */
+const _tbH4 = SC.home4.r;
+SC.home4.r = () => { const h = _tbH4(); if (S.fu && !S.paid) return h; const c = S.cg.list.filter(x => x.st === 'active').sort((a, b) => (a.tgt - a.prog) - (b.tgt - b.prog))[0]; if (!c) return h;
+  const left = c.tgt - c.prog; return h.replace('<div id="planwrap">', `<button class="tb-ch" onclick="S.cg.cd='${c.id}';go('chald')"><span class="ti">${cgI(c.ico)}</span><span><b>${c.name}</b> · ${c.prog} of ${c.tgt}</span><span class="br"><i style="width:${c.prog / c.tgt * 100}%"></i></span><em>${left ? left + ' to go' : 'Done'} ›</em></button><div id="planwrap">`); };
+
 const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
   ['Phase 2 · History', ['hist', 'wsum']],
@@ -5661,7 +5741,7 @@ function render() {
   $('#sbar').classList.toggle('dark', !!sc.dark); $('#hbar').classList.toggle('light', !!sc.dark);
   if (S.bottle !== 'new' && (S.cur === 'found' || S.cur === 'web')) document.querySelectorAll('#view .sm, #view .pill').forEach(e => { if (e.textContent.trim() === 'Not claimed yet') e.textContent = 'Checking who has it after you sign in'; else if (e.textContent.includes('· not claimed yet')) e.lastChild.textContent = e.lastChild.textContent.replace(' · not claimed yet', ''); });
   sc.after && sc.after();
-  renderNav(); renderNotes(); sync();
+  renderNav(); renderNotes(); sync(); if (typeof tbRender === 'function') tbRender();
 }
 function renderNav() {
   const g = {}, seen = new Set(); FLOW.forEach(([k, ids]) => ids.forEach(id => { if (SC[id]) { (g[k] = g[k] || []).push(SC[id]); seen.add(id); } }));
