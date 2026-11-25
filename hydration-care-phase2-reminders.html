@@ -1275,6 +1275,103 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .fu-gb img{height:150px;filter:drop-shadow(0 14px 18px rgba(11,37,64,.3))}
 .fu-gb h2{font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin-top:10px}
 .fu-gb p{font-size:13.5px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+/* ===== Phase 2 · Widgets ===== */
+#view .pg:has(> .os){height:100%}
+.os{position:relative;min-height:100%;padding:62px 18px 120px;background:linear-gradient(165deg,#BFE6F5 0%,#D9EEF7 38%,#F6E3D6 100%);overflow:hidden}
+.os::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-140px;top:280px;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 65%)}
+.os-g{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;align-items:start}
+.os-app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#1B2B3A}
+.os-app i{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;color:#fff;box-shadow:0 6px 14px -8px rgba(11,37,64,.45)}
+.os.android .os-app i{border-radius:50%}
+.os.android{background:linear-gradient(170deg,#D4ECE4 0%,#E3EEF3 45%,#F2E6DA 100%)}
+.wg.android .hd{color:#0A6E94}
+.wg.android .rg svg circle:first-child{stroke:rgba(10,110,148,.14)}
+.os-app i svg{width:26px;height:26px}
+.os-dock{position:absolute;left:14px;right:14px;bottom:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:12px 8px;border-radius:30px;background:rgba(255,255,255,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.os-dock .os-app span{display:none}
+.os.android .os-dock{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.os-cap{position:relative;text-align:center;font-size:11px;font-weight:700;color:#38506A;margin:4px 0 0}
+.wg{position:relative;border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 24px -14px rgba(11,37,64,.5);padding:12px;color:#0B2540;text-align:left;overflow:hidden}
+.wg.android{border-radius:28px;background:#E6F2F8;backdrop-filter:none;-webkit-backdrop-filter:none}
+.wg.s{grid-column:span 2;aspect-ratio:1}
+.wg.m{grid-column:span 4;height:156px;display:flex;gap:14px;align-items:center}
+.wg .hd{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0A86B3}
+.wg .hd svg{width:12px;height:12px}
+.wg .rg{position:relative;display:grid;place-items:center}
+.wg .rg b{position:absolute;text-align:center;font-size:15px;font-weight:800;line-height:1.05}
+.wg .rg b small{display:block;font-size:9.5px;font-weight:700;color:#5E7488}
+.wg.s .rg{margin:4px auto 0;width:84px;height:84px}
+.wg.m .rg{width:112px;height:112px;flex:none}
+.wg.m .rg b{font-size:19px}
+.wg .pl{width:100%;height:32px;border-radius:99px;background:linear-gradient(180deg,#1DBBE5,#0A8FBF);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 6px 12px -8px rgba(10,143,191,.9)}
+.wg.android .pl{background:#0A7FAE;box-shadow:none}
+.wg.s .pl{position:absolute;left:12px;right:12px;bottom:12px;width:auto}
+.wg .pl.w{background:#FFF1DC;color:#8A4B00;box-shadow:none}
+.wg .pl.g{background:#12A150}
+.wg .st{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:99px;font-size:10.5px;font-weight:800;background:#E3F6EA;color:#0F7A3D}
+.wg .st.b{background:#FFF1DC;color:#9A5B00}.wg .st.a{background:#E3F5FB;color:#075E7E}
+.wg .nx{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.wg .nx small{font-size:11.5px;font-weight:700;color:#5E7488;margin-left:4px;letter-spacing:0}
+.wg .bl{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11.5px;font-weight:700;color:#5E7488}
+.wg .bl i{display:block;width:44px;height:5px;border-radius:99px;background:rgba(11,37,64,.1);overflow:hidden}.wg .bl i em{display:block;height:100%;background:#0A9CC7}
+.wg .bt{display:flex;gap:6px;margin-top:9px}
+.wg .bt .pl{flex:1}
+.wg .bt .ot{width:38px;height:32px;border-radius:99px;background:rgba(10,156,199,.14);color:#0A86B3;display:grid;place-items:center;flex:none}
+.wg .cl{position:absolute;top:10px;right:10px;color:#7A8CA0}.wg .cl svg{width:14px;height:14px}
+.wg.fl{animation:wgFl .7s ease}
+@keyframes wgFl{0%{transform:scale(1)}30%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.wg .ok{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,161,80,.92);color:#fff;font-size:15px;font-weight:800;border-radius:inherit;animation:wgOk 1.3s ease forwards;pointer-events:none}
+@keyframes wgOk{0%{opacity:0}15%,70%{opacity:1}100%{opacity:0}}
+.wg-tag{position:relative;display:inline-flex;align-items:center;gap:5px;margin:0 0 10px;height:24px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.7);font-size:11px;font-weight:800;color:#0B2540}
+.ls{}
+.os.lk{background:linear-gradient(170deg,#0E3557 0%,#1B5E86 45%,#E9A77B 100%);color:#fff;text-align:center}
+.os.lk::before{display:none}
+.lk-d{font-size:16px;font-weight:700;opacity:.9;margin-top:6px}
+.lk-t{font-size:84px;font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:2px}
+.lk-in{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;opacity:.92}
+.lk-in svg{width:15px;height:15px}
+.lk-row{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.lk-c{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;position:relative}
+.lk-c b{position:absolute;font-size:13px;font-weight:800}
+.lk-c.t{width:auto;border-radius:20px;padding:0 14px;text-align:left;display:flex;gap:8px}
+.lk-c.t b{position:static;font-size:13px}.lk-c.t small{display:block;font-size:10.5px;opacity:.8;font-weight:600}
+.lk-n{margin:26px 0 0;padding:12px 14px;border-radius:22px;background:rgba(255,255,255,.88);color:#0B2540;text-align:left}
+.lk-n .a{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#5E7488}
+.lk-n .a i{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;background:#0A9CC7;color:#fff}
+.lk-n .a i svg{width:11px;height:11px}
+.lk-n b{display:block;font-size:14.5px;font-weight:800;margin-top:5px}
+.lk-n .br{height:6px;border-radius:99px;background:rgba(11,37,64,.1);overflow:hidden;margin-top:8px}.lk-n .br i{display:block;height:100%;background:#0A9CC7}
+.lk-n .ac{display:flex;gap:8px;margin-top:10px}.lk-n .ac button{flex:1;height:34px;border-radius:99px;background:#0A7FAE;color:#fff;font-size:12.5px;font-weight:800}.lk-n .ac button+button{background:rgba(11,37,64,.07);color:#0B2540}
+.lk-off{margin-top:26px;padding:14px;border-radius:20px;border:1.5px dashed rgba(255,255,255,.5);font-size:13px;font-weight:700;opacity:.9}
+.lk-off button{margin-top:8px;height:32px;padding:0 14px;border-radius:99px;background:#fff;color:#0B2540;font-size:12.5px;font-weight:800}
+.lk-hint{position:absolute;left:0;right:0;bottom:40px;font-size:12px;font-weight:700;opacity:.75}
+.wt-pg{padding:62px 18px 40px;background:linear-gradient(180deg,#EAF4F9,#F6FAFC);min-height:100%;text-align:center}
+.wt-sec{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:22px 0 10px}
+.wt-w{position:relative;margin:0 auto;width:190px;height:230px;border-radius:52px;background:#111;padding:12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6),inset 0 0 0 3px #2A2A2A}
+.wt-w.r{width:210px;height:210px;border-radius:50%;padding:14px}
+.wt-w::after{content:"";position:absolute;right:-7px;top:62px;width:8px;height:34px;border-radius:4px;background:#2A2A2A}
+.wt-w.r::after{top:88px}
+.wt-s{width:100%;height:100%;border-radius:40px;background:#000;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wt-w.r .wt-s{border-radius:50%}
+.wt-tm{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.wt-dt{font-size:12px;font-weight:700;color:#FF9F43;margin-bottom:6px}
+.wt-cx{display:flex;gap:10px;margin-top:12px}
+.wt-c{width:44px;height:44px;position:relative;display:grid;place-items:center}
+.wt-c b{position:absolute;font-size:10px;font-weight:800}
+.wt-c.o i{position:absolute;width:44px;height:44px;border-radius:50%;background:#1C1C1E}
+.wt-big{width:112px;height:112px;border-radius:50%;background:linear-gradient(180deg,#22C4EE,#0A8FBF);display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;margin-top:8px;box-shadow:0 0 0 6px rgba(34,196,238,.18)}
+.wt-big small{display:block;font-size:10px;font-weight:700;opacity:.85}
+.wt-tt{font-size:12px;font-weight:700;color:#9FB3C4}
+.wt-cap{font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:10px;line-height:1.4}
+.wt-pl{margin-top:8px;height:34px;padding:0 18px;border-radius:99px;background:#0A8FBF;color:#fff;font-size:13px;font-weight:800}
+.wa-pv{border-radius:26px;padding:18px 14px;background:linear-gradient(165deg,#BFE6F5,#F6E3D6);display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}
+.wa-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wa-st div{padding:12px 8px;border-radius:16px;background:#fff;box-shadow:var(--shadow);font-size:12px;font-weight:700;color:var(--ink-2);text-align:center;line-height:1.3}
+.wa-st div i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;background:#E0F4FA;color:#0A8FBF;font-style:normal;font-weight:800;font-size:13px}
+.wg-tip{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#E6F8FC,#fff);box-shadow:var(--shadow);text-align:left}
+.wg-tip b{display:block;font-size:14px;font-weight:800;color:var(--ink)}.wg-tip small{font-size:12px;font-weight:600;color:var(--ink-3)}
+.wg-tip .go{margin-left:auto;height:32px;padding:0 12px;border-radius:99px;background:#0B2540;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.wg-tip .x{color:var(--ink-3)}
 .cg-trk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
 .cg-trk span{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(11,37,64,.05);color:var(--ink-3)}
 .cg-trk span.ok{background:#12A150;color:#fff}.cg-trk span.no{background:#FDECEC;color:#B42318}.cg-trk span.rs{background:repeating-linear-gradient(135deg,#E6EAEE 0 5px,#F2F4F6 5px 10px)}
@@ -2485,7 +2582,7 @@ def('home', { g: 'Flow B · Daily sip', t: 'Home: tap to log', r: () => `
   </div>`,
   after: () => runGlobes(),
   notes: ['The real bottle stands in a live water globe that fills toward today\'s goal. Each sip makes the water rise and slosh, the number counts up and "+210 ml" floats off.', 'App open: Android reads instantly; iPhone shows "Ready to Scan" first (one-step read).', 'Signed in already, so a tap just logs a sip: no mobile number, no OTP.', 'The daily goal can be changed here: tap the goal next to today\'s total. The sheet shows the suggested goal, quick picks and a slider (1,800 to 4,000 ml). The sip size follows the new goal unless the user set their own.', 'Everything is live: the Premium and Warranty badges open their screens, and each logged sip can be removed (with Undo).', 'With no bottle linked, Home shows the placeholder bottle and a tap on any bottle is routed by the server like a first tap.', 'Sip size is the user\'s choice and is kept per bottle: tap the "Per tap" tile. Suggested size = goal ÷ 14 sips. A tap always adds the chosen size.', 'Add by hand lets them pick any amount (a glass, a cup) with the same glass picker.', 'Two sips back to back are logged. A third tap within 45 s of the second shows a live counter until the next sip can be logged. Try it: tap three times.', 'One sip is 50 to 250 ml. Rolling limits: over 500 ml in 10 min is saved without points; over 750 ml in 30 min shows a gentle note; over 1 litre in an hour or 2 litres in 3 hours shows a caution.', 'App closed: use "Tap bottle (app closed)" in the panel.'], refs: ['PRD Flow B', 'NFC-12', 'LOG-02/03 (changed)'] });
-function logList(fresh) { const L = S.logs.filter(l => !l.del).slice().reverse(); return L.length ? L.map((l, i) => `<div class="li ${fresh && i === 0 ? 'new' : ''}"><span class="tile">${ic(l.src === 'manual' ? 'plus' : l.src === 'adjust' ? 'drop' : 'nfc', 18)}</span><div class="grow"><div class="t">${l.ml > 0 && l.src === 'adjust' ? '+' : ''}${l.ml} ml</div><div class="s">${l.t} · ${l.src === 'manual' ? 'Added by hand' : l.src === 'adjust' ? (l.note || 'Corrected at refill') : l.qr ? 'QR scan' : 'Bottle tap'}${l.uns ? ` · <span class="pb-uns">${PB_CLOUD} Not synced yet</span>` : ''}</div></div><button class="ib" style="color:var(--ink-3)" aria-label="Remove this sip" onclick="delSip(${l.id})">${ic('x', 16)}</button></div>`).join('') : `<div class="li"><div class="grow sm">No sips yet. Drink, then tap your bottle.</div></div>`; }
+function logList(fresh) { const L = S.logs.filter(l => !l.del).slice().reverse(); return L.length ? L.map((l, i) => `<div class="li ${fresh && i === 0 ? 'new' : ''}"><span class="tile">${ic(l.src === 'manual' ? 'plus' : l.src === 'adjust' ? 'drop' : 'nfc', 18)}</span><div class="grow"><div class="t">${l.ml > 0 && l.src === 'adjust' ? '+' : ''}${l.ml} ml</div><div class="s">${l.t} · ${l.via === 'widget' ? 'From widget' : l.src === 'manual' ? 'Added by hand' : l.src === 'adjust' ? (l.note || 'Corrected at refill') : l.qr ? 'QR scan' : 'Bottle tap'}${l.uns ? ` · <span class="pb-uns">${PB_CLOUD} Not synced yet</span>` : ''}</div></div><button class="ib" style="color:var(--ink-3)" aria-label="Remove this sip" onclick="delSip(${l.id})">${ic('x', 16)}</button></div>`).join('') : `<div class="li"><div class="grow sm">No sips yet. Drink, then tap your bottle.</div></div>`; }
 
 /* ---------- live water globe ---------- */
 const globe = (size, frac, bh, spot = '') => `<div class="globe" data-level="${frac}" style="--s:${size}px"><canvas class="gb"></canvas>${bottle(S.cur === 'home' && !S.hasBottle ? 'generic' : S.model, bh, false, spot)}<canvas class="gf"></canvas></div>`;
@@ -4095,6 +4192,7 @@ def('me', { g: 'Phase 2 · Settings & profile', t: 'Me', r: () => { botsInit(); 
     <div class="st-grp">
       ${stRow({ i: ic('drop', 18), t: 'My goal', s: `${S.sip} ml a ${S.fu ? 'drink' : 'sip'} · an estimate`, v: GOAL.toLocaleString('en-IN') + ' ml', on: "go('sgoal')" })}
       ${stRow({ i: cgI('moon'), b: '#EEEAFE', c: '#6D28D9', t: 'Day & sleep', s: `Wake ${fmtT(S.wake)} · bed ${fmtT(S.bed)}`, v: `${SLOTS} sips`, on: "go('sday')" })}
+      ${stRow({ i: ic('plus', 18), b: '#E6F8FC', c: '#0A8FBF', t: 'Widgets', s: 'Log a sip from your home screen', v: '', on: "go('wgadd')" })}
       ${stRow({ i: ic('bell', 18), b: '#FFF1DC', c: '#C77700', t: 'Reminders', s: S.rm.perm === 'on' ? `Every ${S.interval} min · quiet at night` : 'Notifications are off', v: S.rm.perm === 'on' ? 'On' : 'Off', on: "go('rsettings')" })}
       ${S.fu ? stRow({ i: ic('nfc', 18), b: '#E3F6EA', c: '#12A150', t: 'Get a Boldstuff bottle', s: 'Log every sip with one tap', v: '', on: "go('sbots')" }) : stRow({ i: ic('nfc', 18), b: '#E3F6EA', c: '#12A150', t: 'My bottles', s: S.bots.map(b => b.nick).join(', '), v: S.bots.length, on: "go('sbots')" })}
     </div>
@@ -4404,7 +4502,8 @@ function pbChips() { const P = S.pb, out = [];
   return out.join(''); }
 /* home: status chips, and a QR button for phones without NFC */
 const _pbHome = SC.home4.r;
-SC.home4.r = () => { let h = _pbHome(); const c = pbChips(); if (c) h = h.replace('<div class="lvhero mt12" id="ringw">', c + '<div class="lvhero mt12" id="ringw">');
+SC.home4.r = () => { let h = _pbHome(); const c = pbChips();
+  if (S.nu && S.nu.day >= 3 && !S.wg.tipX) h = h.replace('<div id="lvcard">', `<div class="wg-tip"><span class="tile">${ic('plus', 18)}</span><div class="grow"><b>Log from your home screen</b><small>Add the widget: one tap, no app.</small></div><button class="go" onclick="S.wg.tipX=true;go('wgadd')">Show me</button><button class="x" onclick="S.wg.tipX=true;rerender()" aria-label="Dismiss">${ic('x', 16)}</button></div><div id="lvcard">`); if (c) h = h.replace('<div class="lvhero mt12" id="ringw">', c + '<div class="lvhero mt12" id="ringw">');
   if (S.pb.noNfc) h = h.replace(`<button class="btn p" onclick="tapLog('open')">${ic('nfc')} Tap to log</button>`, `<button class="btn p" onclick="pbQR()">${ic('qr')} Scan bottle QR</button>`);
   if (S.pb.noNfc && !S.pb.seen.nonfc) { S.pb.seen.nonfc = 1; setTimeout(pbNoNfcInfo, 350); }
   return h; };
@@ -4543,11 +4642,94 @@ const ST_FAQ_FU = [
 const _fuHelp = SC.shelp.r;
 SC.shelp.r = () => { if (!S.fu) return _fuHelp(); const k = ST_FAQ.slice(); ST_FAQ.splice(0, ST_FAQ.length, ...ST_FAQ_FU); try { return _fuHelp().replace(/<div class="st-grp mt16">[\s\S]*?Warranty[\s\S]*?<\/button>\s*<\/div>/, ''); } finally { ST_FAQ.splice(0, ST_FAQ.length, ...k); } };
 
+/* ===================== PHASE 2: WIDGETS & QUICK LOGGING =====================
+   Home-screen widgets (small, medium), lock screen (iPhone widgets; Android optional pinned progress),
+   smartwatch (one simple screen), and "Add a widget" in the app. Same data and rules as the app:
+   45-second rule, offline saves, Day 1, goal done. Free user: +250 ml, no bottle level. */
+S.wg = { pin: false, lvl: true, flash: 0, wait: 0, tipX: false };
+const WG_APPS = [['Phone', '#34C759', 'phone'], ['Messages', '#30B0C7', 'bell'], ['Camera', '#5E6B78', 'eyeoff'], ['Clock', '#1C1C1E', 'clock'], ['Maps', '#E0803A', 'pin'], ['Mail', '#2F7CF6', 'user'], ['Files', '#8E6CEF', 'download'], ['Settings', '#7A8699', 'edit']];
+const wgApp = ([n, c, k], lbl = true) => `<span class="os-app"><i style="background:${c}">${ic(k, 26)}</i>${lbl ? `<span>${n}</span>` : ''}</span>`;
+function wgRing(sz, sw, pct, col = '#0A9CC7', bg = 'rgba(11,37,64,.1)') { const r = (sz - sw) / 2, c = 2 * Math.PI * r;
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}"><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="${bg}" stroke-width="${sw}"/><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(1, pct))}" transform="rotate(-90 ${sz / 2} ${sz / 2})"/></svg>`; }
+function wgState() { const done = logged() >= GOAL, p = rmPace();
+  const st = done ? ['', 'Goal done ✓'] : nuD1() ? ['a', 'Day 1'] : p.diff <= -p.unit ? ['b', 'A little behind'] : p.diff >= p.unit ? ['a', 'Ahead'] : ['', 'On pace'];
+  const [nb] = rmNext(); return { done, st, next: done ? 'All done' : nuD1() && !logged() ? 'First sip?' : nb, pct: logged() / GOAL }; }
+const wgBtn = (cls = '') => { const w = S.wg.wait > Date.now(), d = logged() >= GOAL;
+  return `<button class="pl ${w ? 'w' : d ? 'g' : ''} ${cls}" onclick="event.stopPropagation();wgLog()">${w ? 'Easy, wait a moment' : `${ic('plus', 14, 3)} ${S.fu ? S.sip + ' ml' : '1 sip'}`}</button>`; };
+const wgCloud = () => S.pb && S.pb.off ? `<span class="cl" title="Saved on this phone">${PB_CLOUD}</span>` : '';
+function wgSmall() { const W = wgState(), fl = Date.now() - S.wg.flash < 1400;
+  return `<div class="wg s ${S.platform} ${fl ? 'fl' : ''}" onclick="jump('home4')">${wgCloud()}<div class="hd">${ic('drop', 12)} Hydration</div>
+    <div class="rg">${wgRing(84, 9, W.pct, W.done ? '#12A150' : '#0A9CC7')}<b>${logged().toLocaleString('en-IN')}<small>of ${(GOAL / 1000).toFixed(2).replace(/0$/, '')} L</small></b></div>
+    ${wgBtn()}${fl ? `<span class="ok">${ic('check', 16, 3)} Logged</span>` : ''}</div>`; }
+function wgMed() { const W = wgState(), fl = Date.now() - S.wg.flash < 1400, lv = !S.fu && S.hasBottle && S.wg.lvl, cap = lv ? capMl() : 1, L = lv ? leftMl() : 0;
+  return `<div class="wg m ${S.platform} ${fl ? 'fl' : ''}" onclick="jump('home4')">${wgCloud()}<div class="rg">${wgRing(112, 11, W.pct, W.done ? '#12A150' : '#0A9CC7')}<b>${Math.round(Math.min(1, W.pct) * 100)}%<small>${logged().toLocaleString('en-IN')} ml</small></b></div>
+    <div class="grow" style="min-width:0"><span class="st ${W.st[0]}">${W.st[1]}</span><div class="nx">${W.next}${!W.done && !(nuD1() && !logged()) && /\d/.test(W.next) ? '<small>next sip</small>' : ''}</div>
+      ${lv ? `<div class="bl">${S.bots ? S.bots[S.botI].nick : 'Bottle'} · ${(L / 1000).toFixed(2)} L left <i><em style="width:${L / cap * 100}%"></em></i></div>` : `<div class="bl">${Math.max(0, GOAL - logged()).toLocaleString('en-IN')} ml to go</div>`}
+      <div class="bt">${wgBtn()}<button class="ot" onclick="event.stopPropagation();jump('home4');setTimeout(()=>sipSheet('add'),300)" aria-label="Other amount">${ic('edit', 14)}</button></div></div>
+    ${fl ? `<span class="ok">${ic('check', 16, 3)} Logged ${S.sip} ml</span>` : ''}</div>`; }
+function wgLog() { const wait = sipWait(); if (wait) { S.wg.wait = Date.now() + Math.min(wait, 4000); buzz(); rerender(); setTimeout(() => { if (['wgh', 'wgw'].includes(S.cur)) rerender(); }, Math.min(wait, 4000) + 50); return; }
+  S.lastTap = Date.now(); addSip('manual', S.sip); const e = S.logs[S.logs.length - 1]; if (e) e.via = 'widget';
+  $('#layer').querySelectorAll('.toast,.floater,.ripple').forEach(t => t.remove()); S.wg.flash = Date.now(); rerender(); setTimeout(() => { if (['wgh', 'wgw', 'wgl'].includes(S.cur)) rerender(); }, 1450); }
+def('wgh', { g: 'Phase 2 · Widgets', t: 'Home-screen widgets', r: () => `<div class="os ${S.platform}">
+    <span class="wg-tag">${S.platform === 'ios' ? 'iPhone' : 'Android'} home screen</span>
+    <div class="os-g">${wgSmall()}${WG_APPS.slice(0, 4).map(a => wgApp(a)).join('')}</div>
+    <p class="os-cap">Small · 2×2</p>
+    <div class="os-g" style="margin-top:14px">${wgMed()}</div>
+    <p class="os-cap">Medium · 4×2</p>
+    <div class="os-g" style="margin-top:14px">${WG_APPS.slice(4).map(a => wgApp(a)).join('')}</div>
+    <div class="os-dock">${[WG_APPS[0], WG_APPS[1], ['Browser', '#2F7CF6', 'qr'], WG_APPS[2]].map(a => wgApp(a, false)).join('')}</div>
+  </div>`,
+  notes: ['Our widgets on the phone\'s own home screen. Small: today\'s ring and +1 sip. Medium: ring, pace, next sip time, bottle level and +1 sip / other amount.', '+1 sip logs without opening the app (interactive widgets: iOS 17+, Android). The widget flashes "Logged". Tapping anywhere else opens Home.', 'Same rules as the app: the 3rd quick tap within 45 seconds is not logged ("Easy, wait a moment"); offline logs show a cloud; Day 1 says "First sip?"; goal done turns green. Free user: +250 ml, no bottle level.', 'Widgets refresh every 15 minutes and straight after any log. The next sip time is worked out ahead.'], refs: ['WID-01', 'WID-02'] });
+def('wgl', { g: 'Phase 2 · Widgets', t: 'Lock screen', r: () => { const W = wgState(), now = nowMin(), hh = Math.floor(now / 60) % 12 || 12, mm = String(now % 60).padStart(2, '0');
+  const date = '<div class="lk-d">Wednesday, 25 November</div>';
+  if (S.platform === 'ios') return `<div class="os lk">${date}
+    <div class="lk-in">${ic('drop', 15)} ${W.done ? 'Goal done today' : `${W.next === 'First sip?' ? 'First sip today?' : 'Next sip ' + W.next} · ${logged().toLocaleString('en-IN')} ml`}</div>
+    <div class="lk-t">${hh}:${mm}</div>
+    <div class="lk-row"><span class="lk-c">${wgRing(58, 6, W.pct, '#fff', 'rgba(255,255,255,.25)')}<b>${Math.round(Math.min(1, W.pct) * 100)}%</b></span><span class="lk-c t">${wgRing(36, 5, W.pct, '#fff', 'rgba(255,255,255,.25)')}<span><b>${(logged() / 1000).toFixed(2)} L</b><small>of ${(GOAL / 1000).toFixed(2).replace(/0$/, '')} L</small></span></span></div>
+    <div class="lk-hint">Lock-screen widgets can't have buttons. Tap to open the app.</div></div>`;
+  return `<div class="os lk"><div class="lk-t" style="margin-top:20px">${hh}:${mm}</div>${date}
+    ${S.wg.pin ? `<div class="lk-n"><div class="a"><i>${ic('drop', 11)}</i>Hydration Care · today's progress</div><b>${logged().toLocaleString('en-IN')} of ${GOAL.toLocaleString('en-IN')} ml · ${W.done ? 'goal done' : 'next sip ' + W.next}</b><div class="br"><i style="width:${Math.min(100, W.pct * 100)}%"></i></div>
+      <div class="ac"><button onclick="wgLog()">${S.wg.wait > Date.now() ? 'Wait a moment' : (S.fu ? '+' + S.sip + ' ml' : '+1 sip · ' + S.sip + ' ml')}</button><button onclick="jump('home4')">Open</button></div></div>`
+    : `<div class="lk-off">Most Android phones don't allow lock-screen widgets.<br>Show today's progress as a pinned notification instead?<br><button onclick="S.wg.pin=true;rerender();toast('Pinned progress on','Stays on your lock screen, updates after each sip','drop')">Turn on</button></div>`}
+    <div class="lk-hint">${S.wg.pin ? 'Quiet, no sound. Turn it off in Me › Widgets.' : 'Off by default.'}</div></div>`; },
+  notes: ['iPhone: a ring widget and an inline line above the clock. Lock-screen widgets can\'t have buttons, so a tap opens the app.', 'Android: most phones have no lock-screen widgets, so we offer an optional pinned "today\'s progress" notification with +1 sip. Off by default, silent, updates after each sip.'], refs: ['WID-03'] });
+def('wgw', { g: 'Phase 2 · Widgets', t: 'Smartwatch', r: () => { const W = wgState(), now = nowMin(), hh = Math.floor(now / 60) % 12 || 12, mm = String(now % 60).padStart(2, '0'), fl = Date.now() - S.wg.flash < 1400;
+  return `<div class="wt-pg">
+    <div class="wt-sec" style="margin-top:0">Apple Watch · watch face</div>
+    <div class="wt-w"><div class="wt-s"><div class="wt-dt">WED 25</div><div class="wt-tm">${hh}:${mm}</div><div class="wt-cx"><span class="wt-c o"><i></i>${wgRing(44, 5, W.pct, '#22C4EE', '#253540')}<b>${Math.round(Math.min(1, W.pct) * 100)}%</b></span><span class="wt-c o"><i></i><b style="color:#9FB3C4">${W.next === 'First sip?' ? '—' : W.next.replace(' PM', 'p').replace(' AM', 'a')}</b></span></div></div></div>
+    <p class="wt-cap">A ring on the watch face, and the next sip time.</p>
+    <div class="wt-sec">Apple Watch · app</div>
+    <div class="wt-w"><div class="wt-s"><div class="wt-tt">${logged().toLocaleString('en-IN')} / ${GOAL.toLocaleString('en-IN')} ml</div><button class="wt-big" onclick="wgLog()" style="${S.wg.wait > Date.now() ? 'background:#3A3A3C;font-size:13px' : fl ? 'background:#12A150' : ''}">${S.wg.wait > Date.now() ? 'Wait a<br>moment' : fl ? '✓ Logged' : `+${S.fu ? S.sip + ' ml' : '1 sip'}<small>${S.fu ? 'by hand' : S.sip + ' ml'}</small>`}</button></div></div>
+    <p class="wt-cap">One big button. A light buzz on the wrist confirms it.</p>
+    <div class="wt-sec">Wear OS · tile</div>
+    <div class="wt-w r"><div class="wt-s"><div style="position:relative;display:grid;place-items:center">${wgRing(120, 8, W.pct, '#22C4EE', '#253540')}<span style="position:absolute;text-align:center"><b style="font-size:20px">${Math.round(Math.min(1, W.pct) * 100)}%</b><br><span class="wt-tt">${W.done ? 'Goal done' : W.next}</span></span></div><button class="wt-pl" onclick="wgLog()">${S.wg.wait > Date.now() ? 'Wait' : '+ ' + (S.fu ? S.sip + ' ml' : '1 sip')}</button></div></div>
+    <p class="wt-cap">Same ring and button as a swipe-in tile.</p>
+  </div>`; },
+  notes: ['One simple screen for the watch, as agreed: watch-face ring (complication), a tiny app with one +1 sip button, and a Wear OS tile.', 'Logs go to the phone and follow the same rules (45-second rule, offline). A light haptic confirms each log.'], refs: ['WID-04'] });
+def('wgadd', { g: 'Phase 2 · Widgets', t: 'Add a widget', r: () => `${topBar('Widgets')}
+  <div class="scr" style="padding-top:6px">
+    <p class="sm" style="margin:0 2px 12px">Log a sip from your home screen, without opening the app.</p>
+    <div class="wa-pv">${wgSmall()}<div style="grid-column:span 2;display:grid;place-items:center;text-align:left;font-size:12.5px;font-weight:700;color:#38506A;line-height:1.4">Small<br><span style="font-weight:600">Ring + one button</span></div>${wgMed()}</div>
+    <div class="st-sec">How to add it</div>
+    <div class="wa-st"><div><i>1</i>Long-press your home screen</div><div><i>2</i>Tap ${S.platform === 'ios' ? '<b>Edit › Add widget</b>' : '<b>Widgets</b>'}</div><div><i>3</i>Find <b>Hydration Care</b></div></div>
+    ${S.platform === 'android' ? `<button class="btn p mt16" onclick="wgPin()">${ic('plus', 18)} Add to home screen</button>` : `<p class="xs c mt12">iPhone asks you to add widgets yourself. It takes 10 seconds.</p>`}
+    <div class="st-sec">Options</div>
+    <div class="list">
+      ${!S.fu ? `<div class="rm-row"><div class="grow"><div class="t">Show bottle level</div><div class="s">On the medium widget</div></div><button class="rm-tg ${S.wg.lvl ? 'on' : ''}" onclick="S.wg.lvl=!S.wg.lvl;rerender()" aria-label="Show bottle level"></button></div>` : ''}
+      ${S.platform === 'android' ? `<div class="rm-row"><div class="grow"><div class="t">Pinned progress</div><div class="s">On the lock screen, silent</div></div><button class="rm-tg ${S.wg.pin ? 'on' : ''}" onclick="S.wg.pin=!S.wg.pin;rerender()" aria-label="Pinned progress"></button></div>` : ''}
+      <div class="rm-row"><div class="grow"><div class="t">+1 sip size</div><div class="s">${S.fu ? 'Your drink size' : 'The bottle on Home'} · ${S.sip} ml</div></div><button class="pill acc" onclick="go('sgoal')">Change</button></div>
+    </div>
+    <button class="btn g mt12" onclick="jump('wgh')">See it on the home screen</button>
+  </div>`,
+  notes: ['Opened from Me › Widgets, or from a one-time tip on Home after day 3. Shows both sizes live, and 3 steps to add one.', 'Android can add the widget from the app (system dialog). iPhone needs the user to add it, so we show the steps only.', 'Options: bottle level on the medium widget, pinned progress on the Android lock screen, and the +1 sip size.'], refs: ['WID-05'] });
+function wgPin() { $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet" style="text-align:center"><div class="grab"></div><div class="h3">Add widget to home screen?</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:200px;margin:16px auto 0">${wgSmall()}</div><p class="xs mt12">Hydration Care · 2×2. You can move or resize it later.</p><button class="btn p mt16" onclick="closeLayer();jump('wgh');toast('Widget added','Hydration Care · small','check')">Add</button><button class="btn g" onclick="closeLayer()">Cancel</button></div>`; }
+
 const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
   ['Phase 2 · History', ['hist']],
   ['Phase 2 · Challenges & rewards', ['chal', 'chald', 'badges', 'wallet']],
   ['Phase 2 · Learn & share', ['learn', 'lstory', 'lcard', 'share']],
+  ['Phase 2 · Widgets', ['wgh', 'wgl', 'wgw', 'wgadd']],
   ['Phase 2 · Settings & profile', ['me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp']],
   ['First tap · new bottle, not signed in', ['splash', 'scan', 'web', 'found', 'phone', 'otp', 'claimed']],
   ['First time only', ['consent', 'about', 'day', 'ready']],
@@ -4663,8 +4845,8 @@ function docSheet(name) { const P = name.startsWith('Privacy');
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.ccard .tx a'); if (!a) return; e.stopPropagation(); e.preventDefault(); docSheet(a.textContent.trim()); }, true);
 function resetAll() { Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, logs: [], lastTap: 0, moved: false, appInstalled: true, consent: { age: false, terms: false }, mf: { i: 0, right: 0 }, age: 29, gender: '', weight: 72, activity: 'moderate', city: 'Ahmedabad', conds: [], wake: 420, firstSip: 480, homeAt: 1140, bed: 1320, interval: 60, goalAdj: 0, sipCustom: false }); recalc(); S.sip = SIP; }
 function preset(id) { const own = () => { S.signedIn = true; S.consented = true; };
-  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp'].includes(id)) ttSeed();
-  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
+  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd'].includes(id)) ttSeed();
+  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rbatt', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
   else if (id === 'other') S.bottle = 'other';
   else if (id === 'moved' || id === 'takeback') { own(); S.bottle = 'moved'; S.hasBottle = false; S.nBottles = 0; }
   else if (id === 'added') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(2, S.nBottles); }
@@ -4999,6 +5181,14 @@ function panel() {
     <button onclick="shOpen({kind:'streak'});">Share 30-day streak<small>certificate design</small></button>
     <button onclick="shOpen({kind:'month'});">Share a month<small>litres hidden by default</small></button>
     <button onclick="S.pt.free=!S.pt.free;jump('wallet');toast(S.pt.free?'Free user, no bottle':'Bottle owner',S.pt.free?'Coupons locked, Premium only':'Coupons available','user')">Free user<small>toggle · Premium only</small></button>
+  </div></div>
+  <div class="p-sec"><h4>Phase 2 · Widgets</h4><div class="p-grid">
+    <button onclick="if(S.cur!=='wgh')jump('wgh');setTimeout(wgLog,300)">Tap widget +1 sip<small>logs, no app</small></button>
+    <button onclick="if(S.cur!=='wgh')jump('wgh');S.logs.forEach(l=>l.ts&&(l.ts-=120000));setTimeout(()=>{wgLog();setTimeout(()=>{wgLog();setTimeout(wgLog,200)},200)},300)">Rapid taps<small>45-second rule</small></button>
+    <button onclick="const n=GOAL-logged();if(n>0)S.logs.push({ml:n,src:'manual',t:nowT(),ts:Date.now()-600000,mn:nowMin(),id:++S.seq,sim:true});if(S.cur!=='wgh')jump('wgh');else rerender()">Goal reached<small>widget turns green</small></button>
+    <button onclick="S.pb.off=!S.pb.off;if(!S.pb.off)S.logs.forEach(l=>delete l.uns);if(S.cur!=='wgh')jump('wgh');else rerender();toast(S.pb.off?'Offline':'Back online',S.pb.off?'Widget logs save on the phone':'Synced','phone')">Offline<small>toggle · cloud mark</small></button>
+    <button onclick="S.platform=S.platform==='ios'?'android':'ios';$('#phone').dataset.platform=S.platform;sync&&sync();rerender();toast(S.platform==='ios'?'iPhone':'Android','Widgets follow the phone style','phone')">iPhone / Android<small>toggle style</small></button>
+    <button onclick="jump('wgl')">Lock screen<small>iPhone widgets · Android pin</small></button>
   </div></div>
   <div class="p-sec"><h4>Phase 2 · Free user (no bottle)</h4><div class="p-grid">
     <button onclick="fuSet(!S.fu);jump(S.fu?'homefree':'home4');toast(S.fu?'Free user · no bottle':'Bottle owner',S.fu?'Logs by hand · basics free':'Back to Rahul with 3 bottles','user')">Free user · no bottle<small>toggle on / off</small></button>
