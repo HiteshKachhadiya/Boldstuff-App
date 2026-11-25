@@ -5267,7 +5267,7 @@ function fit() {
 }
 addEventListener('resize', fit);
 panel();
-(() => { const q = new URLSearchParams(location.hash.slice(1)); if (q.get('platform')) { S.platform = q.get('platform'); $('#phone').dataset.platform = S.platform; } if (q.get('model') && MODELS[q.get('model')]) S.model = q.get('model'); const id = q.get('screen'); if (id && SC[id]) { preset(id); S.cur = id; S.stack = [id]; } sync(); })();
+(() => { const q = new URLSearchParams(location.hash.slice(1)); if (['ios', 'android'].includes(q.get('platform'))) { S.platform = q.get('platform'); $('#phone').dataset.platform = S.platform; } if (q.get('model') && MODELS[q.get('model')]) S.model = q.get('model'); const id = q.get('screen'); if (id && SC[id]) { preset(id); S.cur = id; S.stack = [id]; } sync(); })();
 render(); fit();
 setTimeout(() => jump('home4'), 0);
 </script>
