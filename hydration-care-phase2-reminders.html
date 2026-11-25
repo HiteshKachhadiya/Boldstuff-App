@@ -2298,13 +2298,13 @@ def('about', { g: 'Flow A · First tap', t: 'About you', r: () => { const hc = S
       <div class="input mt8" style="background:#F6FAFC">${ic('pin', 18)}<input id="cityIn" value="${S.city}" oninput="S.city=this.value"><a style="color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap" onclick="S.city='Ahmedabad';document.getElementById('cityIn').value='Ahmedabad';toast('Location found','Ahmedabad, Gujarat','pin')">Use location</a></div>
       <div class="qdiv"></div>
       <div class="qct">Any health conditions? <small>optional</small></div>
-      <div class="cgrid">${['Kidney', 'Heart', 'Pregnancy', 'Other', 'None'].map(c => `<button class="qchip ${S.conds.includes(c) ? 'on' : ''}" onclick="toggleCond('${c}')">${c}</button>`).join('')}</div>
+      <div class="cgrid">${['Kidney', 'Heart', 'Liver', 'Pregnancy', 'Breastfeeding', 'Other', 'None'].map(c => `<button class="qchip ${S.conds.includes(c) ? 'on' : ''}" onclick="toggleCond('${c}')">${c}</button>`).join('')}</div>
       ${hc ? `<div class="note warn mt12">${ic('info', 18)}<span>Please check your daily water amount with your doctor. We won't raise your goal on hot days.</span></div>` : ''}
     </div>
     <div class="qbar"><div class="g"><small>Your goal</small><b id="gprev">${GOAL.toLocaleString('en-IN')}</b> <span>ml</span></div><button class="btn p" onclick="go('day')">Continue</button></div>
   </div>`; },
   notes: ['Asked once, right after consent, for every new user (with or without a bottle). A returning user ("Welcome back") is not asked again.', 'Collects age, gender, weight, activity, city and optional health conditions, grouped into four cards. Taps and one drag, with no typing except the city.', 'Weight is a ruler with a draggable marker and a large number. Activity is three picture tiles that show what each adds to the goal.', 'The bar at the bottom stays in view while scrolling: it shows the goal updating live, next to Continue.', 'The goal preview updates live: weight × 35 ml (30 ml at 56 or older) plus 0, 350 or 700 ml for activity, kept between 1,800 and 4,000 ml.', 'Gender does not change the goal in the current formula. A health condition shows the doctor note and switches off the hot-day increase (GOAL-04).'], refs: ['SRS 5.3', 'GOAL-01', 'GOAL-04'] });
-function toggleCond(c) { if (c === 'None') S.conds = S.conds.includes('None') ? [] : ['None']; else { S.conds = S.conds.filter(x => x !== 'None'); S.conds.includes(c) ? S.conds.splice(S.conds.indexOf(c), 1) : S.conds.push(c); } rerender(); }
+function toggleCond(c) { if (c === 'None') S.conds = S.conds.includes('None') ? [] : ['None']; else { S.conds = S.conds.filter(x => x !== 'None'); if (S.conds.includes(c)) S.conds.splice(S.conds.indexOf(c), 1); else { S.conds.push(c); if (c === 'Pregnancy') S.conds = S.conds.filter(x => x !== 'Breastfeeding'); if (c === 'Breastfeeding') S.conds = S.conds.filter(x => x !== 'Pregnancy'); } } recalc(); rerender(); }
 
 const dayQ = (label, key, opts) => `<div class="qh">${label}</div><div class="qchips">${opts.map(v => `<button class="qchip ${S[key] === v ? 'on' : ''}" onclick="setQ('${key}',${v})">${key === 'interval' ? (v < 120 ? v + ' min' : '2 hours') : fmtT(v)}</button>`).join('')}</div>`;
 def('day', { g: 'Flow A · First tap', t: 'Your day', r: () => { const last = S.firstSip + (SLOTS - 1) * S.interval, big = GOAL / SLOTS > 250, hc = S.conds.some(c => c !== 'None');
@@ -2331,22 +2331,27 @@ def('day', { g: 'Flow A · First tap', t: 'Your day', r: () => { const last = S.
   </div>`; },
   notes: ['Five quick questions about the day: wake-up, first sip, getting home, bedtime and how often to sip.', 'The blue card is live: it shows the daily goal, how many sips that is, the sip size, and when the first and last sips fall. The last sip is always an hour before bed.', 'The user can nudge the goal by 100 ml either way, within 1,800 to 4,000 ml (GOAL-03).', 'These answers set the real numbers used on the next screens and on Home. A bottle user continues to "How tapping works"; a user with no bottle goes straight to Home.'], refs: ['SRS 5.3', 'SCH-01', 'SCH-03', 'GOAL-03'] });
 const baseGoal = () => Math.max(1800, Math.min(4000, Math.round(goalParts().raw / 10) * 10));
-function goalSheet() { S.gv = GOAL; const hc = S.conds.some(c => c !== 'None');
+/* goal sheet from Home: same slider as Settings › My goal */
+function goalSheet() { const hot = S.rm && S.rm.hot ? 250 : 0, sug = baseGoal(); S.gv = GOAL - hot; const hc = S.conds.some(c => c !== 'None');
   $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet sipsheet gsheet"><div class="grab"></div>
-    <div class="h2 c">Daily water goal</div><p class="sm c mt4">Suggested for you: <b>${baseGoal().toLocaleString('en-IN')} ml</b>, from your profile. An estimate.</p>
-    <div class="gnum mt16"><span id="gnv"></span><small>ml</small></div><div class="xs c mt8" id="gsub"></div>
-    <div class="chips mt16" id="gchips">${[[-250, 'Lighter'], [0, 'Suggested'], [250, 'More'], [500, 'Much more']].map(([d, l]) => { const v = Math.max(1800, Math.min(4000, baseGoal() + d)); return `<button class="chip" data-v="${v}" onclick="setGoalV(${v})">${(v / 1000).toFixed(2).replace(/0$/, '')} L<small>${l}</small></button>`; }).join('')}</div>
-    <div class="slide mt16"><button onclick="setGoalV(S.gv-50)" aria-label="Less">${ic('minus', 18)}</button><input id="grange" type="range" min="1800" max="4000" step="10" oninput="setGoalV(+this.value)" aria-label="Goal in ml"><button onclick="setGoalV(S.gv+50)" aria-label="More">${ic('plus', 18)}</button></div>
+    <div class="lbl c">Daily goal · an estimate</div>
+    <div class="gnum mt8"><span id="gnv"></span><small>ml</small></div><div class="xs c mt4" id="gsub"></div>
+    <div class="c mt8"><span class="st-gh" style="all:unset"><span class="tag" id="gtag" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:99px;font-size:11.5px;font-weight:800"></span></span></div>
+    <div class="st-rg" id="grg"><input id="grange" type="range" min="1800" max="4000" step="50" oninput="setGoalV(+this.value)" aria-label="Daily goal in ml">
+      <button class="mk" style="left:${(sug - 1800) / 22}%;--mp:${(sug - 1800) / 2200}" onclick="setGoalV(${sug})" aria-label="Back to suggested"><i></i><span>Suggested</span></button></div>
+    <div class="st-rgl"><span>1.8 L</span><span>Drag to change</span><span>4 L</span></div>
+    ${hot ? `<p class="xs c mt8">+250 ml is added on top today because it's a hot day.</p>` : ''}
     ${hc ? `<div class="note warn mt12">${ic('info', 18)}<span>You listed a health condition. Please confirm this amount with your doctor.</span></div>` : ''}
     <button class="btn p mt16" id="ggo" onclick="saveGoal()"></button>
-  </div>`; setGoalV(GOAL); }
-function setGoalV(v) { v = Math.max(1800, Math.min(4000, Math.round(v / 10) * 10)); S.gv = v; const n = $('#gnv'); if (!n) return; n.textContent = v.toLocaleString('en-IN');
-  const r = $('#grange'); r.value = v; r.style.setProperty('--p', ((v - 1800) / 2200 * 100) + '%');
-  document.querySelectorAll('#gchips .chip').forEach(c => c.classList.toggle('on', +c.dataset.v === v));
-  const sz = S.sipCustom ? S.sip : Math.max(50, Math.min(250, Math.round(v / SLOTS / 10) * 10)), d = v - baseGoal();
-  $('#gsub').innerHTML = `About <b>${Math.ceil(v / sz)} sips of ${sz} ml</b>${d ? ` · ${d > 0 ? '+' : '−'}${Math.abs(d)} ml vs suggested` : ' · suggested for you'}`;
+    ${SC.sgoal ? `<button class="btn g" onclick="closeLayer();go('sgoal')">How is it worked out?</button>` : ''}
+  </div>`; setGoalV(S.gv); }
+function setGoalV(v) { v = Math.max(1800, Math.min(4000, Math.round(v / 10) * 10)); const sug = baseGoal(); if (Math.abs(v - sug) <= 50) v = sug; S.gv = v; const n = $('#gnv'); if (!n) return; n.textContent = v.toLocaleString('en-IN');
+  const r = $('#grange'); r.value = v; $('#grg').style.setProperty('--p', ((v - 1800) / 22) + '%');
+  const sz = S.sipCustom ? S.sip : Math.max(50, Math.min(250, Math.round(v / SLOTS / 10) * 10)), d = v - sug, t = $('#gtag');
+  $('#gsub').innerHTML = `About <b>${Math.ceil(v / sz)} sips of ${sz} ml</b>`;
+  t.innerHTML = d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} ml vs suggested ${sug.toLocaleString('en-IN')}` : `${ic('check', 11, 3)} Suggested for you`; t.style.background = d ? '#EEE9FE' : '#E3F6EA'; t.style.color = d ? '#5B21B6' : '#0F7A3D';
   $('#ggo').innerHTML = `${ic('check', 18, 2.6)} Save · ${(v / 1000).toFixed(2).replace(/0$/, '')} L a day`; }
-function saveGoal() { const v = S.gv; S.goalAdj = v - goalParts().raw; recalc(); closeLayer(); render(); toast('Goal saved', `${GOAL.toLocaleString('en-IN')} ml a day · ${S.sip} ml per tap`, 'drop'); }
+function saveGoal() { const v = S.gv; S.goalAdj = v - goalParts().raw; recalc(); if (S.bots) S.bots[S.botI].sip = S.sip; closeLayer(); render(); toast('Goal saved', `${GOAL.toLocaleString('en-IN')} ml a day · ${S.sip} ml per tap`, 'drop'); }
 function finishSetup() { recalc(); goRaw(S.hasBottle ? 'ready' : 'home'); }
 
 const miniHome = () => `<div class="mhome"><span class="g">Good afternoon,<b>${firstName()}</b></span><span class="pl">PREMIUM</span>
