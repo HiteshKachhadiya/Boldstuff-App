@@ -1179,6 +1179,31 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .st-lose div span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:#FDECEC;color:#D93B3B}
 .st-lose div span svg{width:15px;height:15px}
 .btn.red{background:#D93B3B;color:#fff}
+/* ===== Phase 2 · Day 1 empty states ===== */
+.nu-e{margin-top:12px;padding:26px 20px 22px;border-radius:24px;background:linear-gradient(180deg,#F2FAFD,#fff);border:1.5px dashed rgba(10,156,199,.25);text-align:center}
+.nu-e .ill{width:64px;height:64px;margin:0 auto;border-radius:22px;display:grid;place-items:center;background:#E0F4FA;color:#0A8FBF;box-shadow:0 10px 20px -14px rgba(10,143,191,.9)}
+.nu-e .ill svg{width:28px;height:28px}
+.nu-e b{display:block;margin-top:12px;font-size:16.5px;font-weight:800;color:var(--ink)}
+.nu-e p{margin-top:4px;font-size:13px;line-height:1.45;color:var(--ink-3);font-weight:600}
+.nu-hint{display:flex;gap:7px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:12px;background:#EAF6FB;font-size:12px;font-weight:700;color:#075E7E}
+.nu-hint svg{flex:none}
+.nu-join{display:flex;gap:7px;align-items:center;margin-top:10px;padding:9px 12px;border-radius:14px;background:#EAF6FB;font-size:12.5px;font-weight:700;color:#075E7E}
+.nu-lockc{display:flex;gap:12px;align-items:center;margin-top:12px;padding:14px;border-radius:18px;background:#fff;box-shadow:var(--shadow);text-align:left}
+.nu-lockc .ti{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:#EEEAFE;color:#6D28D9}
+.nu-lockc b{font-size:14px;font-weight:800;color:var(--ink)}
+.nu-lockc small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-top:1px}
+.nu-lockc .pp{display:flex;gap:4px;margin-top:7px}.nu-lockc .pp i{width:26px;height:5px;border-radius:99px;background:rgba(11,37,64,.1)}.nu-lockc .pp i.on{background:#7C3AED}
+.nu-earn{margin-top:4px;padding:14px;border-radius:20px;background:#fff;box-shadow:var(--shadow);text-align:left}
+.nu-earn h4{font-size:14.5px;font-weight:800;color:var(--ink);margin:0 0 4px}
+.nu-earn div{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-2)}
+.nu-earn div:last-child{border-bottom:0}
+.nu-earn div b{margin-left:auto;color:#0F7A3D;font-weight:800;white-space:nowrap}
+.nu-earn div span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:#E0F4FA;color:#0A8FBF}
+.nu-earn div span svg{width:15px;height:15px}
+.bh-md.nu-lk svg{filter:grayscale(1);opacity:.55}
+.bh-md.nu-lk{position:relative}
+.bh-md .nu-lock svg{width:14px!important;height:14px!important;filter:none!important;opacity:1!important}
+.bh-md .nu-lock{position:absolute;right:2px;bottom:6px;z-index:2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .cg-trk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
 .cg-trk span{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(11,37,64,.05);color:var(--ink-3)}
 .cg-trk span.ok{background:#12A150;color:#fff}.cg-trk span.no{background:#FDECEC;color:#B42318}.cg-trk span.rs{background:repeating-linear-gradient(135deg,#E6EAEE 0 5px,#F2F4F6 5px 10px)}
@@ -2827,6 +2852,7 @@ function rmPace() {
 function rmChip() {
   const now = nowMin(); if (rmQuiet(now) && now >= (S.bed + rmSh())) return `<span class="pc-chip q">${ic('clock', 12)} Quiet hours</span>`;
   if (logged() >= GOAL) return `<span class="pc-chip ok">${ic('check', 12, 3)} Goal done</span>`;
+  if (nuD1()) return `<span class="pc-chip ah">${ic('star', 11)} Day 1</span>`;
   const p = rmPace(), n = Math.round(-p.diff / S.sip);
   if (p.diff <= -p.unit) return `<span class="pc-chip bh">Behind by ${Math.max(1, n)} sip${n > 1 ? 's' : ''}</span>`;
   if (p.diff >= p.unit) return `<span class="pc-chip ah">Ahead of pace</span>`;
@@ -2837,7 +2863,7 @@ function rmNext() {
   if (logged() >= GOAL) return ['All done', 'Goal reached. Extra sips are fine.'];
   if (now >= (S.bed + rmSh()) || now < (S.wake + rmSh())) return ['Quiet hours', `Reminders start at ${fmtT(rmFS())}`];
   if (now > last) return ['No more reminders', `Last one was at ${fmtT(last)}. An hour before bed.`];
-  const p = rmPace(); if (p.diff <= -p.unit) return ['Sip now', 'You are a little behind. No rush, just steady.'];
+  const p = rmPace(); if (p.diff <= -p.unit && !nuD1()) return ['Sip now', 'You are a little behind. No rush, just steady.'];
   const nx = now < rmFS() ? rmFS() : rmFS() + Math.ceil((now - rmFS() + 1) / S.interval) * S.interval;
   return [fmtT(Math.min(nx, last)), `Next sip · every ${S.interval} min`];
 }
@@ -2846,6 +2872,7 @@ function planCard() {
   const per = rmPer(), dots = Array.from({ length: rmSL() }, (_, i) => { const t = a + i * S.interval, st = t > now ? '' : rmCum(Math.min(now, t + S.interval)) >= (i + .5) * per ? 'd' : 'm'; return `<span class="dot ${st}" style="left:${X(t)}%"></span>`; }).join('');
   const tb = (S.tt && !S.tt.skip ? ttToday() : []).map(w => `<span class="tb" style="left:${X(w.s)}%;width:${X(w.e) - X(w.s)}%;background:${TT_COL[(w.id - 1) % TT_COL.length]}"></span>`).join('');
   if (rmOffToday()) return `${rmBanners()}<div class="pc" id="plancard"><div class="pc-hd"><span class="lbl">Today's plan · weekend</span><span class="pc-chip q">Reminders off</span></div><div class="pc-next"><b>Rest day</b><span>No reminders today. Logging still counts.</span></div><div class="pc-ft">Change it in Reminder settings · Weekends</div></div>`;
+  if (nuD1() && !logged()) return `${rmBanners()}<div class="pc" id="plancard"><div class="pc-hd"><span class="lbl">Today's plan</span><span class="pc-chip ah">${ic('star', 11)} Day 1</span></div><div class="pc-next"><b>First sip</b><span>whenever you're ready</span></div><div class="pc-sg">${Array.from({ length: rmSL() }, (_, i) => `<i class="${i ? '' : 'n'}"></i>`).join('')}</div><div class="pc-mt"><span>0 of ${rmSL()} sips</span><span>${fmtT(rmFS())} – ${fmtT(rmLast())}</span></div><div class="pc-bt"><span><b>Tap your bottle</b> to log it, or add it by hand</span></div><div class="nu-hint">${ic('info', 14)}<span>Day 1 counts from now. No catching up needed.</span></div></div>`;
   const [nb, ns] = rmNext(), p = rmPace(), w = p.tt, left = Math.max(0, GOAL - logged()), sips = Math.ceil(left / S.sip), n = rmSL(), dn = Math.min(n, Math.floor(logged() / per + 1e-6));
   const seg = Array.from({ length: n }, (_, i) => `<i class="${i < dn ? 'd' : i === dn && left ? 'n' : ''}"></i>`).join('');
   return `${rmBanners()}<div class="pc" id="plancard">
@@ -2891,6 +2918,7 @@ function rmFire(kind) {
     return rmSend(kind, 'Sip time!', `${S.sip} ml keeps you on track.`, `A slot arrived at ${fmtT(now)} and nothing was logged in the last ${S.interval} min. Ignored in a row: ${S.rm.ign}.`);
   }
   if (kind === 'behind') {
+    if (nuD1()) return rmSkip(kind, T, 'Day 1: no behind-pace alerts on your first day. The plan counts from when you joined.');
     if (p.diff > -p.unit) return rmSkip(kind, T, `Not behind by a full sip (${Math.round(p.done)} ml vs ${Math.round(p.exp)} ml expected).`);
     if (S.rm.bcount >= 3) return rmSkip(kind, T, 'Already sent 3 behind-pace alerts today. That is the daily cap (NOT-02).');
     S.rm.bcount++;
@@ -3001,7 +3029,7 @@ function rmHealth() { const on = !rmHC(); S.conds = on ? ['Kidney condition'] : 
    Decisions: corrections count and are shown; goal met is judged against that day's goal (hot days higher);
    rest days (weekend reminders off) never break or extend a streak; bars are capped so more is never "better";
    sips can be deleted from today and yesterday only; history is kept for the life of the account. */
-const HS_BASE = new Date(2026, 10, 25), HS_GOAL = 2870, HS_DAYS = 34;
+const HS_BASE = new Date(2026, 10, 25), HS_GOAL = 2870; let HS_DAYS = 34;
 const hsDate = d => new Date(HS_BASE.getTime() - d * 864e5);
 const hsWd = d => (hsDate(d).getDay() + 6) % 7;
 const hsLbl = (d, long) => d === 0 ? 'Today' : d === 1 ? 'Yesterday' : hsDate(d).toLocaleDateString('en-IN', long ? { weekday: 'long', day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric', month: 'short' });
@@ -3169,7 +3197,7 @@ const RW = [
 ];
 function ptAdd(w, pts) {
   const room = Math.max(0, Math.min(150 - S.pt.today, 1500 - S.pt.month)), got = Math.min(pts, room), held = pts - got;
-  S.pt.bal += got; S.pt.life = (S.pt.life || 2040) + got; S.pt.today += got; S.pt.month += got; if (got) S.pt.led.unshift({ w, v: '+' + got, d: 'Today' });
+  S.pt.bal += got; S.pt.life = (S.pt.life ?? 2040) + got; S.pt.today += got; S.pt.month += got; if (got) S.pt.led.unshift({ w, v: '+' + got, d: 'Today' });
   if (held) { S.pt.pend += held; S.pt.led.unshift({ w: `${w} · over the daily limit`, v: '+' + held, d: 'Tomorrow' }); }
   return { got, held };
 }
@@ -3197,7 +3225,7 @@ function cgCard(c) { const pc = Math.round(c.prog / c.tgt * 100), hide = c.hot &
     : `<div class="cg-m"><span>${ic('check', 12, 3)} Completed ${c.date}</span><b>+${c.pts} pts</b></div>`}</div></button>`; }
 const CG_TINT = { streak: ['#FFF1EA', '#EA580C'], early: ['#FFF6E5', '#D97706'], pace: ['#E8F4FF', '#2563EB'], month: ['#F3EEFF', '#6D28D9'], summer: ['#FFEEF0', '#E11D48'], two: ['#E7FAF3', '#047857'], welcome: ['#E6F8FC', '#0A8FBF'] };
 const LV = [[0, 'Sipper'], [1000, 'Steady Sipper'], [2300, 'Hydro Hero'], [5000, 'Hydration Legend']];
-S.pt.life = S.pt.life || 2040;
+S.pt.life = S.pt.life ?? 2040;
 const lvNow = () => { let i = 0; LV.forEach((l, k) => { if (S.pt.life >= l[0]) i = k; }); return i; };
 const cgRing = (v, t, col, sz = 52, w = 6, inner = '') => { const r = (sz - w) / 2, c = 2 * Math.PI * r; return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="flex:none"><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="rgba(11,37,64,.08)" stroke-width="${w}"/><circle cx="${sz / 2}" cy="${sz / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - Math.min(1, v / t))}" transform="rotate(-90 ${sz / 2} ${sz / 2})"/>${inner}</svg>`; };
 function cgFeat(c) { const left = c.tgt - c.prog, D = c.trk || [];
@@ -3229,7 +3257,7 @@ def('chal', { g: 'Phase 2 · Challenges & rewards', t: 'Challenges', r: () => {
     </div>
     <div class="cx-tabs wtabs">${[['avail', 'Join'], ['active', 'Active'], ['done', 'Done']].map(([k, l]) => `<button class="${S.cg.tab === k ? 'on' : ''}" onclick="S.cg.tab='${k}';rerender()">${l}<i>${cnt(k)}</i></button>`).join('')}</div>
     ${S.cg.tab === 'active' ? (L.length ? L.map((c, i) => cgAct(c, i === 0 && c.tgt - c.prog <= 2)).join('') : `<div class="cx-empty">Nothing running. Pick one from Join.</div>`)
-      : `<div class="${S.cg.tab === 'avail' ? 'cx-avg' : ''}">${L.length ? L.map(cgRow).join('') : `<div class="cx-empty">Nothing here yet.</div>`}</div>`}
+      : `<div class="${S.cg.tab === 'avail' ? 'cx-avg' : ''}">${L.length ? L.map(cgRow).join('') : (S.cg.tab === 'done' ? nuEmpty('check', 'No finished challenges yet', S.nu ? 'Welcome Week could be your first. It finishes after 5 days with a sip.' : 'Challenges you finish show here.') : `<div class="cx-empty">Nothing here yet.</div>`)}</div>`}
     <p class="cx-foot">${ic('drop', 13)} Challenges reward steady days, never drinking more than your goal.</p>
   </div>`; },
   notes: ['Simplified: Points and Badges as two small tiles, then the tabs. Every active challenge uses the same card: what it is, how many days are left in plain words, a box per day and the reward.', 'The challenge closest to finishing is marked "Almost there" and listed first.', 'Levels from lifetime points: Sipper, Steady Sipper, Hydro Hero, Hydration Legend (SRS 11.4).', 'All launch challenges reward consistency and pace, never volume above the goal (safety).'], refs: ['CH-01 to CH-05', 'SRS 11.4'] });
@@ -3289,14 +3317,15 @@ def('badges', { g: 'Phase 2 · Challenges & rewards', t: 'Badges', r: () => { co
   return `${topBar('Badges')}
   <div class="scr" style="padding-top:4px">
     <div class="bh"><span class="cx-glow"></span>
-      <div class="bh-top"><button class="bh-md" onclick="bdShow('${last.id}')"><span class="bh-halo"></span>${bdSvg(last)}</button>
-        <div class="grow"><div class="wh-l">Latest badge</div><div class="bh-n">${last.name}</div><div class="bh-s">${BD_LV[last.lv][2]} · earned ${last.date} · only ${last.rar}% have it</div></div></div>
+      ${last ? `<div class="bh-top"><button class="bh-md" onclick="bdShow('${last.id}')"><span class="bh-halo"></span>${bdSvg(last)}</button>
+        <div class="grow"><div class="wh-l">Latest badge</div><div class="bh-n">${last.name}</div><div class="bh-s">${BD_LV[last.lv][2]} · earned ${last.date} · only ${last.rar}% have it</div></div></div>` : `<div class="bh-top"><button class="bh-md nu-lk" onclick="bdShow('first')"><span class="bh-halo"></span>${bdSvg(S.bd.list.find(x => x.id === 'first'))}<i class="nu-lock">${ic('lock', 14)}</i></button>
+        <div class="grow"><div class="wh-l">Your first badge</div><div class="bh-n">One sip away</div><div class="bh-s">Log a sip to earn First Sip</div></div></div>`}
       <div class="bh-prog"><div class="row"><b>${G.length} of ${S.bd.list.length} earned</b><span>${S.bd.list.filter(x => x.lv === 'g' && x.got).length} gold · ${S.bd.list.filter(x => x.lv === 's' && x.got).length} silver · ${S.bd.list.filter(x => x.lv === 'b' && x.got).length} bronze</span></div>
         <div class="bh-pips">${S.bd.list.slice().sort((x, y) => y.got - x.got).map(x => `<i class="${x.got ? 'on ' + x.lv : ''}"></i>`).join('')}</div></div>
       ${nx ? `<button class="bh-next" onclick="bdShow('${nx.id}')"><span>Next up</span><b>${nx.name}</b><em>${nx.t - nx.p} more ${nx.u}</em>${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button>` : ''}
     </div>
     <div class="cx-tabs wtabs" style="grid-template-columns:1fr 1fr">${[['prog', 'In progress', Lk.length], ['got', 'Earned', G.length]].map(([k, l, n]) => `<button class="${(S.bdv || 'prog') === k ? 'on' : ''}" onclick="S.bdv='${k}';rerender()">${l}<i>${n}</i></button>`).join('')}</div>
-    ${(S.bdv || 'prog') === 'got' ? `<div class="bg2">${G.slice().reverse().map(x => `<button class="bt2 ${x.lv}" onclick="bdShow('${x.id}')"><span class="bt2-md">${bdSvg(x)}</span><b>${x.name}</b><small><i class="lvd ${x.lv}"></i>${BD_LV[x.lv][2]} · ${x.date}</small></button>`).join('')}</div>` : `<div class="bl2">${Lk.map(x => `<button class="br2" onclick="bdShow('${x.id}')"><span class="br2-md">${bdSvg(x)}</span><div class="grow"><div class="t">${x.name}<span class="lvt ${x.lv}">${BD_LV[x.lv][2]}</span></div><div class="s">${x.how}</div><div class="br2-b"><i style="width:${x.p / x.t * 100}%"></i></div><div class="br2-f">${x.p} of ${x.t} ${x.u}<span>Only ${x.rar}% have it</span></div></div></button>`).join('')}</div>`}
+    ${(S.bdv || 'prog') === 'got' && !G.length ? nuEmpty('star', 'No badges yet', 'Badges you earn show here, with the day you earned them.', `<button class="btn p mt12" style="height:46px" onclick="S.bdv='prog';rerender()">See what to earn</button>`) : (S.bdv || 'prog') === 'got' ? `<div class="bg2">${G.slice().reverse().map(x => `<button class="bt2 ${x.lv}" onclick="bdShow('${x.id}')"><span class="bt2-md">${bdSvg(x)}</span><b>${x.name}</b><small><i class="lvd ${x.lv}"></i>${BD_LV[x.lv][2]} · ${x.date}</small></button>`).join('')}</div>` : `<div class="bl2">${Lk.map(x => `<button class="br2" onclick="bdShow('${x.id}')"><span class="br2-md">${bdSvg(x)}</span><div class="grow"><div class="t">${x.name}<span class="lvt ${x.lv}">${BD_LV[x.lv][2]}</span></div><div class="s">${x.how}</div><div class="br2-b"><i style="width:${x.p / x.t * 100}%"></i></div><div class="br2-f">${x.p} of ${x.t} ${x.u}<span>Only ${x.rar}% have it</span></div></div></button>`).join('')}</div>`}
   </div>`; },
   notes: ['Redesigned as a trophy cabinet: the latest badge large at the top, the count by level, and "Next up" (the closest locked badge).', 'Earned badges show their level and date. Locked badges show progress ("14 of 20 days") instead of only "Locked".', 'Bronze, silver and gold levels and a rarity line (BDG-02). Tap any badge for details; earned ones can be shared (BDG-03). Final badge art comes from the Boldstuff designer via the admin dashboard (BDG-01).'], refs: ['BDG-01 to BDG-03'] });
 const wlArt = k => k === 'prem' ? `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#FFE08A"/><circle cx="24" cy="24" r="20" fill="none" stroke="#E0A923" stroke-width="2.5"/><path d="M24 12l3.5 7.4 8 .9-6 5.4 1.7 8-7.2-4.1-7.2 4.1 1.7-8-6-5.4 8-.9z" fill="#B57A06"/></svg>`
@@ -3317,14 +3346,14 @@ def('wallet', { g: 'Phase 2 · Challenges & rewards', t: 'Points wallet', r: () 
       <div class="wh-caps"><div><span>Today</span><b>${S.pt.today}<small>/150</small></b><i><em style="width:${Math.min(100, S.pt.today / 1.5)}%"></em></i></div><div><span>This month</span><b>${S.pt.month.toLocaleString('en-IN')}<small>/1,500</small></b><i><em style="width:${Math.min(100, S.pt.month / 15)}%"></em></i></div></div>
       ${S.pt.pend ? `<div class="wh-pend">${ic('clock', 13)} +${S.pt.pend} pts arrive tomorrow (over today's limit)</div>` : ''}</div>
     <div class="cx-tabs wtabs">${[['rw', 'Rewards', ''], ['cp', 'Coupons', S.pt.coupons.length], ['hi', 'History', S.pt.led.length]].map(([k, l, n]) => `<button class="${(S.wv || 'rw') === k ? 'on' : ''}" onclick="S.wv='${k}';rerender()">${l}${n !== '' ? `<i>${n}</i>` : ''}</button>`).join('')}</div>
-    ${(S.wv || 'rw') === 'rw' ? `<div class="ws-h"><span>Premium</span><small>Added to your plan straight away</small></div>
+    ${(S.wv || 'rw') === 'rw' ? `${S.nu ? nuEarn() : ''}<div class="ws-h"><span>Premium</span><small>Added to your plan straight away</small></div>
     <div class="wt-g">${RW.filter(R => !R.cp).map(wlTile).join('')}</div>
     <div class="ws-h"><span>Boldstuff store</span><small>Valid 60 days</small></div>
     <div class="wt-g">${RW.filter(R => R.cp).map(wlTile).join('')}</div>
     <p class="ws-note">${ic('info', 13)} Store coupons work on a second bottle or accessories, never on a first bottle. Minimum spend 400 pts.</p>`
     : S.wv === 'cp' ? (S.pt.coupons.length ? `<div class="ws-h"><span>Ready to use</span><small>${S.pt.coupons.length} coupon${S.pt.coupons.length > 1 ? 's' : ''}</small></div>${S.pt.coupons.map(c => `<div class="tk"><div class="tk-l"><div class="tk-w">${c.what}</div><code>${c.code}</code><div class="tk-m">Min order ${c.min} · use by ${c.exp}</div></div><div class="tk-r"><button onclick="toast('Code copied','${c.code} · use it on boldstuff.in','check')">${ic('check', 13, 3)} Copy</button><a onclick="shopOpen('Use ${c.code} at checkout')">Shop ${ic('back', 11).replace('<svg', '<svg style="transform:rotate(180deg)"')}</a></div></div>`).join('')}<p class="ws-note">${ic('info', 13)} Use the code at checkout on boldstuff.in. Coupons are valid for 60 days.</p>` : `<div class="cx-empty">No coupons yet. Spend points on a store reward to get one.</div>`)
     : `<div class="ws-h"><span>Points history</span><small>Points expire after 12 months</small></div>
-    <div class="list mt8">${S.pt.led.map(l => { const ex = l.d.startsWith('Expired'), pl = l.v.startsWith('+'); return `<div class="wl-lg"><span class="hd ${ex ? 'z' : pl ? 'p' : 'm'}">${ex ? ic('clock', 14) : pl ? ic('plus', 14, 2.6) : ic('gift', 14)}</span><div class="grow"><b>${l.w}</b><small>${l.d}</small></div><span class="v ${ex ? 'z' : pl ? 'p' : 'm'}">${l.v}</span></div>`; }).join('')}</div>`}
+    <div class="list mt8">${S.pt.led.map(l => { const ex = l.d.startsWith('Expired'), pl = l.v.startsWith('+'); return `<div class="wl-lg"><span class="hd ${ex ? 'z' : pl ? 'p' : 'm'}">${ex ? ic('clock', 14) : pl ? ic('plus', 14, 2.6) : ic('gift', 14)}</span><div class="grow"><b>${l.w}</b><small>${l.d}</small></div><span class="v ${ex ? 'z' : pl ? 'p' : 'm'}">${l.v}</span></div>`; }).join('')}</div>${S.pt.led.length ? '' : nuEmpty('gift', 'No points yet', 'Every point you earn or spend shows here.')}`}
   </div>`; },
   notes: ['Redesigned in the app\'s water colours. Rewards are tiles: Premium (main reward) and Boldstuff store coupons (second bottle or accessories only, never a first bottle).', 'If the balance is short, a tile shows how many points are still needed instead of a dead button. Without a bottle, store coupons are locked.', 'Caps protect the reward budget: 150 points a day, 1,500 a month (PTS-06). Extra points wait for the next day.', 'Every movement is in the ledger: earned, spent, expired (PTS-02). Points expire after 12 months; coupons are valid for 60 days; minimum spend 400 points (R-06, to confirm with finance).'], refs: ['PTS-01 to PTS-06', 'R-06'] });
 /* ===================== PHASE 2: LEARN + SHARE CARDS =====================
@@ -3356,7 +3385,7 @@ const lnAll = () => _LN || (_LN = [
   { id: 'a1', type: 'ayu', title: 'A little, often', body: 'A classical verse says: too much water stops food digesting and too little causes the same problem, so drink water again and again, a little at a time. Modern science agrees: your kidneys handle water best in small amounts through the day.', verse: 'muhur muhur vāri pibed abhūri', src: 'Classical verse (exact chapter not found) · kidney urine-output study', conf: 'part' },
   { id: 'a2', type: 'ayu', title: 'Before, during or after a meal?', body: 'Ashtanga Hridaya says water before a meal makes you thin, during the meal keeps you balanced, and after the meal makes you heavy. Science partly agrees: in one trial, water before meals helped older adults lose weight.', src: 'Ashtanga Hridaya, Sutrasthana 5 · Dennis and Davy 2010', conf: 'ok' },
 ]);
-const LN_SER = ['s4', 's2', 'mf1', 'mf11', 'mf2', 's5', 'a1'], LN_SER_DAY = 3;
+const LN_SER = ['s4', 's2', 'mf1', 'mf11', 'mf2', 's5', 'a1']; let LN_SER_DAY = 3, LN_ST = 3;
 S.ln = { f: 'all', cur: 'mf0', read: { s2: true, mf1: true, t0: true, s4: true }, help: {}, q: {} };
 const lnGet = id => lnAll().find(c => c.id === id);
 function lnToday() { if (S.rm && S.rm.hot) return 's7'; try { const p = rmPace(); if (p.diff <= -p.unit) return 's2'; } catch (e) {} return 'mf0'; }
@@ -3385,7 +3414,7 @@ def('learn', { g: 'Phase 2 · Learn & share', t: 'Learn', r: () => { const A = l
   const feed = A.filter(c => c.id !== td && c.type !== 'tip' && (F === 'all' || c.type === F)).sort((x, y) => !!S.ln.read[x.id] - !!S.ln.read[y.id]);
   return `${topBar('Learn')}
   <div class="scr" style="padding-top:2px">
-    <div class="lt"><div class="grow"><div class="lt-n">${nRead}<small> of ${A.length} cards read</small></div><div class="lt-b"><i style="width:${nRead / A.length * 100}%"></i></div></div><span class="lt-st">${cgI('fire')}<b>3</b> day streak</span></div>
+    <div class="lt"><div class="grow"><div class="lt-n">${nRead}<small> of ${A.length} cards read</small></div><div class="lt-b"><i style="width:${nRead / A.length * 100}%"></i></div></div><span class="lt-st">${cgI('fire')}${LN_ST ? `<b>${LN_ST}</b> day streak` : 'Start a streak'}</span></div>
     ${lnHero()}
     <div class="ws-h"><span>Sip Smart Week</span><small>Day ${LN_SER_DAY} of 7</small></div>
     <div class="lj"><span class="lj-line"><i style="width:${(LN_SER_DAY - 1) / 6 * 100}%"></i></span>${LN_SER.map((id, i) => { const c = lnGet(id), open = i < LN_SER_DAY, rd = S.ln.read[id], cur = i === LN_SER_DAY - 1; return `<button class="lj-n ${rd ? 'rd' : open ? 'op' : 'lk'} ${cur ? 'cur' : ''}" ${open ? `onclick="lnOpen('${id}')"` : `onclick="toast('Unlocks on day ${i + 1}','One part opens each day','clock')"`}><span class="lj-d">${rd ? ic('check', 14, 3.2) : open ? lnI(c.type, 16) : ic('lock', 12)}</span><small>Day ${i + 1}</small></button>`; }).join('')}</div>
@@ -3534,7 +3563,7 @@ def('rinbox', { g: 'Phase 2 · Reminders & daily plan', t: 'Reminders inbox', r:
   <div class="scr" style="padding-top:8px">
     <div class="row"><p class="sm grow">Your recent reminders. Grey ones were held back, with the reason (demo view).</p><button class="pill acc" onclick="go('rsettings')">${ic('edit', 12)} Settings</button></div>
     ${I.length ? `<div class="list mt12">${I.map(x => `<div class="rm-it ${x.sent ? '' : 'sk'}"><span class="tile">${ic(ico[x.kind] || 'bell', 18)}</span><div class="grow"><div class="t">${x.sent ? x.title : x.title + ' (not sent)'}</div>${x.body ? `<div class="b">${x.body}</div>` : ''}<div class="m"><span class="rm-st ${x.sent ? 'ok' : 'no'}">${x.sent ? 'Sent' : 'Held back'}</span>${x.at}</div><div class="b" style="font-size:12px;color:var(--ink-3)">${x.why}</div></div></div>`).join('')}</div>`
-      : `<div class="card c mt16" style="padding:28px 18px"><span class="tile" style="margin:0 auto">${ic('bell', 20)}</span><div class="h3 mt12">No reminders yet</div><p class="sm mt4">Use the Reminders buttons in the right panel to send some.</p></div>`}
+      : `<div class="card c mt16" style="padding:28px 18px"><span class="tile" style="margin:0 auto">${ic('bell', 20)}</span><div class="h3 mt12">No reminders yet</div><p class="sm mt4">${S.nu ? `Your first one comes at ${fmtT(rmFS())} if you haven't sipped by then. We never nag on day 1.` : 'Use the Reminders buttons in the right panel to send some.'}</p></div>`}
   </div>`; },
   notes: ['Past notifications (SRS 14.1 Inbox). In the real app only sent ones are listed; this demo also shows held-back ones with the rule that stopped them.', 'Every reminder explains itself, so the rules can be checked by the team and the nutritionist.'], refs: ['SRS 8.1', 'SRS 8.2'] });
 /* ---- settings ---- */
@@ -3988,7 +4017,7 @@ def('me', { g: 'Phase 2 · Settings & profile', t: 'Me', r: () => { botsInit(); 
     <div class="st-hero">
       <button class="r1" onclick="stEdit()" aria-label="Edit profile"><span class="st-av">${stIni()}</span>
         <div class="grow"><div class="nm">${S.name}</div><div class="lv">${LV[li][1]} · ${S.paid ? stPlanLbl() + ' Premium' : 'Premium'}</div></div>${ic('back', 18).replace('<svg', '<svg class="chv"')}</button>
-      <div class="st-stats"><button onclick="go('sgoal')"><b>${stL(GOAL)}</b><small>Daily goal</small></button><button onclick="S.cg.tab='active';go('chal')"><b>9 days</b><small>Streak</small></button><button onclick="go('wallet')"><b>${S.pt.bal.toLocaleString('en-IN')}</b><small>Points</small></button></div>
+      <div class="st-stats"><button onclick="go('sgoal')"><b>${stL(GOAL)}</b><small>Daily goal</small></button><button onclick="S.cg.tab='active';go('chal')"><b>${S.nu ? (nuStreak() ? nuStreak() + ' day' + (nuStreak() > 1 ? 's' : '') : 'Today') : '9 days'}</b><small>${S.nu && !nuStreak() ? 'Streak starts' : 'Streak'}</small></button><button onclick="go('wallet')"><b>${S.pt.bal.toLocaleString('en-IN')}</b><small>Points</small></button></div>
     </div>
     ${S.st.del ? `<div class="st-del">${ic('alert', 18)}<span>Your account will be deleted on <b>${S.st.del}</b>.</span><button onclick="stKeep()">Keep it</button></div>` : ''}
     <div class="st-sec">Your daily plan</div>
@@ -4231,6 +4260,61 @@ def('shelp', { g: 'Phase 2 · Settings & profile', t: 'Help & support', r: () =>
     <div class="st-foot">Version 1.0.0 (42) · Made in India</div>
   </div>`,
   notes: ['Five questions that cover most support: tap not working, double taps, water level, goal, reminders. Answers link straight to the fix.', 'WhatsApp first (fastest in India), email second. The care email shown is a placeholder.'], refs: ['SUP-01'] });
+
+/* ===================== PHASE 2: DAY 1 · NEW USER =====================
+   A switch in the right panel swaps in a brand-new user's data (no sips, no streak, no points).
+   Rules: days before joining are never "missed"; every empty spot says what will appear and the one action that fills it;
+   insights wait for 3 days of logging; Welcome Week starts automatically; no behind-pace nagging on day 1. */
+S.nu = 0;
+const nuD1 = () => S.nu && S.nu.day === 1;
+const nuEmpty = (icon, t, d, extra = '') => `<div class="nu-e"><span class="ill">${ic(icon, 28)}</span><b>${t}</b><p>${d}</p>${extra}</div>`;
+const nuDataDays = () => S.nu ? S.nu.day - 1 + (logged() > 0 ? 1 : 0) : 99;
+function nuStreak() { if (!S.nu) return 9; let n = 0; for (let d = 1; d <= HS_DAYS; d++) { if (hsMet(hsDay(d))) n++; else break; } return n + (logged() >= GOAL ? 1 : 0); }
+function nuEarn() { return `<div class="nu-earn"><h4>How you earn points</h4>
+  <div><span>${ic('star', 15)}</span>Each badge you unlock<b>+20</b></div>
+  <div><span>${cgI('drop')}</span>Finish Welcome Week<b>+50</b></div>
+  <div><span>${cgI('fire')}</span>Finish 7-Day Streak<b>+100</b></div>
+  <div><span>${ic('clock', 15)}</span>Most you can earn in a day<b style="color:var(--ink-2)">150</b></div></div>`; }
+function nuSet(on, day = 1) {
+  if (on && !S.nuBk) S.nuBk = JSON.parse(JSON.stringify({ logs: S.logs, cg: S.cg, bd: S.bd, pt: S.pt, read: S.ln.read, q: S.ln.q, inbox: S.rm.inbox, ser: LN_SER_DAY, st: LN_ST, hv: S.hv }));
+  if (!on) { const B = S.nuBk; if (B) { Object.assign(S, { logs: B.logs, cg: B.cg, bd: B.bd, pt: B.pt, hv: B.hv }); S.ln.read = B.read; S.ln.q = B.q; S.rm.inbox = B.inbox; LN_SER_DAY = B.ser; LN_ST = B.st; } S.nuBk = null; S.nu = 0; HS_DAYS = 34; return; }
+  const B = JSON.parse(JSON.stringify(S.nuBk)); S.nu = { day }; HS_DAYS = day - 1; S.logs = []; S.rm.inbox = []; S.rm.bcount = 0; S.rm.goalSent = false;
+  const met = [2, 1].filter(d => d <= HS_DAYS).map(d => hsMet(hsDay(d)));
+  const wk = Array(7).fill(''); met.forEach((m, i) => wk[i] = 'ok');
+  const sk = Array(7).fill(''); met.forEach((m, i) => sk[i] = m ? 'ok' : 'no');
+  const keep = ['early', 'month', 'pace4', 'two', 'summer'];
+  S.cg = { tab: 'active', cd: 'welcome', list: [
+    Object.assign(B.cg.list.find(c => c.id === 'welcome'), { st: 'active', auto: true, prog: met.length, tgt: 5, ends: `${8 - day} days left`, trk: wk, date: undefined }),
+    Object.assign(B.cg.list.find(c => c.id === 'streak7'), { prog: met.lastIndexOf(false) === -1 ? met.length : met.length - 1 - met.lastIndexOf(false), trk: sk }),
+    ...B.cg.list.filter(c => keep.includes(c.id)).map(c => Object.assign(c, { st: 'avail', prog: 0, trk: undefined, ends: c.ends && /left/.test(c.ends) ? '30 days to finish' : c.ends })) ] };
+  const T = { first: [1, 'sip'], s7: [7, 'days'], early: [10, 'days'], refill: [5, 'refills'], night: [14, 'days'] };
+  S.bd = { list: B.bd.list.map(b => Object.assign(b, { got: day > 1 && b.id === 'first', date: day > 1 && b.id === 'first' ? '23 Nov' : undefined, p: b.id === 'first' ? (day > 1 ? 1 : 0) : b.id.startsWith('s') ? met.filter(Boolean).length : 0, t: b.t || (T[b.id] || [1])[0], u: b.u || (T[b.id] || [, 'days'])[1] })) };
+  S.bd.list.sort((x, y) => y.got - x.got);
+  const p0 = day > 1 ? 20 : 0;
+  S.pt = { bal: p0, today: 0, month: p0, pend: 0, free: B.pt.free, life: p0, coupons: [], led: day > 1 ? [{ w: 'First Sip badge', v: '+20', d: '23 Nov' }] : [] };
+  S.ln.read = day > 1 ? { s4: true, s2: true } : {}; S.ln.q = {}; LN_SER_DAY = day; LN_ST = day > 1 ? 2 : 0;
+  S.hv = { tab: 'day', d: 0, w: 0, m: 0 };
+}
+/* first sip on day 1: a small moment, Welcome Week moves, First Sip badge */
+const _nuAddSip = addSip;
+addSip = function (src, ml) { const was = S.nu && !S.logs.some(l => !l.del); _nuAddSip(src, ml);
+  if (!was) return; const w = S.cg.list.find(c => c.id === 'welcome'); if (w && w.trk) { const i = w.trk.indexOf(''); if (i > -1 && !w.trk.slice(0, i).includes('td')) { w.trk[i] = 'ok'; w.prog = w.trk.filter(x => x === 'ok').length; } }
+  const b = S.bd.list.find(x => x.id === 'first'); if (b && !b.got) { b.got = true; b.date = 'Today'; b.p = 1; ptAdd('First Sip badge', 20); }
+  setTimeout(() => { celebrate(); toast(S.nu.day === 1 ? 'First sip! Day 1 has begun' : 'First sip today', `Welcome Week ${w ? w.prog : 1} of 5 · First Sip badge +20 pts`, 'star'); if (S.cur === 'home4') { const pw = $('#planwrap'); if (pw) pw.innerHTML = planCard(); } }, 900); };
+/* History on day 1: friendly empty day, joined note, insights wait for 3 days */
+const _nuHist = SC.hist.r;
+SC.hist.r = () => { if (!S.nu) return _nuHist();
+  if (S.hv.tab === 'day' && S.hv.d === 0 && !logged()) return `${topBar('History')}
+  <div class="scr" style="padding-top:6px">
+    <div class="hs-tabs">${[['day', 'Day'], ['week', 'Week'], ['month', 'Month']].map(([k, l]) => `<button class="${S.hv.tab === k ? 'on' : ''}" onclick="S.hv.tab='${k}';rerender()">${l}</button>`).join('')}</div>
+    <div class="hs-nav"><button disabled aria-label="Earlier day">${ic('back', 18)}</button><b>Today</b><button disabled aria-label="Later day">${ic('back', 18).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
+    ${nuEmpty('drop', 'Your sips will show here', 'Tap your bottle to log your first sip. Every sip, from any bottle, lands here with its time.', `<button class="btn p mt16" style="height:48px" onclick="tapLog('open')">${ic('nfc', 18)} Tap to log</button><button class="btn g" style="height:40px" onclick="go('home4')">Add by hand on Home</button>`)}
+  </div>`;
+  let h = _nuHist(); const dd = nuDataDays();
+  const jn = `<div class="nu-join">${ic('clock', 15)}<span>You joined on ${hsDate(S.nu.day - 1).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}. Days before that aren't counted.</span></div>`;
+  const lock = `<div class="nu-lockc"><span class="ti">${ic('lock', 18)}</span><div class="grow"><b>Insights unlock after 3 days</b><small>${Math.min(3, dd)} of 3 days logged. Then we spot patterns, like quiet afternoons.</small><span class="pp">${[0, 1, 2].map(i => `<i class="${i < dd ? 'on' : ''}"></i>`).join('')}</span></div></div>`;
+  if (S.hv.tab !== 'day') { h = h.replace(/(<div class="hs-nav">[\s\S]*?<\/div>)/, '$1' + jn); if (dd < 3) h = h.replace(/<div class="hs-ins">[\s\S]*?<\/span><\/div>/, lock); }
+  return h; };
 
 const FLOW = [
   ['Phase 2 · Reminders & daily plan', ['rperm', 'rbatt', 'rios', 'home4', 'rinbox', 'rsettings']],
@@ -4687,6 +4771,15 @@ function panel() {
     <button onclick="shOpen({kind:'streak'});">Share 30-day streak<small>certificate design</small></button>
     <button onclick="shOpen({kind:'month'});">Share a month<small>litres hidden by default</small></button>
     <button onclick="S.pt.free=!S.pt.free;jump('wallet');toast(S.pt.free?'Free user, no bottle':'Bottle owner',S.pt.free?'Coupons locked, Premium only':'Coupons available','user')">Free user<small>toggle · Premium only</small></button>
+  </div></div>
+  <div class="p-sec"><h4>Phase 2 · Day 1 (new user)</h4><div class="p-grid">
+    <button onclick="nuSet(!S.nu);if(S.cur==='home4')rerender();else jump('home4');toast(S.nu?'Day 1 · new user':'Back to Rahul\'s data',S.nu?'No sips, no streak, no points yet':'76-day habit restored','user')">Day 1 · new user<small>toggle on / off</small></button>
+    <button onclick="if(!S.nu||S.nu.day!==1)nuSet(true,1);jump('home4');setTimeout(()=>addManual(S.sip),500)">Log the first sip<small>the first-sip moment</small></button>
+    <button onclick="nuSet(true,1);S.hv={tab:'day',d:0,w:0,m:0};jump('hist')">Empty History<small>day 1</small></button>
+    <button onclick="nuSet(true,1);S.cg.tab='active';jump('chal')">Welcome Week<small>starts by itself</small></button>
+    <button onclick="nuSet(true,1);S.bdv='prog';jump('badges')">Empty Badges<small>one sip away</small></button>
+    <button onclick="nuSet(true,1);S.wv='rw';jump('wallet')">Empty Wallet<small>how to earn</small></button>
+    <button onclick="nuSet(true,3);S.hv={tab:'week',d:0,w:0,m:0};jump('hist')">Day 3<small>2 days logged, insights next</small></button>
   </div></div>
   <div class="p-sec"><h4>Phase 2 · Settings & profile</h4><div class="p-grid">
     <button onclick="jump('me')">Open Me<small>settings hub</small></button>
