@@ -799,9 +799,11 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 /* New screen: Home for a free user with no bottle (adds water manually) */
 .hf-pill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:99px;background:rgba(11,37,64,.06);color:var(--ink-2);font-size:12.5px;font-weight:800}
 .hf-hero{position:relative;display:grid;grid-template-columns:132px 1fr;align-items:center;gap:14px;margin-top:14px;padding:16px 18px 16px 10px;border-radius:30px;background:radial-gradient(120% 90% at 0 0,#DDF4FB 0%,rgba(255,255,255,.9) 60%);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(11,37,64,.05),0 22px 40px -26px rgba(11,37,64,.4)}
-.hf-glass{width:132px;height:166px;overflow:visible}
-.hf-glass #hfw{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hf-st{justify-self:center;height:174px;width:78px;overflow:visible}
+.hf-st .hfw{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .hf-glass .wv{animation:hfWave 3s ease-in-out infinite}
+.hf-glass .hq-bub circle{animation:hqBub 3.2s ease-in infinite}
+@keyframes hqBub{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-34px);opacity:0}}
 .hf-big{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink);margin-top:6px}
 .hf-of{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.85);border-radius:99px;padding:4px 10px}
 .hf-bar{height:8px;border-radius:99px;background:rgba(11,37,64,.08);margin-top:12px;overflow:hidden}
@@ -1565,6 +1567,10 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .fm-tile.add{justify-content:center;align-items:flex-start;border:1.5px dashed #9CCFE2;background:rgba(10,156,199,.04);box-shadow:none}
 .fm-tile.add .fm-av{box-shadow:none}
 .fm-fab{position:sticky;bottom:22px;z-index:7;display:flex;align-items:center;gap:8px;width:max-content;margin:18px auto 0;padding:0 22px 0 8px;height:50px;border-radius:25px;background:linear-gradient(135deg,#0A9CC7,#0A6F9A);color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 24px rgba(10,111,154,.38),0 2px 6px rgba(10,111,154,.25)}
+#view .pg:has(.fm-fab){display:flex;flex-direction:column}
+#view .pg:has(.fm-fab)>.scr{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:28px}
+#view .pg:has(.fm-fab)>.scr>.fm-fab{margin-top:auto}
+#view .pg:has(.fm-fab)>.scr>:nth-last-child(2){margin-bottom:18px}
 .fm-fab span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2)}
 .fm-fab:active{transform:scale(.96)}
 .fm-fd{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
@@ -4472,10 +4478,10 @@ const HFQ = [['glass', 'Glass', 250], ['cup', 'Cup', 150], ['bottle', 'Bottle', 
 const hfIco = k => k === 'glass' ? `<svg viewBox="0 0 30 34"><path d="M5 3h20l-2.4 27a2.5 2.5 0 0 1-2.5 2.2H9.9a2.5 2.5 0 0 1-2.5-2.2z" fill="#E6F6FC" stroke="#0A86B3" stroke-width="2"/><path d="M7 13h16l-1.6 17H8.6z" fill="#3FC4EA"/></svg>`
   : k === 'cup' ? `<svg viewBox="0 0 30 34"><path d="M4 10h18v13a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#E6F6FC" stroke="#0A86B3" stroke-width="2"/><path d="M22 13h2.5a3.5 3.5 0 0 1 0 7H22" fill="none" stroke="#0A86B3" stroke-width="2"/><path d="M6 15h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#3FC4EA"/><path d="M10 3c-1 2 1 3 0 5M15 3c-1 2 1 3 0 5" stroke="#9BB3C3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`
   : `<svg viewBox="0 0 30 34"><rect x="11" y="1" width="8" height="5" rx="1.5" fill="#0A86B3"/><path d="M10 6h10l2 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V10z" fill="#E6F6FC" stroke="#0A86B3" stroke-width="2"/><path d="M9 16h12v14a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" fill="#3FC4EA"/></svg>`;
-const hfY = () => 156 - 116 * Math.min(1, logged() / GOAL);
+const hfY = () => 192 - 136 * Math.min(1, logged() / GOAL); // water top in the drawn bottle (192 empty, 56 full)
 function hfAdd(ml) { addManual(ml); }
 function hfUpd() {
-  const f = Math.min(1, logged() / GOAL), w = $('#hfw'); if (w) w.style.transform = `translateY(${hfY()}px)`;
+  const f = Math.min(1, logged() / GOAL), w = 0; document.querySelectorAll('.hfw').forEach(e => e.style.transform = `translateY(${hfY()}px)`);
   const b = $('#hfbar'); if (b) b.style.width = f * 100 + '%';
   const sb = $('#hfsub'); if (sb) sb.innerHTML = hfSub();
   const n = $('#hfn'); if (n) n.textContent = S.logs.filter(l => !l.del).length;
@@ -4485,14 +4491,29 @@ def('homefree', { g: 'No bottle · free user', t: 'Home: no bottle (add manually
   <div class="scr" style="padding-top:58px">
     <div class="row"><div class="grow"><div class="sm">Good afternoon,</div><div class="h2">${firstName()}</div></div><span style="display:grid;gap:6px;justify-items:end"><span class="hf-pill">${ic('user', 12)} Free plan</span><button class="pill prem" onclick="go('premium')">${ic('star', 12)} Try Premium</button></span></div>
     <div class="hf-hero" id="ringw">
-      <svg class="hf-glass" viewBox="0 0 132 166" aria-hidden="true"><defs>
-        <clipPath id="hfc"><path d="M56 22h20v8c0 5 4 8 10 11 9 5 14 12 14 22v84a12 12 0 0 1-12 12H44a12 12 0 0 1-12-12V63c0-10 5-17 14-22 6-3 10-6 10-11z"/></clipPath>
-        <linearGradient id="hfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ADAF5"/><stop offset=".6" stop-color="#1AABD8"/><stop offset="1" stop-color="#0A7DAE"/></linearGradient></defs>
-        <ellipse cx="66" cy="162" rx="46" ry="4.5" fill="rgba(11,37,64,.1)"/>
-        <path d="M56 22h20v8c0 5 4 8 10 11 9 5 14 12 14 22v84a12 12 0 0 1-12 12H44a12 12 0 0 1-12-12V63c0-10 5-17 14-22 6-3 10-6 10-11z" fill="rgba(255,255,255,.85)"/>
-        <g clip-path="url(#hfc)"><g id="hfw" style="transform:translateY(${hfY()}px)"><path class="wv" d="M0 6c11-6 22-6 33 0s22 6 33 0 22-6 33 0 22 6 33 0 22-6 33 0v170H0z" fill="url(#hfg)"/></g>
-          <path d="M42 70v74" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-linecap="round"/></g>
-        <path d="M56 22h20v8c0 5 4 8 10 11 9 5 14 12 14 22v84a12 12 0 0 1-12 12H44a12 12 0 0 1-12-12V63c0-10 5-17 14-22 6-3 10-6 10-11z" fill="none" stroke="rgba(11,37,64,.22)" stroke-width="2.2"/><rect x="52" y="4" width="28" height="19" rx="5" fill="#0B2540"/><rect x="52" y="17" width="28" height="3" fill="rgba(255,255,255,.18)"/>
+      <svg class="hf-st" viewBox="0 0 90 200" aria-hidden="true"><defs>
+        <clipPath id="hsc"><path d="M32 36H58C58 44 72 46 72 60V182C72 190 66 194 58 194H32C24 194 18 190 18 182V60C18 46 32 44 32 36Z"/></clipPath>
+        <linearGradient id="hsm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C8690"/><stop offset=".16" stop-color="#C9D0D6"/><stop offset=".27" stop-color="#F4F6F8"/><stop offset=".36" stop-color="#C3CAD1"/><stop offset=".55" stop-color="#8F99A3"/><stop offset=".72" stop-color="#6B7580"/><stop offset=".86" stop-color="#A7B0B8"/><stop offset="1" stop-color="#69737D"/></linearGradient>
+        <linearGradient id="hsk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A4552"/><stop offset=".3" stop-color="#26303B"/><stop offset=".7" stop-color="#141B23"/><stop offset="1" stop-color="#2A3440"/></linearGradient>
+        <linearGradient id="hsw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AD7F4"/><stop offset=".5" stop-color="#2AA6D8"/><stop offset="1" stop-color="#1180B8"/></linearGradient>
+        <pattern id="hsb" width="4" height="2.2" patternUnits="userSpaceOnUse"><rect width="4" height=".5" fill="rgba(255,255,255,.09)"/><rect y="1.3" width="4" height=".4" fill="rgba(0,0,0,.035)"/></pattern>
+        <radialGradient id="hsg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0B2540" stop-opacity=".28"/><stop offset="1" stop-color="#0B2540" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="45" cy="195" rx="36" ry="5" fill="url(#hsg)"/>
+        <path d="M32 36H58C58 44 72 46 72 60V182C72 190 66 194 58 194H32C24 194 18 190 18 182V60C18 46 32 44 32 36Z" fill="url(#hsm)"/>
+        <g clip-path="url(#hsc)">
+          <rect x="0" y="30" width="90" height="170" fill="url(#hsb)"/>
+          <g class="hfw" style="transform:translateY(${hfY()}px)"><rect x="0" y="0" width="90" height="220" fill="url(#hsw)" style="mix-blend-mode:multiply"/><rect x="0" y="0" width="90" height="220" fill="url(#hsw)" opacity=".45"/><rect x="0" y="0" width="90" height="1.6" fill="rgba(235,250,255,.9)"/></g>
+          <path d="M26 62C26 54 30 50 35 47" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M28 70V176" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M18 174H72" stroke="rgba(11,37,64,.28)" stroke-width="1.2"/><path d="M18 175.6H72" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
+          <path d="M45 112c-3 4-4.6 6.4-4.6 8.4a4.6 4.6 0 0 0 9.2 0c0-2-1.6-4.4-4.6-8.4z" fill="none" stroke="rgba(11,37,64,.3)" stroke-width="1.1"/>
+          <path d="M45 112.8c-3 4-4.6 6.4-4.6 8.4a4.6 4.6 0 0 0 9.2 0c0-2-1.6-4.4-4.6-8.4z" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".8"/></g>
+        <path d="M32 36H58C58 44 72 46 72 60V182C72 190 66 194 58 194H32C24 194 18 190 18 182V60C18 46 32 44 32 36Z" fill="none" stroke="rgba(11,37,64,.25)" stroke-width="1"/>
+        <rect x="31" y="31" width="28" height="6" rx="1.5" fill="#5C6670"/><rect x="31" y="31" width="28" height="1.4" fill="rgba(255,255,255,.35)"/>
+        <path d="M37 10C37 2 53 2 53 10" fill="none" stroke="url(#hsk)" stroke-width="4.2" stroke-linecap="round"/>
+        <rect x="29" y="9" width="32" height="23" rx="5" fill="url(#hsk)"/>
+        <rect x="29" y="26" width="32" height="1.3" fill="rgba(255,255,255,.12)"/>
+        <rect x="32" y="11" width="9" height="2.4" rx="1.2" fill="rgba(255,255,255,.22)"/>
       </svg>
       <div>
         <div class="lbl">Today</div>
