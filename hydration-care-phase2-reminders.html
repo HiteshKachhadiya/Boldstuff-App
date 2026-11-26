@@ -1563,6 +1563,9 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .fm-ta.off{background:#EEF2F5;color:var(--ink-3)}
 .fm-tile.add{justify-content:center;align-items:flex-start;border:1.5px dashed #9CCFE2;background:rgba(10,156,199,.04);box-shadow:none}
 .fm-tile.add .fm-av{box-shadow:none}
+.fm-fab{position:sticky;bottom:22px;z-index:7;display:flex;align-items:center;gap:8px;width:max-content;margin:18px auto 0;padding:0 22px 0 8px;height:50px;border-radius:25px;background:linear-gradient(135deg,#0A9CC7,#0A6F9A);color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 24px rgba(10,111,154,.38),0 2px 6px rgba(10,111,154,.25)}
+.fm-fab span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.fm-fab:active{transform:scale(.96)}
 .fm-fd{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
 .fm-fd:last-child{border-bottom:0}
 .fm-fd .fm-av{width:36px;height:36px;font-size:12px}.fm-fd .fm-av .dt{display:none}
@@ -5186,8 +5189,9 @@ def('fam', { g: 'Phase 2 · Family & friends', t: 'Family', r: () => { const F =
         <div class="tp"><span class="fm-av" style="--c:${m.c};box-shadow:0 0 0 2px #fff,0 0 0 4px ${FM_ST[m.st][2]}">${m.ini}</span><span class="nm"><b>${me ? 'You' : m.name}</b><small>${me ? (F.paused ? 'Sharing paused' : firstName()) : m.rel}</small></span></div>
         <div class="sr">${fmChip(me && F.paused ? 'nn' : m.st)}${m.sh && m.sh.streak && m.streak ? `<em>${cgI('fire')}${m.streak}</em>` : ''}</div>
         ${act}</div>`; }).join('')}
-      <button class="fm-tile add" onclick="fmInvite()"><div class="tp"><span class="fm-av" style="--c:#E0F4FA;color:#0A8FBF">${ic('plus', 20, 2.6)}</span><span class="nm"><b>Invite</b><small>No limit</small></span></div></button></div>`
+</div>`
     : feed.length ? `<div class="st-grp mt12">${feed.map(([m, t, tm, k]) => `<div class="fm-fd">${fmAv(m)}<span class="grow"><b>${t}</b><small>${tm}</small></span><span class="fi">${k === 'star' ? cgI('star') : ic(k, 15)}</span></div>`).join('')}</div>` : nuEmpty('clock', 'Nothing yet today', 'Goal moments and nudges in your family show here.')}
+    <button class="fm-fab" onclick="fmInvite()"><span>${ic('plus', 18, 2.8)}</span>Invite</button>
   </div>`; },
   notes: ['Suggested defaults until R-10 is answered: no limit on family size. Creating a family is Premium; joining is free.', 'Hero ring: one segment per person, coloured by status (never amounts). Tiles show each person with a status ring, chip, this week and one quick action: Nudge, or Cheer when they reached the goal. "Today in your family" lists goal moments and nudges.', 'Everyone sees status only (On track / A little behind / Goal done / No update yet). "No update yet" is grey, never "missed".', 'Amounts, streak and care alerts are opt-in by each person. Health details are never shared. Anyone can pause sharing or leave.'], refs: ['R-10', 'FAM-01'] });
 function fmCreate() { if (!fmCan()) return fuBuy('year'); S.fam.has = true; S.fam.m = []; rerender(); toast('Family created', 'Invite as many people as you like', 'user'); setTimeout(fmInvite, 500); }
