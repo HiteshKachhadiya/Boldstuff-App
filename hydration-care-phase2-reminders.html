@@ -2072,6 +2072,41 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .lf-clr{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--accent);text-transform:none;letter-spacing:0}
 .lc4-play{position:relative;display:inline-flex;align-items:center;gap:3px;margin-top:8px;font-size:11px;font-weight:800;color:var(--c);background:var(--bg);border-radius:99px;padding:3px 8px}
 #view .pg:has(> .ls){height:100%}
+#view .pg:has(> .lw){min-height:100%;display:flex;flex-direction:column}
+.lw{flex:1;display:flex;flex-direction:column;padding:50px 20px 26px;background:radial-gradient(120% 45% at 50% 0,var(--tint) 0%,transparent 75%),#F4F8FB}
+.lw-top{display:flex;align-items:center;gap:10px}
+.lw-top .ib{flex:none}
+.lw-tt{flex:1;text-align:center;line-height:1.2}.lw-tt b{display:block;font-size:16px;font-weight:800;color:var(--ink)}.lw-tt small{font-size:12px;font-weight:700;color:var(--ink-3)}
+.lw-sh{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:var(--shadow);flex:none}
+.lw-pg{height:4px;border-radius:99px;background:rgba(11,37,64,.08);margin-top:14px;overflow:hidden}.lw-pg i{display:block;height:100%;border-radius:99px;background:var(--ac);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.lw-card{margin-top:16px;border-radius:28px;background:#fff;box-shadow:0 24px 40px -26px rgba(11,37,64,.45),0 2px 8px rgba(11,37,64,.05);overflow:hidden;animation:lwIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes lwIn{from{opacity:0;transform:translateX(18px) scale(.98)}to{opacity:1;transform:none}}
+.lw-hero{position:relative;height:208px;display:grid;place-items:center;color:#fff;overflow:hidden}
+.lw-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);top:-40px;right:-60px}
+.lw-k{position:absolute;left:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12px;font-weight:800;letter-spacing:.02em}
+.lw-art{position:relative;margin-top:14px}.lw-art .ls-svg{width:210px;height:178px}.lw-art .ls-emo{font-size:92px}
+.lw-hero .ls-trophy{position:relative}
+.lw-body{padding:18px 20px 18px}.lw-body.c{text-align:center}
+.lw-big{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ac)}
+.lw-sub{font-size:13.5px;font-weight:700;color:var(--ink-3);margin-top:5px}
+.lw-t{font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-top:14px;line-height:1.3}
+.lw-p{font-size:14.5px;line-height:1.55;color:var(--ink-2);margin-top:6px;font-weight:500}
+.lw-q{font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.lw-mf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.lw-mf button{height:50px;border-radius:16px;font-size:16px;font-weight:800;background:var(--tint);color:var(--ac);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,transparent)}
+.lw-mf button:last-child{background:var(--ac);color:#fff;box-shadow:none}
+.lw-ans{display:inline-flex;align-items:center;gap:5px;margin-top:12px;height:30px;padding:0 12px;border-radius:99px;font-size:13.5px;font-weight:800;animation:bdPop .5s cubic-bezier(.2,1.4,.4,1)}
+.lw-ans.f{background:#E3F6EA;color:#0F7A3D}.lw-ans.m{background:#FDECEC;color:#B42318}
+.lw-src{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;padding:10px 12px;border-radius:14px;background:#F4F8FB;text-align:left;color:var(--ink-3)}
+.lw-src .sl{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#E3F6EA;color:#0F7A3D;font-size:13px;font-weight:800;flex:none}
+.lw-src small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.lw-src b{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-nav{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:18px}
+.lw-pv{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:var(--shadow);flex:none}
+.lw-pv:disabled{opacity:.35;box-shadow:none}
+.lw-dots{flex:1;display:flex;justify-content:center;align-items:center;gap:5px}.lw-dots i{width:6px;height:6px;border-radius:99px;background:rgba(11,37,64,.15);transition:all .3s}.lw-dots i.d{background:color-mix(in srgb,var(--ac) 45%,transparent)}.lw-dots i.on{width:18px;background:var(--ac)}.lw-dots b{font-size:13px;color:var(--ink-3)}
+.lw-nx{display:inline-flex;align-items:center;gap:6px;height:50px;padding:0 22px;border-radius:99px;background:var(--ac);color:#fff;font-size:15px;font-weight:800;box-shadow:0 12px 20px -12px var(--ac);flex:none}
+.lw-end{display:grid;gap:4px;margin-top:auto;padding-top:18px}
 .ls{position:relative;min-height:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:50px 20px 26px;color:#fff;overflow:hidden}
 .ls::before{content:"";position:absolute;right:-90px;top:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 65%);pointer-events:none}
 .ls-bars{position:relative;display:flex;gap:4px}
@@ -3995,24 +4030,31 @@ S.ls = { cat: 'sci', i: 0, rev: {} };
 const lsCards = () => lnAll().filter(c => c.type === S.ls.cat);
 function lsOpen(cat) { S.ls.cat = cat; S.ls.i = 0; go('lstory'); }
 function lsGo(d) { const n = lsCards().length; S.ls.i = Math.max(0, Math.min(n, S.ls.i + d)); const c = lsCards()[S.ls.i]; if (c) S.ln.read[c.id] = true; rerender(); }
-def('lstory', { g: 'Phase 2 · Learn & share', t: 'Learn story', r: () => { const L = lsCards(), i = S.ls.i, [tn, , , gr] = LN_T[S.ls.cat], c = L[i];
-  const bars = `<div class="ls-bars">${L.map((_, k) => `<i><b style="width:${k < i ? 100 : k === i ? 100 : 0}%" class="${k === i ? 'run' : ''}"></b></i>`).join('')}<i><b style="width:${i >= L.length ? 100 : 0}%"></b></i></div>`;
-  const head = `<div class="ls-hd"><span class="ls-cat">${lnI(S.ls.cat, 16)} ${tn}</span><span class="ls-ct">${Math.min(i + 1, L.length)} / ${L.length}</span><button class="ls-x" onclick="back()" aria-label="Close">${ic('x', 18)}</button></div>`;
-  if (!c) { const nx = ['sci', 'tip', 'ayu', 'mf'].find(k => k !== S.ls.cat); return `<div class="ls" style="background:${gr}">${bars}${head}<div class="ls-end"><div class="ls-trophy">${cgI('star').replace('<svg', '<svg width="56" height="56"')}</div><h2>All ${L.length} ${tn.toLowerCase()} cards done!</h2><p>Nice. A little knowledge a day keeps the habit going.</p>
-    <button class="ls-cta" onclick="S.ls.cat='${nx}';S.ls.i=0;rerender()">Next: ${LN_T[nx][0]} ${ic('back', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button><button class="ls-ghost" onclick="back()">Back to Learn</button></div></div>`; }
+def('lstory', { g: 'Phase 2 · Learn & share', t: 'Learn story', r: () => { const L = lsCards(), i = S.ls.i, [tn, ac, tint, gr] = LN_T[S.ls.cat], c = L[i], n = L.length;
+  const nxI = ic('back', 15).replace('<svg', '<svg style="transform:rotate(180deg)"');
+  const head = `<div class="lw-top"><button class="ib" onclick="back()" aria-label="Back">${ic('back', 22)}</button><div class="lw-tt"><b>${tn}</b><small>${c ? `Card ${i + 1} of ${n}` : 'All done'}</small></div>${c ? `<button class="lw-sh" onclick="shOpen({kind:'fact',id:'${c.id}'})" aria-label="Share">${shIc(17)}</button>` : '<span class="lw-sh" style="visibility:hidden"></span>'}</div>
+    <div class="lw-pg" style="--ac:${ac}"><i style="width:${Math.min(100, (c ? i + 1 : n) / n * 100)}%"></i></div>`;
+  if (!c) { const nx = ['sci', 'tip', 'ayu', 'mf'].find(k => k !== S.ls.cat); return `<div class="lw" style="--ac:${ac};--tint:${tint}">${head}
+    <div class="lw-card"><div class="lw-hero" style="background:${gr}"><span class="lw-glow"></span><div class="ls-trophy">${cgI('star').replace('<svg', '<svg width="56" height="56"')}</div></div>
+      <div class="lw-body c"><div class="lw-t" style="margin-top:0">All ${n} ${tn.toLowerCase()} cards done!</div><p class="lw-p">Nice. A little knowledge a day keeps the habit going.</p></div></div>
+    <div class="lw-end"><button class="btn p" onclick="S.ls.cat='${nx}';S.ls.i=0;rerender()">Next: ${LN_T[nx][0]} ${nxI}</button><button class="btn g" onclick="back()">Back to Learn</button></div></div>`; }
   S.ln.read[c.id] = true;
   const sh = LS_SHORT[c.id], tip = c.type === 'tip', mf = c.type === 'mf', rv = S.ls.rev[c.id];
   const art = mf ? lsArt('mf') : tip ? `<div class="ls-emo">${LS_EMO[+c.id.slice(1)] || '💧'}</div>` : lsArt(sh[3]);
-  const body = mf ? `<div class="ls-q">“${c.title}”</div>${rv ? `<span class="ls-ans ${c.fact ? 'f' : 'm'}">${c.fact ? "It's a fact" : "It's a myth"}</span><p class="ls-p">${c.body}</p>` : `<div class="ls-mf"><button onclick="event.stopPropagation();S.ls.rev['${c.id}']=1;rerender()">Myth</button><button onclick="event.stopPropagation();S.ls.rev['${c.id}']=1;rerender()">Fact</button></div>`}`
-    : tip ? `<div class="ls-big">Tip ${+c.id.slice(1) + 1}</div><div class="ls-t">${c.title}</div><p class="ls-p">${c.body}</p>`
-    : `<div class="ls-big">${sh[0]}</div><div class="ls-sub">${sh[1]}</div>${sh[0] === c.title ? '' : `<div class="ls-t">${c.title}</div>`}<p class="ls-p">${sh[2]}</p>`;
-  return `<div class="ls" style="background:${gr}">${bars}${head}
-    <div class="ls-tap"><span onclick="lsGo(-1)"></span><span onclick="lsGo(1)"></span></div>
-    <div class="ls-art" key="${c.id}">${art}</div>
-    <div class="ls-txt">${body}</div>
-    <div class="ls-ft"><button class="ls-more" onclick="lnOpen('${c.id}')">${ic('info', 14)} Source & more</button><button class="ls-more" onclick="shOpen({kind:'fact',id:'${c.id}'})">${shIc(14)} Share</button><button class="ls-next" onclick="lsGo(1)">${i === L.length - 1 ? 'Finish' : 'Next'} ${ic('back', 14).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div>
+  const kick = mf ? 'Myth or fact?' : tip ? `Tip ${+c.id.slice(1) + 1}` : S.ls.cat === 'ayu' ? 'Old wisdom' : 'Did you know?';
+  const body = mf ? `<div class="lw-q">“${c.title}”</div>${rv ? `<span class="lw-ans ${c.fact ? 'f' : 'm'}">${c.fact ? ic('check', 14, 3) + " It's a fact" : ic('x', 14, 3) + " It's a myth"}</span><p class="lw-p">${c.body}</p>` : `<p class="lw-p" style="opacity:.75">What do you think?</p><div class="lw-mf"><button onclick="S.ls.rev['${c.id}']=1;rerender()">Myth</button><button onclick="S.ls.rev['${c.id}']=1;rerender()">Fact</button></div>`}`
+    : tip ? `<div class="lw-t" style="margin-top:0">${c.title}</div><p class="lw-p">${c.body}</p>`
+    : `<div class="lw-big">${sh[0]}</div><div class="lw-sub">${sh[1]}</div>${sh[0] === c.title ? '' : `<div class="lw-t">${c.title}</div>`}<p class="lw-p">${sh[2]}</p>`;
+  const src = !mf || rv ? `<button class="lw-src" onclick="lnOpen('${c.id}')"><span class="sl">${c.conf === 'part' ? '◐' : ic('check', 13, 3)}</span><span class="grow"><small>Source</small><b>${c.src}</b></span>${nxI}</button>` : '';
+  const dots = n <= 12 ? `<div class="lw-dots">${L.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'd' : ''}"></i>`).join('')}</div>` : `<div class="lw-dots"><b>${i + 1} / ${n}</b></div>`;
+  return `<div class="lw" style="--ac:${ac};--tint:${tint}">${head}
+    <div class="lw-card" key="${c.id}">
+      <div class="lw-hero" style="background:${gr}"><span class="lw-glow"></span><span class="lw-k">${lnI(S.ls.cat, 13)} ${kick}</span><div class="lw-art">${art}</div></div>
+      <div class="lw-body">${body}${src}</div>
+    </div>
+    <div class="lw-nav"><button class="lw-pv" onclick="lsGo(-1)" ${i === 0 ? 'disabled' : ''} aria-label="Previous card">${ic('back', 18)}</button>${dots}<button class="lw-nx" onclick="lsGo(1)">${i === n - 1 ? 'Finish' : 'Next'} ${nxI}</button></div>
   </div>`; },
-  notes: ['Tapping a category in Learn opens it as short, full-screen stories: one card per slide, a moving picture, one big number and one or two short lines. Tap the right side for next and the left side for back.', 'Myth or Fact slides ask the user to guess first, then show the answer.', '"Source & more" opens the full card with its source. The last slide says the category is done and suggests the next one.', 'Short text is a trimmed version of the same facts in water-intake-research-report.html; nothing new is claimed.'], refs: ['SRS 11.1', 'CON-01'] });
+  notes: ['Tapping a category in Learn opens it as a short lesson: one card at a time with a moving picture on top, one big number, a title and one or two short lines, plus its source. Previous and Next buttons move between cards; a thin bar and dots show progress.', 'Myth or Fact slides ask the user to guess first, then show the answer.', '"Source & more" opens the full card with its source. The last slide says the category is done and suggests the next one.', 'Short text is a trimmed version of the same facts in water-intake-research-report.html; nothing new is claimed.'], refs: ['SRS 11.1', 'CON-01'] });
 /* Horizontal rows: drag with the mouse (desktop demo), wheel scrolls sideways, dots follow the position */
 function ltpDots(r) { const n = r.children.length, i = Math.round(r.scrollLeft / ((r.scrollWidth - r.clientWidth) || 1) * (n - 1)), d = r.nextElementSibling; if (d && d.classList.contains('ltp-dots')) [...d.children].forEach((x, k) => x.classList.toggle('on', k === i)); }
 function ltpGo(d) { const r = $('#view .ltp'); if (!r) return; const w = r.querySelector('button').offsetWidth + 10, a = r.scrollLeft, b = Math.max(0, Math.min(r.scrollWidth - r.clientWidth, a + d * w)), t0 = performance.now(); r.style.scrollSnapType = 'none';
