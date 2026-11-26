@@ -636,6 +636,11 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .goalcard .gv{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:6px}
 .goalcard .gv small{font-size:17px;font-weight:700;opacity:.85;margin-left:4px;letter-spacing:0}
 .goalcard .gs{font-size:13.5px;opacity:.95;margin-top:8px;line-height:1.45}
+.goalcard .gc-rg{margin:30px 2px 0}
+.goalcard .gc-rg::before{background:linear-gradient(90deg,#fff,#E6F9FF) 0 0/var(--p) 100% no-repeat,rgba(255,255,255,.25)}
+.goalcard .gc-rg input::-webkit-slider-thumb{box-shadow:0 4px 12px rgba(4,40,70,.45),inset 0 0 0 8px #0B7FB0}
+.goalcard .gc-rg .mk span{color:#fff;opacity:.9}.goalcard .gc-rg .mk i{background:rgba(255,255,255,.85)}
+.goalcard .gc-rgl{color:rgba(255,255,255,.8)}
 .goalcard .gadj{display:flex;gap:8px;margin-top:12px}
 .goalcard .gadj button{flex:1;height:38px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:13.5px}
 .goalmini{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);font-size:13.5px;color:var(--ink)}
@@ -867,6 +872,7 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .pc-bt button i{width:8px;height:8px;border-radius:50%}
 .pc-hot{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;background:#FFE9D6;color:#A04A0B;font-size:11.5px;font-weight:800;margin-left:6px}
 .rm-ban{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:12px 14px;border-radius:20px;background:#E6F6FC;border:1.5px solid rgba(10,156,199,.3);text-align:left}
+.rm-top .rm-ban{margin:14px 0 0}
 .rm-ban.warn{background:#FFF6E8;border-color:rgba(245,158,11,.4)}
 .rm-ban b{display:block;font-size:14.5px;color:var(--ink)}.rm-ban small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:1px}
 .rm-ban .go{font-size:13px;font-weight:800;color:#fff;background:#0A9CC7;border-radius:99px;padding:7px 12px;flex:none}
@@ -1698,6 +1704,7 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .tb-qs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;background:#F2F6F9;font-size:13px;font-weight:800;color:var(--ink)}
 .tb-qs button small{font-size:10.5px;font-weight:600;color:var(--ink-3)}
 .tb-qs button.p{background:#E0F4FA;box-shadow:inset 0 0 0 1.5px #0A9CC7}
+.h4-soc{margin-top:16px}.h4-soc>:first-child{margin-top:0}
 .tb-ch{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#FFF1EA,#fff);box-shadow:var(--shadow);text-align:left;font-size:13px;font-weight:700;color:var(--ink-2)}
 .tb-ch .ti{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#F97316,#DC2626);color:#fff}.tb-ch .ti svg{width:15px;height:15px}
 .tb-ch b{color:var(--ink)}
@@ -2846,9 +2853,11 @@ def('day', { g: 'Flow A · First tap', t: 'Your day', r: () => { const last = S.
     <div class="mt20"><div class="h3" style="font-size:15px">On weekends?</div><div class="chips mt8">${[['same', 'Same', 'as weekdays'], ['later', 'Later', '+2 hours'], ['off', 'Off', 'no reminders']].map(([k, l, sm]) => `<button class="chip ${S.rm.wk === k ? 'on' : ''}" onclick="S.rm.wk='${k}';rerender()">${l}<small>${sm}</small></button>`).join('')}</div></div>
     <div class="goalcard mt24">
       <div class="gl">Your daily goal</div>
-      <div class="gv">${GOAL.toLocaleString('en-IN')}<small>ml</small></div>
-      <div class="gs"><b>${SLOTS} sips of ${SIP} ml</b>, from ${fmtT(S.firstSip)} to ${fmtT(last)}. The last one is an hour before bed.</div>
-      <div class="gadj"><button onclick="S.goalAdj-=100;recalc();rerender()" ${GOAL <= 1800 ? 'disabled style="opacity:.4"' : ''}>− 100 ml</button><button onclick="S.goalAdj+=100;recalc();rerender()" ${GOAL >= 4000 ? 'disabled style="opacity:.4"' : ''}>+ 100 ml</button></div>
+      <div class="gv"><span id="dgN">${GOAL.toLocaleString('en-IN')}</span><small>ml</small></div>
+      <div class="gs"><b id="dgS">${SLOTS} sips of ${SIP} ml</b>, from ${fmtT(S.firstSip)} to ${fmtT(last)}. The last one is an hour before bed.</div>
+      ${(() => { const hot = S.rm && S.rm.hot ? 250 : 0, sug = baseGoal(), g = Math.max(1800, Math.min(4000, GOAL - hot)); return `<div class="st-rg gc-rg" style="--p:${(g - 1800) / 22}%"><input type="range" min="1800" max="4000" step="50" value="${g}" oninput="dgSlide(this)" onchange="dgSlide(this,1)" aria-label="Daily goal in ml">
+        <button class="mk" style="left:${(sug - 1800) / 22}%;--mp:${(sug - 1800) / 2200}" onclick="S.goalAdj=0;recalc();rerender()" aria-label="Back to suggested"><i></i><span>Suggested</span></button></div>
+      <div class="st-rgl gc-rgl"><span>1.8 L</span><span>Drag to change</span><span>4 L</span></div>`; })()}
     </div>
     ${big ? `<div class="note warn mt12">${ic('info', 18)}<span>One sip is 250 ml at most, so ${SLOTS} sips won't reach this goal. Choose a shorter gap between sips.</span></div>` : ''}
     ${hc ? `<div class="note warn mt12">${ic('info', 18)}<span>You listed a health condition. Please confirm this amount with your doctor.</span></div>` : ''}
@@ -2877,6 +2886,9 @@ function setGoalV(v) { v = Math.max(1800, Math.min(4000, Math.round(v / 10) * 10
   t.innerHTML = d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} ml vs suggested ${sug.toLocaleString('en-IN')}` : `${ic('check', 11, 3)} Suggested for you`; t.style.background = d ? '#EEE9FE' : '#E3F6EA'; t.style.color = d ? '#5B21B6' : '#0F7A3D';
   $('#ggo').innerHTML = `${ic('check', 18, 2.6)} Save · ${(v / 1000).toFixed(2).replace(/0$/, '')} L a day`; }
 function saveGoal() { const v = S.gv; S.goalAdj = v - goalParts().raw; recalc(); if (S.bots) S.bots[S.botI].sip = S.sip; closeLayer(); render(); toast('Goal saved', `${GOAL.toLocaleString('en-IN')} ml a day · ${S.sip} ml per tap`, 'drop'); }
+function dgSlide(el, done) { const P = goalParts(), sug = baseGoal(); let v = +el.value; if (Math.abs(v - sug) <= 50) { v = sug; el.value = v; }
+  S.goalAdj = v - P.raw; recalc(); el.parentNode.style.setProperty('--p', (v - 1800) / 22 + '%');
+  const n = $('#dgN'), t = $('#dgS'); if (n) n.textContent = GOAL.toLocaleString('en-IN'); if (t) t.textContent = `${SLOTS} sips of ${SIP} ml`; if (done) rerender(); }
 function finishSetup() { recalc(); if (S.hasBottle) return goRaw('ready'); preset('homefree'); goRaw('homefree'); }
 
 const miniHome = () => `<div class="mhome"><span class="g">Good afternoon,<b>${firstName()}</b></span><span class="pl">PREMIUM</span>
@@ -4118,15 +4130,15 @@ function botRename(i, fresh) { const b = S.bots[i]; S.bnI = i;
     ${fresh ? '' : `<button class="btn g" onclick="botSheet()">Cancel</button>`}</div>`;
   setTimeout(() => { const x = $('#bnIn'); if (x) { x.focus(); botNameChk(); } }, 50); }
 function botNameChk() { const x = $('#bnIn'), v = x.value.trim(), dup = !!v && S.bots.some((b, k) => k !== S.bnI && b.nick.toLowerCase() === v.toLowerCase());
-  $('#bnCt').textContent = x.value.length + '/16'; const go = $('#bnGo'), m = $('#bnMsg');
-  m.textContent = !v ? 'Type a name or pick one below.' : dup ? 'You already have a bottle with this name.' : 'Shows on Home, widgets and History.'; m.style.color = dup ? '#B42318' : '';
-  go.disabled = !v || dup; go.style.opacity = go.disabled ? .45 : 1;
+  $('#bnCt').textContent = x.value.length + '/16'; const go = $('#bnGo'), m = $('#bnMsg'), inl = !go;
+  m.textContent = !v ? 'Type a name or pick one below.' : dup ? 'You already have a bottle with this name.' : inl ? 'Saved. Shows on Home, widgets and History.' : 'Shows on Home, widgets and History.'; m.style.color = dup ? '#B42318' : '';
+  if (go) { go.disabled = !v || dup; go.style.opacity = go.disabled ? .45 : 1; }
   document.querySelectorAll('.bn-sg button').forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === v.toLowerCase())); }
 function botNameSave(i, fresh) { const v = $('#bnIn').value.trim(); if (!v) return; S.bots[i].nick = v; closeLayer();
   if (fresh) { botSwitch(i, true); toast(`${v} bottle added`, 'Home now shows this bottle', 'check'); } else { render(); toast('Bottle renamed', v, 'edit'); setTimeout(botSheet, 300); } }
 function botTapOther() { const run = () => { botsInit(); botSwitch((S.botI + 1) % S.bots.length, true); tapLog('open'); };
   if (S.cur !== 'home4') { jump('home4'); setTimeout(run, 400); } else run(); }
-def('home4', { g: 'Phase 2 · Reminders & daily plan', t: 'Home + daily plan', r: () => { botsInit(); return SC.home2.r().replace('<div class="row"><div class="grow"><div class="sm">Good afternoon,</div>', `<div class="row"><button class="st-avh" onclick="go('me')" aria-label="Me and settings">${stIni()}</button><div class="grow" onclick="go('me')" style="cursor:pointer"><div class="sm">Good afternoon,</div>`).replace('<div class="lvhero" id="ringw">', botStrip() + '<div class="lvhero mt12" id="ringw">').replace('<div class="lbl">In your bottle</div>', `<div class="lbl">${S.bots[S.botI].nick} bottle</div>`).replace('<div id="lvcard">', '<div id="planwrap">' + planCard() + '</div><div id="lvcard">').replace(/(<button class="pill prem"[^>]*>[\s\S]*?<\/button>)/, m => m + `<button class="pill pts" onclick="S.cg.tab='active';go('chal')">${ic('star', 12)} ${S.pt.bal.toLocaleString('en-IN')} pts</button>`).replace(`onclick="S.mf.i=0;go('myth')"`, `onclick="lnOpen(lnToday())"`).replace("Today's Myth or Fact", "Today's card · Learn").replace('<div class="list mt16" id="logl">', `<div class="hs-link"><span>Today's sips</span><button onclick="S.hv.tab='day';S.hv.d=0;go('hist')">See history ${ic('back', 13).replace('<svg', '<svg style="transform:rotate(180deg)"')}</button></div><div class="list mt8" id="logl">`).replace('<span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}${S.rm.inbox.some(x => x.sent) ? '<i></i>' : ''}</button><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"`); },
+def('home4', { g: 'Phase 2 · Reminders & daily plan', t: 'Home + daily plan', r: () => { botsInit(); return SC.home2.r().replace('<div class="row"><div class="grow"><div class="sm">Good afternoon,</div>', `<div class="row"><button class="st-avh" onclick="go('me')" aria-label="Me and settings">${stIni()}</button><div class="grow" onclick="go('me')" style="cursor:pointer"><div class="sm">Good afternoon,</div>`).replace('<div class="lvhero" id="ringw">', botStrip() + '<div class="lvhero mt12" id="ringw">').replace('<div class="lbl">In your bottle</div>', `<div class="lbl">${S.bots[S.botI].nick} bottle</div>`).replace('<div id="lvcard">', '<div id="planwrap">' + planCard() + '</div><div id="lvcard">').replace(/(<button class="pill prem"[^>]*>[\s\S]*?<\/button>)/, m => m + `<button class="pill pts" onclick="S.cg.tab='active';go('chal')">${ic('star', 12)} ${S.pt.bal.toLocaleString('en-IN')} pts</button>`).replace(`onclick="S.mf.i=0;go('myth')"`, `onclick="lnOpen(lnToday())"`).replace("Today's Myth or Fact", "Today's card · Learn").replace('<div class="list mt16" id="logl">', '<div class="list mt8" id="logl" style="display:none">').replace('<span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"', `<button class="rm-bell" onclick="go('rinbox')" aria-label="Reminders">${ic('bell', 19)}${S.rm.inbox.some(x => x.sent) ? '<i></i>' : ''}</button><span style="display:grid;gap:5px;justify-items:end"><button class="pill prem"`); },
   after: () => runXray(),
   notes: ['Home B with the time targets card added above the stats. Home B itself is unchanged.', 'Inside a target: progress, a "By now" marker showing where you should be at this time, On track or "N sips behind", and time left.', 'Between targets: the next target and how the earlier ones went. After the last one: a summary for the day.', 'Near the end of a target, if behind, the app never says "drink it all now": missed amounts don\'t carry over (research report: kidneys clear only about 1 L an hour).', 'Try it: Simulate → "Time targets: clock" to move the demo time, then tap the bottle or add water by hand.'],
   refs: ['Time targets', 'Home'],
@@ -4572,7 +4584,7 @@ def('me', { g: 'Phase 2 · Settings & profile', t: 'Me', r: () => { botsInit(); 
       ${stRow({ i: ic('user', 18), t: 'Profile', s: `${S.age} yrs · ${S.weight} kg · ${S.city}`, v: '', on: "stEdit()" })}
       ${stRow({ i: ic('star', 18), b: '#FFF3D1', c: '#B58410', t: 'Premium & plan', s: S.fu && !S.paid ? 'Basics free forever · upgrade any time' : S.paid ? (S.plan === 'life' ? 'Pay once · never renews' : 'Renews 17 Nov 2027') : 'Free until 9 Dec', v: stPlanLbl(), on: "go('splan')" })}
       ${S.fu && !S.paid ? stRow({ i: ic('gift', 18), b: '#EEEAFE', c: '#6D28D9', t: 'Points & rewards', s: 'Part of Premium', v: ic('lock', 13), on: "go('wallet')" }) : stRow({ i: ic('gift', 18), b: '#EEEAFE', c: '#6D28D9', t: 'Points & rewards', s: S.pt.bal >= 500 ? `Worth ${Math.floor(S.pt.bal / 500)} month${S.pt.bal >= 1000 ? 's' : ''} of Premium` : `${500 - S.pt.bal} pts to your first free month`, v: S.pt.bal.toLocaleString('en-IN'), on: "go('wallet')" })}
-      ${stRow({ i: ic('shield', 18), b: '#E3F6EA', c: '#12A150', t: 'Privacy & data', s: 'Export, delete, what we store', v: '', on: "go('sdata')" })}
+      ${stRow({ i: ic('shield', 18), b: '#E3F6EA', c: '#12A150', t: 'Privacy & data', s: 'What we store, delete account', v: '', on: "go('sdata')" })}
     </div>
     <div class="st-sec">Support</div>
     <div class="st-grp">
@@ -4692,14 +4704,19 @@ def('sday', { g: 'Phase 2 · Settings & profile', t: 'Day & sleep', r: () => { c
   notes: ['Wake, first sip, home, sleep and sip gap as quick pickers. The strip shows sleep, the reminder window and the at-home part at a glance.', 'Sip slots and reminders follow from the next hydration day, which starts at wake-up (SCH-03).', 'Weekend setting is the same one used by reminders; quiet hours link to Reminder settings.'], refs: ['SCH-03', 'NOT-04'] });
 
 /* ---- My bottles ---- */
-function stBotEdit(i) { const b = S.bots[i], N = ['Office', 'Gym', 'Home', 'Car', 'Bedside', 'College'];
-  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet st-sh"><div class="grab"></div>
-    <div class="row" style="gap:12px"><img src="${BOTTLES[b.model]}" alt="" style="width:40px;height:64px;object-fit:contain"><div class="grow"><div class="h2">${b.nick} bottle</div><div class="xs">${mName(b.model)}</div></div></div>
-    <div class="st-ch mt16" style="font-size:14px">Name <small><button style="background:none;color:var(--accent);font-weight:800;font-size:12px" onclick="botRename(${i})">✎ Type your own</button></small></div><div class="st-cg">${N.map(n => `<button class="${b.nick === n ? 'on' : ''}" onclick="S.bots[${i}].nick='${n}';stBotEdit(${i});rerender()">${n}</button>`).join('')}</div>
+function stBotEdit(i) { const b = S.bots[i]; S.bnI = i;
+  $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer();rerender()"></div><div class="sheet st-sh"><div class="grab"></div>
+    <div class="row" style="gap:12px"><img src="${BOTTLES[b.model]}" alt="" style="width:40px;height:64px;object-fit:contain"><div class="grow"><div class="h2"><span id="bnHd">${b.nick}</span> bottle</div><div class="xs">${mName(b.model)}</div></div></div>
+    <div class="st-ch mt16" style="font-size:14px">Name</div>
+    <div class="bn-f mt8"><input id="bnIn" maxlength="16" value="${b.nick}" placeholder="Bottle name" oninput="stBotNm(${i})" aria-label="Bottle name"><span id="bnCt">${b.nick.length}/16</span></div>
+    <div class="bn-sg">${BN_SUG.map(n => `<button class="${b.nick.toLowerCase() === n.toLowerCase() ? 'on' : ''}" onclick="document.getElementById('bnIn').value='${n}';stBotNm(${i})">${n}</button>`).join('')}</div>
+    <p class="xs mt8" id="bnMsg">Type a name or tap one. Saves as you go.</p>
     <div class="st-ch mt16" style="font-size:14px">Sip size for this bottle</div><div class="st-seg" style="--n:4">${[100, 150, 200, 250].map(v => `<button class="${b.sip === v ? 'on' : ''}" onclick="S.bots[${i}].sip=${v};if(${i}===S.botI)S.sip=${v};stBotEdit(${i});rerender()">${v} ml</button>`).join('')}</div>
     ${S.st.defB !== i ? `<button class="btn s mt16" onclick="S.st.defB=${i};closeLayer();rerender();toast('${b.nick} is your default','Home opens on this bottle','drop')">Make default</button>` : `<p class="xs c mt16">${ic('check', 12, 3)} Home opens on this bottle</p>`}
     ${S.bots.length > 1 ? `<button class="rmv" onclick="stBotRm(${i})">Remove this bottle</button>` : ''}
-    <button class="btn g" onclick="closeLayer()">Done</button></div>`; }
+    <button class="btn g" onclick="closeLayer();rerender()">Done</button></div>`; }
+function stBotNm(i) { botNameChk(); const v = $('#bnIn').value.trim(), dup = !!v && S.bots.some((b, k) => k !== i && b.nick.toLowerCase() === v.toLowerCase());
+  if (v && !dup) { S.bots[i].nick = v; $('#bnHd').textContent = v; } }
 function stBotRm(i) { const b = S.bots[i];
   $('#layer').innerHTML = `<div class="scrim" onclick="closeLayer()"></div><div class="sheet st-sh"><div class="grab"></div><div class="h2">Remove ${b.nick} bottle?</div>
     <p class="sm mt8">Sips from this bottle stay in your history. The bottle is released, so someone else can claim it with a tap.</p>
@@ -4773,12 +4790,11 @@ def('sdata', { g: 'Phase 2 · Settings & profile', t: 'Privacy & data', r: () =>
     <div class="list">${tg('loc', 'City weather', 'Raises your goal on very hot days')}${tg('an', 'Help improve the app', 'Anonymous usage, no health data')}${tg('mk', 'Offers & news', 'Bottle launches and coupons')}</div>
     <div class="st-sec">Your data</div>
     <div class="st-grp">
-      ${stRow({ i: ic('download', 18), t: 'Export my data', s: 'CSV or PDF, saved to your phone', on: 'stExport()', v: '' })}
       ${stRow({ i: ic('x', 18), b: '#FDECEC', c: '#D93B3B', t: 'Delete account', red: true, s: '30 days to change your mind', on: 'stDelete()', v: '' })}
     </div>
     <p class="xs c mt12"><a style="color:var(--accent);font-weight:700;cursor:pointer" onclick="toast('Privacy policy','Opens boldstuff.in/privacy','shield')">Privacy policy</a> · <a style="color:var(--accent);font-weight:700;cursor:pointer" onclick="toast('Terms','Opens boldstuff.in/terms','info')">Terms</a></p>
   </div>`; },
-  notes: ['Plain words on what is kept and why. Health is optional and used only for the doctor note and safe limits.', 'Three choices: city weather (hot-day goal), anonymous analytics, offers. Export as CSV or PDF.', 'Delete is two steps (what you lose, then OTP), with a 30-day grace period shown on Me with a "Keep it" button. Bottles are released after deletion.', 'The "we don\'t sell it" line needs legal sign-off before launch.'], refs: ['DPDP Act 2023', 'SET-05'] });
+  notes: ['Plain words on what is kept and why. Health is optional and used only for the doctor note and safe limits.', 'Three choices: city weather (hot-day goal), anonymous analytics, offers.', 'Delete is two steps (what you lose, then OTP), with a 30-day grace period shown on Me with a "Keep it" button. Bottles are released after deletion.', 'The "we don\'t sell it" line needs legal sign-off before launch.'], refs: ['DPDP Act 2023', 'SET-05'] });
 
 /* ---- Help ---- */
 const ST_FAQ = [
@@ -5151,6 +5167,9 @@ def('wsum', { g: 'Phase 2 · History', t: 'Weekly summary', r: () => {
   notes: ['Sent Sunday 7 PM (inside waking hours, never in quiet hours), once a week. Can be turned off in Reminder settings.', 'Calm verdict (steady / good / slower, that\'s okay / quiet), days on goal with rest days striped, average, time of day with most water, longest run, and one gentle comparison with last week.', 'One pattern if there is one (quiet afternoons), otherwise what went well. One tip that fits the week, taken only from Learn cards (research report), with its source. One small goal for next week, never "drink more than your goal".', 'Fewer than 3 days logged: short version, no comparison. New user: "your first summary comes on Sunday". Health condition: no push to drink more, doctor note.'], refs: ['NOT-08', 'HIS-04'] });
 /* Home: "Your week is ready" card after the Sunday notification */
 const wsCard = () => S.ws.ready && !S.ws.x ? (W => `<button class="wk-rd" onclick="go('wsum')"><span class="ti">${ic('star', 18)}</span><span class="grow"><b>Your week is ready</b><small>${W.few ? 'A quiet week · one easy idea' : `${W.met} of 7 days on goal`}</small></span><span class="go">Open</span><span class="x" onclick="event.stopPropagation();S.ws.x=true;rerender()" aria-label="Dismiss">${ic('x', 16)}</span></button>`)(wsData()) : '';
+/* Reminder banners sit at the top of Home (under the greeting), not inside the plan card */
+const _rmBan = rmBanners; rmBanners = () => S.cur === 'home4' ? '' : _rmBan();
+const _rmTopH4 = SC.home4.r; SC.home4.r = () => { const h = _rmTopH4(), b = _rmBan(); return b ? h.replace('<div class="lvhero', `<div class="rm-top">${b}</div><div class="lvhero`) : h; };
 const _wsH4 = SC.home4.r; SC.home4.r = () => { const h = _wsH4(), c = wsCard(); return c ? h.replace('<div id="planwrap">', c + '<div id="planwrap">') : h; };
 /* History › Week: a link to the summary for finished weeks */
 const _wsHist = SC.hist.r;
@@ -5385,7 +5404,7 @@ function tbRender() { const bar = $('#tabbar'), v = $('#view'), t = TB_ROOT[S.cu
   v.classList.add('has-tb'); bar.className = 'on ' + S.platform;
   const D = tbDots(), it = (k, l) => `<button class="tb-i ${t === k ? 'on' : ''}" onclick="tbGo('${k}')" aria-label="${l}"><span class="ic">${TB_SV[k]}${D[k] && t !== k ? '<i class="dot"></i>' : ''}</span>${l}</button>`;
   const ok = Date.now() - S.tb.flash < 1600, pulse = nuD1() && !logged();
-  bar.innerHTML = it('home', 'Home') + it('hist', 'History') + `<button class="tb-log ${ok ? 'ok' : ''} ${pulse ? 'pulse' : ''}" onclick="tbLog()" aria-label="Log water"><span class="b">${ok ? ic('check', 26, 3) : S.fu ? ic('plus', 28, 2.8) : TB_SV.drop}</span>${ok ? '+' + S.tb.ml + ' ml' : S.fu ? 'Add' : 'Log'}</button>` + it('chal', 'Challenges') + it('learn', 'Learn');
+  bar.innerHTML = it('home', 'Home') + it('hist', 'History') + `<button class="tb-log ${ok ? 'ok' : ''} ${pulse ? 'pulse' : ''}" onclick="tbLog()" aria-label="Log water"><span class="b">${ok ? ic('check', 26, 3) : S.fu ? ic('plus', 28, 2.8) : TB_SV.drop}</span>${ok ? '+' + S.tb.ml + ' ml' : ''}</button>` + it('chal', 'Challenges') + it('learn', 'Learn');
   /* main screens: no back arrow; Challenges gets its four top tabs */
   const b = v.querySelector('.top .ib'); if (b) b.outerHTML = '<span class="ib"></span>';
   if (t === 'chal') { const top = v.querySelector('.top'); if (top) { const tt = top.querySelector('.t'); if (tt) tt.textContent = 'Challenges';
@@ -5409,6 +5428,10 @@ SC.home4.r = () => { let h = _hdH4(); if (S.fu) return h;
   h = h.replace(/<button class="pill prem"[^>]*>[\s\S]*?<\/button>/, '').replace(/<div class="bsw">[\s\S]*?<\/div><\/div>/, '');
   if (S.bots) { const b = S.bots[S.botI]; h = h.replace(`<div class="lbl">${b.nick} bottle</div>`, `<button class="hd-bsw" onclick="botSheet()" aria-label="Switch bottle">${b.nick} <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span>${S.botI + 1}/${S.bots.length}</span></button>`); }
   return h.replace('<div class="lvhero mt12" id="ringw">', '<div class="lvhero mt16" id="ringw">'); };
+/* Family + streak strips: below the plan and stats, just above Today's card */
+const _socH4 = SC.home4.r; SC.home4.r = () => { let h = _socH4(); const k = (h.match(/<button class="card row mt16" style="width:100%;text-align:left" onclick="(?:lnOpen|S\.mf)[^"]*">/) || [])[0]; if (!k) return h;
+  let m = ''; h = h.replace(/<button class="(?:fm-strip|tb-ch)"[\s\S]*?<\/button>/g, x => { m += x; return ''; });
+  return m ? h.replace(k, `<div class="h4-soc">${m}</div>` + k) : h; };
 
 const FLOW = [
   ['First tap · new bottle, not signed in', ['splash', 'scan', 'web', 'found', 'phone', 'otp', 'claimed']],
