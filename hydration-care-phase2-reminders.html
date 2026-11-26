@@ -5398,7 +5398,7 @@ const FLOW = [
   ['Phase 2 · Settings & profile', ['me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp']],
   ['First tap · new bottle, not signed in', ['splash', 'scan', 'web', 'found', 'phone', 'otp', 'claimed']],
   ['First time only', ['consent', 'about', 'day', 'ready']],
-  ['Home', ['home', 'home2', 'home3']],
+  ['Home', ['home', 'home2']],
   ['Time targets (extra)', ['targets']],
   ['Genuine tag? No', ['unknown']],
   ['Signed in · nobody has the bottle yet', ['added']],
@@ -5407,6 +5407,7 @@ const FLOW = [
   ['After Home', ['premium', 'myth']],
   ['No bottle · free user', ['homefree']],
 ];
+delete SC.home3; // Home C (playful) removed from this file
 FLOW.forEach(([g, ids]) => ids.forEach(id => { if (SC[id]) SC[id].g = g; }));
 
 
@@ -5917,7 +5918,6 @@ function panel() {
     <button onclick="S.signedIn=true;S.consented=true;S.hasBottle=true;S.nBottles=Math.max(1,S.nBottles);S.bottle='new';sync();tapLog('open')">Second bottle<small>one tap, no OTP</small></button>
     <button onclick="S.mf.i=0;jump('myth')">Myth or Fact<small>today's card</small></button>
     <button onclick="simSips(4)">Bottle level<small>drink 4 sips (Home B)</small></button>
-    <button onclick="simSips(4,'home3')">Bottle level<small>drink 4 sips (Home C)</small></button>
     <button onclick="ttClock(680)">Time targets: clock<small>11:20 AM · inside Morning</small></button>
     <button onclick="ttClock(755)">Time targets: clock<small>12:35 PM · behind, near the end</small></button>
     <button onclick="ttClock(810)">Time targets: clock<small>1:30 PM · between targets</small></button>
