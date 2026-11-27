@@ -805,6 +805,11 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 /* New screen: Home for a free user with no bottle (adds water manually) */
 .hf-pill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:99px;background:rgba(11,37,64,.06);color:var(--ink-2);font-size:12.5px;font-weight:800}
 .hf-hero{position:relative;display:grid;grid-template-columns:132px 1fr;align-items:center;gap:14px;margin-top:14px;padding:16px 18px 16px 10px;border-radius:30px;background:radial-gradient(120% 90% at 0 0,#DDF4FB 0%,rgba(255,255,255,.9) 60%);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(11,37,64,.05),0 22px 40px -26px rgba(11,37,64,.4)}
+.hf-bb{position:relative;justify-self:center;display:block;height:180px;width:90px}
+.hf-bb img{position:relative;z-index:1;display:block;height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 14px 14px rgba(11,37,64,.22))}
+.hf-bb .hf-bw{position:absolute;left:0;right:0;bottom:0;z-index:2;display:block;-webkit-mask:var(--m) center bottom/contain no-repeat;mask:var(--m) center bottom/contain no-repeat;-webkit-mask-size:auto 180px;mask-size:auto 180px;-webkit-mask-position:center bottom;mask-position:center bottom;overflow:hidden;transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.hf-bb .hf-bw b{position:absolute;inset:0;background:linear-gradient(180deg,rgba(90,210,245,.72),rgba(10,128,184,.78));mix-blend-mode:multiply}
+.hf-bb .hf-bw::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:1;background:rgba(255,255,255,.7)}
 .hf-st{justify-self:center;height:174px;width:78px;overflow:visible}
 .hf-st .hfw{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .hf-glass .wv{animation:hfWave 3s ease-in-out infinite}
@@ -1729,7 +1734,12 @@ canvas.party{position:absolute;left:0;top:0;width:390px;height:844px;pointer-eve
 .hd-bsw svg{color:#0A86B3}
 .hd-bsw span{margin-left:4px;height:18px;padding:0 6px;border-radius:99px;background:#E0F4FA;color:#075E7E;font-size:10px;letter-spacing:0;display:inline-grid;place-items:center}
 #tabbar{position:absolute;left:0;right:0;bottom:0;z-index:30;display:none;padding:8px 12px 24px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -1px 0 rgba(11,37,64,.08),0 -12px 30px -18px rgba(11,37,64,.35)}
-#tabbar.on{display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:end}
+#tabbar.on{display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.hm-log{position:absolute;right:16px;bottom:calc(100% + 14px);display:flex;align-items:center;gap:8px;height:54px;padding:0 20px 0 8px;border-radius:99px;color:#fff;font-size:15px;font-weight:800;background:linear-gradient(160deg,#22C4EE,#0A7FAE);box-shadow:0 14px 26px -10px rgba(10,127,174,.9)}
+.hm-log .b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2)}.hm-log .b svg{width:22px;height:22px}
+.shp-e{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:120px;color:var(--ink-3)}.shp-e span{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:#E6F6FC;color:#0A86B3}.shp-e span svg{width:36px;height:36px}.shp-e b{font-size:18px;font-weight:800;color:var(--ink);margin-top:16px}.shp-e p{font-size:13.5px;font-weight:600;margin-top:4px}
+.hm-log.ok{background:linear-gradient(160deg,#2BD47A,#12A150)}
+.hm-log.pulse{animation:tbPulse 1.6s ease-in-out infinite}
 #tabbar.on ~ #layer .toast{bottom:122px}
 #tabbar.android{background:#F2F7FA;backdrop-filter:none;-webkit-backdrop-filter:none}
 .tb-i{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 0;background:none;color:#7A8CA0;font-size:10.5px;font-weight:700}
@@ -3356,7 +3366,7 @@ const leftMl = () => Math.max(0, Math.min(capMl(), rawLeft()));
 const fmtL = ml => ml >= 1000 ? `${(ml / 1000).toFixed(2).replace(/0$/, '')}<small>L</small>` : `${Math.round(ml / 10) * 10}<small>ml</small>`;
 const lvState = () => { const r = rawLeft(); return r <= 0 ? 'empty' : r < S.sip * 2 ? 'low' : 'ok'; };
 const canRefill = () => lvState() !== 'ok';
-const rfBtn = () => canRefill() ? `<button class="rfbtn" id="rfbtn" onclick="refillSheet()">${ic('undo', 15, 2.4)} Refill</button>` : `<button class="rfbtn off" id="rfbtn" aria-disabled="true" onclick="refillLocked()">${ic('undo', 15, 2.4)} Refill</button>`;
+const rfBtn = () => leftMl() > S.sip ? '<span id="rfbtn" hidden></span>' : canRefill() ? `<button class="rfbtn" id="rfbtn" onclick="refillSheet()">${ic('undo', 15, 2.4)} Refill</button>` : `<button class="rfbtn off" id="rfbtn" aria-disabled="true" onclick="refillLocked()">${ic('undo', 15, 2.4)} Refill</button>`;
 function lvCard() {
   const st = lvState(), n = sinceFill().length;
   if (S.cur === 'home4') { const h = hbCard(st, n); if (h != null) return h; }
@@ -4063,6 +4073,8 @@ const bdSvg = (b, cls = '') => { const [l, m, d] = BD_M[b.lv], g = 'bdg' + b.lv;
 S.pt = { bal: 1240, today: 40, month: 1180, pend: 0, free: false, coupons: [{ code: 'BS-2BTL-7Q4K', what: '₹200 off a second bottle', min: '₹999', exp: '14 Jan 2027', used: false }],
   led: [['Early Sipper progress', '+20', 'Today'], ['7-Day Streak day 5', '+20', 'Today'], ['Refill Pro badge', '+20', '22 Nov'], ['₹200 off a second bottle', '−800', '15 Nov'], ['Steady October', '+250', '31 Oct'], ['Points from Nov 2025', '−60', 'Expired · 1 Nov'], ['Welcome Week', '+50', '2 Nov']].map(([w, v, d]) => ({ w, v, d })) };
 const RW = [
+  { id: 'p1', ic: '🌟', bg: '#FFF3C4', t: '1 month Premium', s: 'Added to your plan straight away', cost: 500, prem: 1 },
+  { id: 'p3', ic: '🌟', bg: '#FFF3C4', t: '3 months Premium', s: 'Best value for points', cost: 1300, prem: 3 },
   { id: 'c2', ic: '🎟️', bg: '#EDE9FE', t: '₹200 off a second bottle', s: 'Min order ₹999 · valid 60 days · not for a first bottle', cost: 800, cp: true },
   { id: 'ca', ic: '🎟️', bg: '#EDE9FE', t: '₹100 off accessories', s: 'Lids, sleeves and straws · valid 60 days', cost: 400, cp: true },
 ];
@@ -4219,14 +4231,16 @@ def('wallet', { g: 'Phase 2 · Challenges & rewards', t: 'Points wallet', r: () 
       <div class="wh-caps"><div><span>Today</span><b>${S.pt.today}<small>/150</small></b><i><em style="width:${Math.min(100, S.pt.today / 1.5)}%"></em></i></div><div><span>This month</span><b>${S.pt.month.toLocaleString('en-IN')}<small>/1,500</small></b><i><em style="width:${Math.min(100, S.pt.month / 15)}%"></em></i></div></div>
       ${S.pt.pend ? `<div class="wh-pend">${ic('clock', 13)} +${S.pt.pend} pts arrive tomorrow (over today's limit)</div>` : ''}</div>
     <div class="cx-tabs wtabs">${[['rw', 'Rewards', ''], ['cp', 'Coupons', S.pt.coupons.length], ['hi', 'History', S.pt.led.length]].map(([k, l, n]) => `<button class="${(S.wv || 'rw') === k ? 'on' : ''}" onclick="S.wv='${k}';rerender()">${l}${n !== '' ? `<i>${n}</i>` : ''}</button>`).join('')}</div>
-    ${(S.wv || 'rw') === 'rw' ? `${S.nu ? nuEarn() : ''}<div class="ws-h"><span>Boldstuff store</span><small>Valid 60 days</small></div>
+    ${(S.wv || 'rw') === 'rw' ? `${S.nu ? nuEarn() : ''}<div class="ws-h"><span>Premium</span><small>Added to your plan straight away</small></div>
+    <div class="wt-g">${RW.filter(R => !R.cp).map(wlTile).join('')}</div>
+    <div class="ws-h"><span>Boldstuff store</span><small>Valid 60 days</small></div>
     <div class="wt-g">${RW.filter(R => R.cp).map(wlTile).join('')}</div>
     <p class="ws-note">${ic('info', 13)} Store coupons work on a second bottle or accessories, never on a first bottle. Minimum spend 400 pts.</p>`
     : S.wv === 'cp' ? (S.pt.coupons.length ? `<div class="ws-h"><span>Ready to use</span><small>${S.pt.coupons.length} coupon${S.pt.coupons.length > 1 ? 's' : ''}</small></div>${S.pt.coupons.map(c => `<div class="tk"><div class="tk-l"><div class="tk-w">${c.what}</div><code>${c.code}</code><div class="tk-m">Min order ${c.min} · use by ${c.exp}</div></div><div class="tk-r"><button onclick="toast('Code copied','${c.code} · use it on boldstuff.in','check')">${ic('check', 13, 3)} Copy</button><a onclick="shopOpen('Use ${c.code} at checkout')">Shop ${ic('back', 11).replace('<svg', '<svg style="transform:rotate(180deg)"')}</a></div></div>`).join('')}<p class="ws-note">${ic('info', 13)} Use the code at checkout on boldstuff.in. Coupons are valid for 60 days.</p>` : `<div class="cx-empty">No coupons yet. Spend points on a store reward to get one.</div>`)
     : `<div class="ws-h"><span>Points history</span><small>Points expire after 12 months</small></div>
     <div class="list mt8">${S.pt.led.map(l => { const ex = l.d.startsWith('Expired'), pl = l.v.startsWith('+'); return `<div class="wl-lg"><span class="hd ${ex ? 'z' : pl ? 'p' : 'm'}">${ex ? ic('clock', 14) : pl ? ic('plus', 14, 2.6) : ic('gift', 14)}</span><div class="grow"><b>${l.w}</b><small>${l.d}</small></div><span class="v ${ex ? 'z' : pl ? 'p' : 'm'}">${l.v}</span></div>`; }).join('')}</div>${S.pt.led.length ? '' : nuEmpty('gift', 'No points yet', 'Every point you earn or spend shows here.')}`}
   </div>`; },
-  notes: ['Redesigned in the app\'s water colours. Rewards are Boldstuff store coupons only (second bottle or accessories, never a first bottle). Points do not buy Premium.', 'If the balance is short, a tile shows how many points are still needed instead of a dead button. Without a bottle, store coupons are locked.', 'Caps protect the reward budget: 150 points a day, 1,500 a month (PTS-06). Extra points wait for the next day.', 'Every movement is in the ledger: earned, spent, expired (PTS-02). Points expire after 12 months; coupons are valid for 60 days; minimum spend 400 points (R-06, to confirm with finance).'], refs: ['PTS-01 to PTS-06', 'R-06'] });
+  notes: ['Redesigned in the app\'s water colours. Rewards: Premium months (1 month for 500 pts, 3 months for 1,300 pts) and Boldstuff store coupons (second bottle or accessories, never a first bottle).', 'If the balance is short, a tile shows how many points are still needed instead of a dead button. Without a bottle, store coupons are locked.', 'Caps protect the reward budget: 150 points a day, 1,500 a month (PTS-06). Extra points wait for the next day.', 'Every movement is in the ledger: earned, spent, expired (PTS-02). Points expire after 12 months; coupons are valid for 60 days; minimum spend 400 points (R-06, to confirm with finance).'], refs: ['PTS-01 to PTS-06', 'R-06'] });
 /* ===================== PHASE 2: LEARN + SHARE CARDS =====================
    Every fact below comes from water-intake-research-report.html (sections 2, 3, 5, 6, 7, 8, 9 and the approved
    Myth or Fact wording in section 10). Weak or wrong claims are never shown as facts.
@@ -4977,11 +4991,15 @@ const HFQ = [['glass', 'Glass', 250], ['cup', 'Cup', 150], ['bottle', 'Bottle', 
 const hfIco = k => k === 'glass' ? `<svg viewBox="0 0 30 34"><path d="M5 3h20l-2.4 27a2.5 2.5 0 0 1-2.5 2.2H9.9a2.5 2.5 0 0 1-2.5-2.2z" fill="#E6F6FC" stroke="#0A86B3" stroke-width="2"/><path d="M7 13h16l-1.6 17H8.6z" fill="#3FC4EA"/></svg>`
   : k === 'cup' ? `<svg viewBox="0 0 30 34"><path d="M4 10h18v13a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#E6F6FC" stroke="#0A86B3" stroke-width="2"/><path d="M22 13h2.5a3.5 3.5 0 0 1 0 7H22" fill="none" stroke="#0A86B3" stroke-width="2"/><path d="M6 15h14v8a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z" fill="#3FC4EA"/><path d="M10 3c-1 2 1 3 0 5M15 3c-1 2 1 3 0 5" stroke="#9BB3C3" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`
   : `<svg viewBox="0 0 30 34"><rect x="11" y="1" width="8" height="5" rx="1.5" fill="#0A86B3"/><path d="M10 6h10l2 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V10z" fill="#E6F6FC" stroke="#0A86B3" stroke-width="2"/><path d="M9 16h12v14a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2z" fill="#3FC4EA"/></svg>`;
+/* no bottle yet: show the real Boldstuff bottle closest to the user's goal (e.g. 2.5 L goal → 2.1 L bottle), filling up as they drink */
+const hfModel = () => { const M = [['b1700-black', 1700], ['b2000-aqua', 2000], ['b2100-blue', 2100], ['b3000-black', 3000], ['b4000-black', 4000]]; return M.reduce((x, y) => Math.abs(y[1] - GOAL) < Math.abs(x[1] - GOAL) ? y : x)[0]; };
+const hfFill = () => Math.round(6 + 80 * Math.min(1, logged() / GOAL));
 const hfY = () => 192 - 136 * Math.min(1, logged() / GOAL); // water top in the drawn bottle (192 empty, 56 full)
 function hfAdd(ml) { addManual(ml); }
 function hfUpd() {
   const f = Math.min(1, logged() / GOAL), w = 0; document.querySelectorAll('.hfw').forEach(e => e.style.transform = `translateY(${hfY()}px)`);
   const b = $('#hfbar'); if (b) b.style.width = f * 100 + '%';
+  const bw = $('#hfbw'); if (bw) bw.style.height = hfFill() + '%';
   const sb = $('#hfsub'); if (sb) sb.innerHTML = hfSub();
   const n = $('#hfn'); if (n) n.textContent = S.logs.filter(l => !l.del).length;
 }
@@ -4990,30 +5008,7 @@ def('homefree', { g: 'No bottle · free user', t: 'Home: no bottle (add manually
   <div class="scr" style="padding-top:58px">
     <div class="row"><div class="grow"><div class="sm">Good afternoon,</div><div class="h2">${firstName()}</div></div><span style="display:grid;gap:6px;justify-items:end"><span class="hf-pill">${ic('user', 12)} Free plan</span><button class="pill prem" onclick="go('premium')">${ic('star', 12)} Try Premium</button></span></div>
     <div class="hf-hero" id="ringw">
-      <svg class="hf-st" viewBox="0 0 90 200" aria-hidden="true"><defs>
-        <clipPath id="hsc"><path d="M32 36H58C58 44 72 46 72 60V182C72 190 66 194 58 194H32C24 194 18 190 18 182V60C18 46 32 44 32 36Z"/></clipPath>
-        <linearGradient id="hsm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C8690"/><stop offset=".16" stop-color="#C9D0D6"/><stop offset=".27" stop-color="#F4F6F8"/><stop offset=".36" stop-color="#C3CAD1"/><stop offset=".55" stop-color="#8F99A3"/><stop offset=".72" stop-color="#6B7580"/><stop offset=".86" stop-color="#A7B0B8"/><stop offset="1" stop-color="#69737D"/></linearGradient>
-        <linearGradient id="hsk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A4552"/><stop offset=".3" stop-color="#26303B"/><stop offset=".7" stop-color="#141B23"/><stop offset="1" stop-color="#2A3440"/></linearGradient>
-        <linearGradient id="hsw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AD7F4"/><stop offset=".5" stop-color="#2AA6D8"/><stop offset="1" stop-color="#1180B8"/></linearGradient>
-        <pattern id="hsb" width="4" height="2.2" patternUnits="userSpaceOnUse"><rect width="4" height=".5" fill="rgba(255,255,255,.09)"/><rect y="1.3" width="4" height=".4" fill="rgba(0,0,0,.035)"/></pattern>
-        <radialGradient id="hsg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0B2540" stop-opacity=".28"/><stop offset="1" stop-color="#0B2540" stop-opacity="0"/></radialGradient></defs>
-        <ellipse cx="45" cy="195" rx="36" ry="5" fill="url(#hsg)"/>
-        <path d="M32 36H58C58 44 72 46 72 60V182C72 190 66 194 58 194H32C24 194 18 190 18 182V60C18 46 32 44 32 36Z" fill="url(#hsm)"/>
-        <g clip-path="url(#hsc)">
-          <rect x="0" y="30" width="90" height="170" fill="url(#hsb)"/>
-          <g class="hfw" style="transform:translateY(${hfY()}px)"><rect x="0" y="0" width="90" height="220" fill="url(#hsw)" style="mix-blend-mode:multiply"/><rect x="0" y="0" width="90" height="220" fill="url(#hsw)" opacity=".45"/><rect x="0" y="0" width="90" height="1.6" fill="rgba(235,250,255,.9)"/></g>
-          <path d="M26 62C26 54 30 50 35 47" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M28 70V176" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M18 174H72" stroke="rgba(11,37,64,.28)" stroke-width="1.2"/><path d="M18 175.6H72" stroke="rgba(255,255,255,.45)" stroke-width="1"/>
-          <path d="M45 112c-3 4-4.6 6.4-4.6 8.4a4.6 4.6 0 0 0 9.2 0c0-2-1.6-4.4-4.6-8.4z" fill="none" stroke="rgba(11,37,64,.3)" stroke-width="1.1"/>
-          <path d="M45 112.8c-3 4-4.6 6.4-4.6 8.4a4.6 4.6 0 0 0 9.2 0c0-2-1.6-4.4-4.6-8.4z" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".8"/></g>
-        <path d="M32 36H58C58 44 72 46 72 60V182C72 190 66 194 58 194H32C24 194 18 190 18 182V60C18 46 32 44 32 36Z" fill="none" stroke="rgba(11,37,64,.25)" stroke-width="1"/>
-        <rect x="31" y="31" width="28" height="6" rx="1.5" fill="#5C6670"/><rect x="31" y="31" width="28" height="1.4" fill="rgba(255,255,255,.35)"/>
-        <path d="M37 10C37 2 53 2 53 10" fill="none" stroke="url(#hsk)" stroke-width="4.2" stroke-linecap="round"/>
-        <rect x="29" y="9" width="32" height="23" rx="5" fill="url(#hsk)"/>
-        <rect x="29" y="26" width="32" height="1.3" fill="rgba(255,255,255,.12)"/>
-        <rect x="32" y="11" width="9" height="2.4" rx="1.2" fill="rgba(255,255,255,.22)"/>
-      </svg>
+      <span class="hf-bb" style="--m:url(${BOTTLES[hfModel()]})" title="${mName(hfModel())}"><img src="${BOTTLES[hfModel()]}" alt="${mName(hfModel())}"><i class="hf-bw" id="hfbw" style="height:${hfFill()}%"><b></b></i></span>
       <div>
         <div class="lbl">Today</div>
         <div class="hf-big" id="lv">${logged().toLocaleString('en-IN')}</div>
@@ -5870,13 +5865,17 @@ SC.wsum.r = () => { const h = _fmWs(); if (S.nu) return h; return h.replace(`<bu
    Shown only on the main screens; detail screens keep their back arrow. Challenges holds four top tabs:
    Challenges · Badges · Points · Friends. Dots: Challenges (something finished today), History (weekly summary ready), Learn (today's card unread). */
 S.tb = { ch: 'chal', flash: 0, chSeen: false, wsSeen: false };
+def('shop', { g: 'Phase 2 · Shop', t: 'Shop', r: () => `${topBar('Shop')}
+  <div class="scr" style="padding-top:6px"><div class="shp-e"><span>${TB_SV.shop}</span><b>Shop is coming soon</b><p>Bottles, lids and accessories will be here.</p></div></div>`,
+  notes: ['Placeholder for the Shop tab (Home, History, Challenges, Shop, Learn). Content to be designed later.'], refs: [] });
 const TB_SV = {
+  shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
   hist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg>',
   chal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8M9 17h6v4H9z"/></svg>',
   learn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M9 8h7M9 12h5"/></svg>',
   drop: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg>' };
-const TB_ROOT = { home4: 'home', homefree: 'home', hist: 'hist', chal: 'chal', badges: 'chal', wallet: 'chal', lb: 'chal', learn: 'learn' };
+const TB_ROOT = { shop: 'shop', home4: 'home', homefree: 'home', hist: 'hist', chal: 'chal', badges: 'chal', wallet: 'chal', lb: 'chal', learn: 'learn' };
 const TB_SUB = [['chal', 'Challenges'], ['badges', 'Badges'], ['wallet', 'Points'], ['lb', 'Friends']];
 function tbGo(t) { const id = t === 'home' ? 'home4' : t === 'chal' ? (S.tb.ch || 'chal') : t;
   if (TB_ROOT[S.cur] === t && S.cur === id) { $('#view').scrollTo({ top: 0, behavior: 'smooth' }); return; } jump(id); }
@@ -5887,7 +5886,8 @@ function tbRender() { const bar = $('#tabbar'), v = $('#view'), t = TB_ROOT[S.cu
   v.classList.add('has-tb'); bar.className = 'on ' + S.platform;
   const D = tbDots(), it = (k, l) => `<button class="tb-i ${t === k ? 'on' : ''}" onclick="tbGo('${k}')" aria-label="${l}"><span class="ic">${TB_SV[k]}${D[k] && t !== k ? '<i class="dot"></i>' : ''}</span>${l}</button>`;
   const ok = Date.now() - S.tb.flash < 1600, pulse = nuD1() && !logged();
-  bar.innerHTML = it('home', 'Home') + it('hist', 'History') + `<button class="tb-log ${ok ? 'ok' : ''} ${pulse ? 'pulse' : ''}" onclick="tbLog()" aria-label="Log water"><span class="b">${ok ? ic('check', 26, 3) : S.fu ? ic('plus', 28, 2.8) : TB_SV.drop}</span>${ok ? '+' + S.tb.ml + ' ml' : ''}</button>` + it('chal', 'Challenges') + it('learn', 'Learn');
+  bar.innerHTML = it('home', 'Home') + it('hist', 'History') + it('chal', 'Challenges') + it('shop', 'Shop') + it('learn', 'Learn')
+    + (t === 'home' ? `<button class="hm-log ${ok ? 'ok' : ''} ${pulse ? 'pulse' : ''}" onclick="tbLog()" aria-label="Log water"><span class="b">${ok ? ic('check', 22, 3) : S.fu ? ic('plus', 22, 2.8) : TB_SV.drop}</span>${ok ? '+' + S.tb.ml + ' ml' : 'Log water'}</button>` : '');
   /* main screens: no back arrow; Challenges gets its four top tabs */
   const b = v.querySelector('.top .ib'); if (b) b.outerHTML = '<span class="ib"></span>';
   if (t === 'chal') { const top = v.querySelector('.top'); if (top) { const tt = top.querySelector('.t'); if (tt) tt.textContent = 'Challenges';
@@ -5905,11 +5905,12 @@ const _tbH4 = SC.home4.r;
 SC.home4.r = () => { const h = _tbH4(); if (S.fu && !S.paid) return h; const c = S.cg.list.filter(x => x.st === 'active').sort((a, b) => (a.tgt - a.prog) - (b.tgt - b.prog))[0]; if (!c) return h;
   const left = c.tgt - c.prog; return h.replace('<div id="planwrap">', `<button class="tb-ch" onclick="S.cg.cd='${c.id}';go('chald')"><span class="ti">${cgI(c.ico)}</span><span><b>${c.name}</b> · ${c.prog} of ${c.tgt}</span><span class="br"><i style="width:${c.prog / c.tgt * 100}%"></i></span><em>${left ? left + ' to go' : 'Done'} ›</em></button><div id="planwrap">`); };
 
-/* Home header, simplified: avatar · greeting · points · bell. Premium status lives on Me; the bottle switcher is the bottle card's label. */
+/* Home header, simplified: avatar · greeting · points · bell. Premium status lives on Me. No bottle-name switcher or Estimate pill on the bottle card (bottles are switched from My bottles). */
 const _hdH4 = SC.home4.r;
 SC.home4.r = () => { let h = _hdH4(); if (S.fu) return h;
   h = h.replace(/<button class="pill prem"[^>]*>[\s\S]*?<\/button>/, '').replace(/<div class="bsw">[\s\S]*?<\/div><\/div>/, '');
-  if (S.bots) { const b = S.bots[S.botI]; h = h.replace(`<div class="lbl">${b.nick} bottle</div>`, `<button class="hd-bsw" onclick="botSheet()" aria-label="Switch bottle">${b.nick} <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span>${S.botI + 1}/${S.bots.length}</span></button>`); }
+  if (S.bots) { const b = S.bots[S.botI]; h = h.replace(`<div class="lbl">${b.nick} bottle</div>`, ''); }
+  h = h.replace(/<span class="pill [^"]*" id="lvpill">[\s\S]*?<\/span>/, '');
   return h.replace('<div class="lvhero mt12" id="ringw">', '<div class="lvhero mt16" id="ringw">'); };
 /* Family + streak strips: below the plan and stats, just above Today's card */
 const _socH4 = SC.home4.r; SC.home4.r = () => { let h = _socH4(); const k = (h.match(/<button class="card row mt16" style="width:100%;text-align:left" onclick="(?:lnOpen|S\.mf)[^"]*">/) || [])[0]; if (!k) return h;
@@ -5927,6 +5928,7 @@ const FLOW = [
   ['Phase 2 · Challenges & rewards', ['chal', 'chald', 'badges', 'wallet']],
   ['Phase 2 · Learn & share', ['learn', 'lcard', 'lsci', 'ltips', 'layu', 'share']],
   ['Phase 2 · Family & friends', ['fam', 'fjoin', 'fmem', 'fshare', 'lb', 'lbjoin', 'lbres']],
+  ['Phase 2 · Shop', ['shop']],
   ['Phase 2 · Widgets', ['wgh', 'wgl', 'wgw', 'wgadd']],
   ['Phase 2 · Settings & profile', ['me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'shelp']],
   ['Signed in · nobody has the bottle yet', ['added']],
@@ -6038,8 +6040,8 @@ function docSheet(name) { const P = name.startsWith('Privacy');
 document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.ccard .tx a'); if (!a) return; e.stopPropagation(); e.preventDefault(); docSheet(a.textContent.trim()); }, true);
 function resetAll() { Object.assign(S, { signedIn: false, bottle: 'new', hasBottle: false, consented: false, nBottles: 0, name: 'Rahul Mehta', phone: '', paid: false, claim: null, wr: { reason: -1, invoice: false }, logs: [], lastTap: 0, moved: false, appInstalled: true, consent: { age: false, terms: false }, mf: { i: 0, right: 0 }, age: 29, gender: '', weight: 72, activity: 'moderate', lang: 'en', city: 'Ahmedabad', conds: [], wake: 420, firstSip: 480, homeAt: 1140, bed: 1320, interval: 60, goalAdj: 0, sipCustom: false }); recalc(); S.sip = SIP; }
 function preset(id) { const own = () => { S.signedIn = true; S.consented = true; };
-  if (['home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'lstx', 'lsci', 'ltips', 'layu', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'wsum', 'fam', 'fjoin', 'fmem', 'fshare', 'lb', 'lbjoin', 'lbres'].includes(id)) ttSeed();
-  if (['ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'lstx', 'lsci', 'ltips', 'layu', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'wsum', 'fam', 'fjoin', 'fmem', 'fshare', 'lb', 'lbjoin', 'lbres', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
+  if (['shop', 'home4', 'targets', 'rinbox', 'rsettings', 'rperm', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'lstx', 'lsci', 'ltips', 'layu', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'wsum', 'fam', 'fjoin', 'fmem', 'fshare', 'lb', 'lbjoin', 'lbres'].includes(id)) ttSeed();
+  if (['shop', 'ready', 'home', 'home2', 'home3', 'home4', 'rinbox', 'rsettings', 'rperm', 'rios', 'hist', 'chal', 'chald', 'badges', 'wallet', 'learn', 'lstory', 'lcard', 'lstx', 'lsci', 'ltips', 'layu', 'share', 'me', 'sprof', 'sgoal', 'sday', 'sbots', 'splan', 'sdata', 'shelp', 'wgh', 'wgl', 'wgw', 'wgadd', 'wsum', 'fam', 'fjoin', 'fmem', 'fshare', 'lb', 'lbjoin', 'lbres', 'targets', 'myth', 'premium', 'warranty', 'wback'].includes(id)) { if (!S.signedIn || id === 'wback') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(1, S.nBottles); } }
   else if (id === 'other') S.bottle = 'other';
   else if (id === 'moved' || id === 'takeback') { own(); S.bottle = 'moved'; S.hasBottle = false; S.nBottles = 0; }
   else if (id === 'added') { own(); S.hasBottle = true; S.bottle = 'mine'; S.nBottles = Math.max(2, S.nBottles); }
@@ -6063,19 +6065,22 @@ function tapLog(mode) {
   }
   if (S.cur !== 'home' && S.cur !== 'home2' && S.cur !== 'home3' && S.cur !== 'home4') { preset('home4'); goRaw('home4'); }
   const now = Date.now();
-  const wait = sipWait(); if (wait) { setTimeout(mythStop, 150); return; }
-  const fin = () => { S.lastTap = Date.now(); addSip('nfc'); };
+  const wait = sipWait();
+  const fin = () => { S.lastTap = Date.now(); addSip('nfc'); if (wait) gulpNudge(); };
   if (mode === 'open') { if (S.platform === 'ios') iosSheet(fin); else setTimeout(fin, 120); }
   else notif(S.platform === 'ios' ? 'NFC Tag' : 'Android', S.platform === 'ios' ? 'Open "Hydration Care"' : 'Open link?', S.platform === 'ios' ? `Tap to log your sip from ${MODELS[S.model][0]} bottle.` : 'tap.boldstuff.in · Hydration Care', fin);
 }
-function addManual(ml = S.sip) { const wait = sipWait(); if (wait) return mythStop(); S.lastTap = Date.now(); addSip('manual', ml); }
+function addManual(ml = S.sip) { const wait = sipWait(); S.lastTap = Date.now(); addSip('manual', ml); if (wait) gulpNudge(); }
+/* Quick sips are always logged (people log a few sips they already drank). The nudge screen shows once per burst, never blocks. */
+let gulpAt = 0;
+function gulpNudge() { if (Date.now() - gulpAt < 90000 || $('#layer .mstop')) return; gulpAt = Date.now(); setTimeout(mythStop, 450); }
 /* 2 sips back to back are fine; a 3rd within 45 s of the 2nd waits, with a live counter */
 function sipWait() {
   const T = S.logs.filter(l => !l.del && !l.sim && l.ts && (l.src === 'nfc' || l.src === 'manual')).map(l => l.ts).slice(-2);
   if (T.length < 2 || T[1] - T[0] >= 45000) return 0;
   const r = 45000 - (Date.now() - T[1]); return r > 0 ? r : 0;
 }
-/* 3rd sip within 45 s: not logged. A full-screen Myth or Fact explains why, no timer. */
+/* 3rd sip within 45 s: still logged, then a full-screen Myth or Fact explains why sipping slowly is better (once per burst, no timer, never blocks). */
 const GULP = [
   ['Drinking a lot of water in one go hydrates you faster.', 'Your kidneys can clear only about <b>0.8 to 1 litre an hour</b>. Water drunk faster than that mostly passes straight out. <b>Small sips spread through the day</b> keep you better hydrated.'],
   ['If you are behind on your goal, catch up all at once.', 'Gulping a lot of water fast can <b>dilute the salt in your blood</b>. <b>Steady sips through the day</b> are safer.'],
@@ -6118,10 +6123,9 @@ function kidneyGame() {
       <div class="kg-done"><b>Shabaash! Paani bach gaya</b><span>Kidney khush, tu bhi khush.</span></div>
     </div>
     <div class="kg-fact">Kidney ek ghante mein sirf <b>0.8 se 1 litre</b> hi nikaal paati hai. Zyada jaldi piya paani seedha bahar. Isliye <b>thoda thoda, din bhar</b>.</div>
-    <div class="mst-note">${ic('drop', 15)}<span>Ye sip log nahi hua. Thoda ruk, phir tap kar.</span></div>
+    <div class="mst-note">${ic('drop', 15)}<span>Sip log ho gaya. Agli baar thoda ruk ke pi.</span></div>
     <button class="btn p mst-go" id="kggo" disabled>Pehle ${N} boondein bachao</button>
     <button class="kg-skip" id="kgskip">Baad mein khelunga</button>
-    <p class="mst-src">General wellness guidance, not medical advice.</p>
   </div>`;
   const close = () => { d.classList.add('out'); setTimeout(() => d.remove(), 260); };
   let got = 0;
@@ -6170,9 +6174,8 @@ function mythStop() {
     <div class="mst-tag">Myth or fact?</div>
     <div class="mst-q">“${q}”</div>
     <div class="mst-card"><span class="mst-chip">It's a myth</span><p>${a}</p></div>
-    <div class="mst-note">${ic('drop', 15)}<span>This sip wasn't logged. Pause, then tap again.</span></div>
+    <div class="mst-note">${ic('drop', 15)}<span>Your sip was logged. Next time, pause between sips.</span></div>
     <button class="btn p mst-go">Got it</button>
-    <p class="mst-src">General wellness guidance, not medical advice.</p>
   </div>`;
   d.querySelector('.mst-go').onclick = () => { d.classList.add('out'); setTimeout(() => d.remove(), 260); };
   L.appendChild(d);
