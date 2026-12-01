@@ -126,6 +126,13 @@ body.navOpen .nav{transform:none}
 .field span{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 6px 2px}
 .input{display:flex;align-items:center;gap:10px;height:54px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);padding:0 16px;font-size:17px}
 .input.focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.cl-flow{padding:14px 12px 14px;border-radius:22px;text-align:center;background:radial-gradient(90% 120% at 100% 0,rgba(34,199,238,.14),transparent 60%),linear-gradient(160deg,#FFFFFF,#F1F8FC);box-shadow:0 14px 28px -22px rgba(11,37,64,.55),inset 0 0 0 1px rgba(11,37,64,.05)}
+.cl-flow .hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px 12px}.cl-flow .hd b{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}.cl-flow .hd small{font-size:11.5px;font-weight:700;color:#0A86B3}
+.cl-flow .st{position:relative;display:flex;align-items:flex-start}.cl-flow .st>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cl-flow .st::before{content:'';position:absolute;left:17%;right:17%;top:23px;border-top:2px dotted rgba(10,134,179,.35)}
+.cl-flow .ic{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;margin-bottom:6px;border-radius:15px;color:#fff;background:linear-gradient(145deg,var(--g1),var(--g2));box-shadow:0 10px 18px -10px var(--g2),0 0 0 4px #fff}
+.cl-flow .ar{position:relative;z-index:1;flex:none;width:12px;height:46px;display:grid;place-items:center}.cl-flow .ar::after{content:'';width:6px;height:6px;border-top:2px solid #0A86B3;border-right:2px solid #0A86B3;transform:rotate(45deg);opacity:.6}
+.cl-flow b{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.2}.cl-flow .st small{font-size:10.5px;font-weight:600;color:var(--ink-3);line-height:1.3}
 .cl-how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.cl-h{grid-column:1/-1;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .cl-how>div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border-radius:18px;background:#fff;box-shadow:0 10px 20px -18px rgba(11,37,64,.5)}
 .cl-how span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--b);color:var(--c);margin-bottom:4px}
@@ -3625,10 +3632,14 @@ def('claimed', { g: 'Flow A · First tap', t: 'Claimed', r: () => { const mv = S
       ${mv ? `<button class="li" style="width:100%;text-align:left" onclick="sipSheet('tap')"><span class="tile">${ic('drop', 19)}</span><div class="grow"><div class="t">Sip size for this bottle: ${S.sip} ml</div><div class="s">Each bottle keeps its own. Tap to change.</div></div>${ic('edit', 16)}</button>` : ''}
     </div>
     ${om || mv ? '' : `<div class="note mt12" style="text-align:left">${ic('info', 18)}<span>No order found for this number. That's fine: your bottle is still yours, and Premium starts today.</span></div>`}
-    <div class="cl-how mt16"><p class="cl-h">How it works</p>
-      <div><span style="--b:#E0F4FA;--c:#0A86B3">${ic('nfc', 18)}</span><b>Drink, then tap</b><small>Each tap logs ${S.sip} ml</small></div>
-      <div><span style="--b:#FFF1DC;--c:#C77700">${ic('bell', 18)}</span><b>Gentle nudges</b><small>When a sip is due</small></div>
-      <div><span style="--b:#F1EAFE;--c:#6D28D9">${ic('star', 18)}</span><b>Earn points</b><small>For Premium & coupons</small></div>
+    <div class="cl-flow mt16"><div class="hd"><b>How it works</b><small>3 simple steps</small></div>
+      <div class="st">
+        <div><span class="ic" style="--g1:#22C7EE;--g2:#0A86B3">${ic('nfc', 20)}</span><b>Drink, then tap</b><small>Each tap logs one sip</small></div>
+        <i class="ar"></i>
+        <div><span class="ic" style="--g1:#FBBF24;--g2:#D97706">${ic('bell', 20)}</span><b>Gentle nudges</b><small>When a sip is due</small></div>
+        <i class="ar"></i>
+        <div><span class="ic" style="--g1:#A78BFA;--g2:#6D28D9">${ic('star', 20)}</span><b>Earn points</b><small>For Premium & coupons</small></div>
+      </div>
     </div>
     <div class="cl-ft">
       <label class="field" style="text-align:left"><span>Your name ${om ? `<em class="srcpill" style="font-style:normal">${ic('cart', 11)} From your order</em>` : mv ? `<em class="srcpill" style="font-style:normal">${ic('check', 11)} From your account</em>` : ''}</span><div class="input"><input ${kn ? 'value="Rahul Mehta"' : 'placeholder="Your name"'} oninput="clName(this.value)"></div></label>
@@ -5641,7 +5652,6 @@ def('sgoal', { g: 'Phase 2 · Settings & profile', t: 'My goal', r: () => { cons
         <li><span>Weight only nudges it a little. <b>No official body gives a "ml per kg" rule</b> for healthy adults, so we stop counting at 100 kg.</span></li>
         <li><span><b>More is not always better.</b> Healthy kidneys clear only about <b>0.8 to 1 litre an hour</b>. That's why we go sip by sip.</span></li>
       </ul>
-      <div class="st-src">Sources: US National Academies · EFSA · Peak urine output study</div>
       ${stHC() ? `<div class="st-note">${ic('info', 16)}<span>You told us about a health condition. <b>Check your daily amount with your doctor</b>, and set it here.</span></div>` : ''}
     </div>
   </div>`; },
