@@ -159,4 +159,6 @@ document.querySelectorAll('.nt').forEach(i=>{const k=i.dataset.k;if(st[k]&&st[k]
 document.getElementById('flt').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
 document.querySelectorAll('.r').forEach(r=>r.style.display=(f==='all'||r.dataset.s===f)?'':'none');
 document.querySelectorAll('section').forEach(s=>{const rs=s.querySelectorAll('.r');if(rs.length)s.style.display=[...rs].some(r=>r.style.display!=='none')?'':'none'})};
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));
+if(t&&(t.style.display==='none'||(t.closest('section')&&t.closest('section').style.display==='none')))document.querySelector('#flt button[data-f=all]').click()},true);
 </script></body></html>
