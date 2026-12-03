@@ -1,6 +1,6 @@
 // Component gallery: every base component on one screen, to compare with the mockup.
 // Opens with the link hydrationcare://dev, only in builds made with EXPO_PUBLIC_DEV_TOOLS=1.
-import { Redirect } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
@@ -20,6 +20,8 @@ import {
   Switch,
   Tile,
 } from '../components';
+import { hrefFor } from '../navigation/ScreenStub';
+import { SCREENS, type ScreenId } from '../navigation/screens';
 
 const DEV_TOOLS = process.env.EXPO_PUBLIC_DEV_TOOLS === '1';
 
@@ -33,6 +35,18 @@ export default function DevGallery() {
 
   return (
     <Screen title="Components" subtitle="Base components from the final mockup.">
+      <SectionLabel>{`All screens (${Object.keys(SCREENS).length})`}</SectionLabel>
+      <ListGroup>
+        {(Object.keys(SCREENS) as ScreenId[]).map((id) => (
+          <ListItem
+            key={id}
+            title={SCREENS[id].title}
+            subtitle={`${SCREENS[id].area} · M${SCREENS[id].milestone} · ${SCREENS[id].path}`}
+            onPress={() => router.push(hrefFor(id))}
+          />
+        ))}
+      </ListGroup>
+
       <SectionLabel>Type</SectionLabel>
       <Card>
         <AppText variant="hero">1,260</AppText>

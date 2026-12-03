@@ -1,5 +1,5 @@
-import { Placeholder } from '../../components/Placeholder';
+import { ScreenStub } from '../../navigation/ScreenStub';
 
 export default function ShopScreen() {
-  return <Placeholder title="Shop" />;
+  return <ScreenStub id="shop" />;
 }

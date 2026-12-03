@@ -1,4 +1,5 @@
 // Home 1: light hero (hv1 in the final mockup), styled with Unistyles 3 + our own components.
+import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
@@ -19,7 +20,7 @@ export function Home({ h, onLog, onTap }: { h: Hydration; onLog: () => void; onT
         <Gradient stops={theme.gradients.hero} />
 
         <View style={styles.header}>
-          <Pressable style={styles.avatar} accessibilityLabel="Open menu">
+          <Pressable style={styles.avatar} accessibilityLabel="Open menu" onPress={() => router.push('/me')}>
             <Text style={styles.avatarText}>{USER.firstName[0]}</Text>
             <View style={styles.avatarMenu}>
               <Icon name="menu" size={9} color={theme.colors.ink} stroke={3} />
@@ -29,11 +30,15 @@ export function Home({ h, onLog, onTap }: { h: Hydration; onLog: () => void; onT
             <Text style={styles.greetSmall}>{greeting()}</Text>
             <Text style={styles.greetName}>{USER.firstName}</Text>
           </View>
-          <Pressable style={styles.points} accessibilityLabel={`${USER.points} points`}>
+          <Pressable
+            style={styles.points}
+            accessibilityLabel={`${USER.points} points`}
+            onPress={() => router.push('/wallet')}
+          >
             <Icon name="star" size={13} color={theme.colors.points} />
             <Text style={styles.pointsText}>{fmtMl(USER.points)}</Text>
           </Pressable>
-          <Pressable style={styles.bell} accessibilityLabel="Notifications">
+          <Pressable style={styles.bell} accessibilityLabel="Notifications" onPress={() => router.push('/reminders')}>
             <Icon name="bell" size={18} color={theme.colors.ink} />
           </Pressable>
         </View>

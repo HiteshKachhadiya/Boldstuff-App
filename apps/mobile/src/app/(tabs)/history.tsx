@@ -1,5 +1,5 @@
-import { Placeholder } from '../../components/Placeholder';
+import { ScreenStub } from '../../navigation/ScreenStub';
 
-export default function HistoryScreen() {
-  return <Placeholder title="History" />;
+export default function HistScreen() {
+  return <ScreenStub id="hist" />;
 }

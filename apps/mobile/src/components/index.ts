@@ -6,7 +6,6 @@ export { Card, ListGroup, ListItem, Note, SectionLabel } from './Card';
 export { Input, Segmented, Switch } from './Controls';
 export { Gradient } from './Gradient';
 export { Icon, type IconName } from './Icon';
-export { Placeholder } from './Placeholder';
 export { Screen } from './Screen';
 export { Sheet } from './Sheet';
 export { type Tone } from './Tone';

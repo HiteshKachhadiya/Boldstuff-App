@@ -1,5 +1,5 @@
-import { Placeholder } from '../../components/Placeholder';
+import { ScreenStub } from '../../navigation/ScreenStub';
 
 export default function LearnScreen() {
-  return <Placeholder title="Learn" />;
+  return <ScreenStub id="learn" />;
 }

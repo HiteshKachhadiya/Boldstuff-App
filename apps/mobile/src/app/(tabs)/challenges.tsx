@@ -1,5 +1,5 @@
-import { Placeholder } from '../../components/Placeholder';
+import { ScreenStub } from '../../navigation/ScreenStub';
 
-export default function ChallengesScreen() {
-  return <Placeholder title="Challenges" />;
+export default function ChalScreen() {
+  return <ScreenStub id="chal" />;
 }
