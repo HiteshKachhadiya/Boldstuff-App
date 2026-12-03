@@ -1,0 +1,38 @@
+// The 5 main tabs from the final mockup: Home, History, Challenges, Shop, Learn.
+import { Tabs } from 'expo-router';
+import { useUnistyles } from 'react-native-unistyles';
+import { Icon, type IconName } from '../../components/Icon';
+
+const TABS: { name: string; title: string; icon: IconName }[] = [
+  { name: 'index', title: 'Home', icon: 'home' },
+  { name: 'history', title: 'History', icon: 'history' },
+  { name: 'challenges', title: 'Challenges', icon: 'challenges' },
+  { name: 'shop', title: 'Shop', icon: 'shop' },
+  { name: 'learn', title: 'Learn', icon: 'learn' },
+];
+
+export default function TabsLayout() {
+  const { theme } = useUnistyles();
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: theme.colors.accentDeep,
+        tabBarInactiveTintColor: '#7A8CA0',
+        tabBarLabelStyle: { fontSize: 10.5, fontWeight: '700' },
+        tabBarStyle: { backgroundColor: theme.colors.surface, borderTopColor: theme.colors.line },
+      }}
+    >
+      {TABS.map((t) => (
+        <Tabs.Screen
+          key={t.name}
+          name={t.name}
+          options={{
+            title: t.title,
+            tabBarIcon: ({ color }) => <Icon name={t.icon} size={22} color={color} />,
+          }}
+        />
+      ))}
+    </Tabs>
+  );
+}

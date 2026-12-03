@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Supply-chain guards (see ~/.claude/CLAUDE.md):
+# - never install a version published in the last 3 days
+# - install scripts stay blocked unless a package is listed in allowBuilds
+minimumReleaseAge: 4320
+# React Native tooling expects a flat node_modules
+nodeLinker: hoisted

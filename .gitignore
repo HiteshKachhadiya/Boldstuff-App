@@ -1,3 +1,15 @@
 .DS_Store
 *.bak
 ~$*
+
+# App monorepo
+node_modules/
+.expo/
+dist/
+*.tsbuildinfo
+apps/mobile/ios/
+apps/mobile/android/
+.env
+.env.*
+!.env.example
+compact-instructions.txt

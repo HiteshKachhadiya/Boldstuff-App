@@ -1,0 +1,26 @@
+{
+  "name": "hydration-care",
+  "private": true,
+  "packageManager": "pnpm@11.6.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "mobile": "pnpm --filter @hc/mobile start",
+    "admin": "pnpm --filter @hc/admin dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "eslint-config-expo": "~58.0.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "@eslint/js": "^9.39.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.59.0"
+  }
+}

@@ -1,0 +1,11 @@
+# Docs and mockups are hand-made or generated: leave them alone
+*.html
+*.md
+*.pdf
+*.docx
+prd-source/
+pnpm-lock.yaml
+**/ios/
+**/android/
+**/.expo/
+**/dist/
