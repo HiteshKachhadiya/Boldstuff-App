@@ -75,9 +75,13 @@ export function SipSheet({
 }
 
 function Chip({ ml, label, on, onPress }: { ml: number; label: string; on: boolean; onPress: () => void }) {
-  chip.useVariants({ on });
   return (
-    <Pressable onPress={onPress} style={chip.box} accessibilityRole="button" accessibilityState={{ selected: on }}>
+    <Pressable
+      onPress={onPress}
+      style={[chip.box, on ? chip.boxOn : chip.boxOff]}
+      accessibilityRole="button"
+      accessibilityState={{ selected: on }}
+    >
       <Text style={chip.ml}>{ml}</Text>
       <Text style={chip.label}>{label}</Text>
     </Pressable>
@@ -91,13 +95,10 @@ const chip = StyleSheet.create((theme) => ({
     paddingVertical: 9,
     borderRadius: theme.radius.md,
     borderWidth: 1.5,
-    variants: {
-      on: {
-        true: { backgroundColor: theme.colors.accentSoft, borderColor: theme.colors.accent },
-        false: { backgroundColor: theme.colors.surface, borderColor: theme.colors.line },
-      },
-    },
   },
+  // two plain styles, not Unistyles variants: variants were not applied inside the sheet's Modal
+  boxOn: { backgroundColor: theme.colors.accentSoft, borderColor: theme.colors.accent },
+  boxOff: { backgroundColor: theme.colors.surface, borderColor: theme.colors.line },
   ml: { fontSize: 15, fontWeight: '800', color: theme.colors.ink },
   label: { fontSize: 10, fontWeight: '700', color: theme.colors.ink3, marginTop: 1 },
 }));
