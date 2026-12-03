@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { BOTTLE, fmtL, waterY } from './model';
+import { font } from '../../theme/fonts';
 
 const INK = '#0B2540';
 const EASE = Easing.bezier(0.2, 0.8, 0.2, 1);
@@ -74,7 +75,7 @@ const s = StyleSheet.create({
   tickRow: { position: 'absolute', right: 0, height: 12, flexDirection: 'row', alignItems: 'center' },
   tick: { width: 6, height: 1.5, backgroundColor: 'rgba(11,37,64,.25)' },
   tickBig: { width: 10, backgroundColor: 'rgba(11,37,64,.45)' },
-  tickLabel: { fontSize: 10.5, fontWeight: '700', color: 'rgba(11,37,64,.55)', marginRight: 4 },
+  tickLabel: { fontSize: 10.5, ...font(700), color: 'rgba(11,37,64,.55)', marginRight: 4 },
   level: {
     position: 'absolute',
     right: -4,

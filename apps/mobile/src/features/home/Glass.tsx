@@ -143,7 +143,14 @@ export function Glass({
             const y = yFor(m);
             return [
               <Line key={`l${m}`} x1={24} x2={34} y1={y} y2={y} stroke="rgba(11,37,64,.28)" strokeWidth={1.2} />,
-              <SvgText key={`t${m}`} x={37} y={y + 3} fontSize={8} fontWeight="700" fill="rgba(11,37,64,.4)">
+              <SvgText
+                key={`t${m}`}
+                x={37}
+                y={y + 3}
+                fontSize={8}
+                fontFamily="Manrope_700Bold"
+                fill="rgba(11,37,64,.4)"
+              >
                 {m}
               </SvgText>,
             ];

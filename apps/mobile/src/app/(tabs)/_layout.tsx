@@ -2,6 +2,7 @@
 import { Tabs } from 'expo-router';
 import { useUnistyles } from 'react-native-unistyles';
 import { Icon, type IconName } from '../../components/Icon';
+import { font } from '../../theme/fonts';
 
 const TABS: { name: string; title: string; icon: IconName }[] = [
   { name: 'index', title: 'Home', icon: 'home' },
@@ -19,7 +20,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: theme.colors.accentDeep,
         tabBarInactiveTintColor: '#7A8CA0',
-        tabBarLabelStyle: { fontSize: 10.5, fontWeight: '700' },
+        tabBarLabelStyle: { fontSize: 10.5, ...font(700) },
         tabBarStyle: { backgroundColor: theme.colors.surface, borderTopColor: theme.colors.line },
       }}
     >

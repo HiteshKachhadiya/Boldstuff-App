@@ -5,6 +5,7 @@ import { Glass } from './Glass';
 import { Icon } from '../../components/Icon';
 import { clampSip, SIP_PRESETS } from './model';
 import { Sheet } from '../../components/Sheet';
+import { font } from '../../theme/fonts';
 
 export function SipSheet({
   open,
@@ -99,8 +100,8 @@ const chip = StyleSheet.create((theme) => ({
   // two plain styles, not Unistyles variants: variants were not applied inside the sheet's Modal
   boxOn: { backgroundColor: theme.colors.accentSoft, borderColor: theme.colors.accent },
   boxOff: { backgroundColor: theme.colors.surface, borderColor: theme.colors.line },
-  ml: { fontSize: 15, fontWeight: '800', color: theme.colors.ink },
-  label: { fontSize: 10, fontWeight: '700', color: theme.colors.ink3, marginTop: 1 },
+  ml: { fontSize: 15, ...font(800), color: theme.colors.ink },
+  label: { fontSize: 10, ...font(700), color: theme.colors.ink3, marginTop: 1 },
 }));
 
 const styles = StyleSheet.create((theme) => ({
@@ -109,8 +110,8 @@ const styles = StyleSheet.create((theme) => ({
   glassRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 18, marginTop: 14 },
   glassCol: { alignItems: 'center' },
   hint: { ...theme.type.small, fontSize: 11, color: theme.colors.ink3, marginTop: 6 },
-  num: { fontSize: 50, fontWeight: '800', letterSpacing: -2, color: theme.colors.ink, fontVariant: ['tabular-nums'] },
-  numUnit: { fontSize: 18, fontWeight: '700', color: theme.colors.ink3, letterSpacing: 0 },
+  num: { fontSize: 50, ...font(800), letterSpacing: -2, color: theme.colors.ink, fontVariant: ['tabular-nums'] },
+  numUnit: { fontSize: 18, ...font(700), color: theme.colors.ink3, letterSpacing: 0 },
   numSub: { ...theme.type.small, color: theme.colors.ink2, marginTop: 6, maxWidth: 140 },
   chips: { flexDirection: 'row', gap: 6, marginTop: 18 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 16 },
@@ -133,5 +134,5 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.accent,
   },
   ctaPressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
-  ctaText: { fontSize: 16, fontWeight: '800', color: '#fff' },
+  ctaText: { fontSize: 16, ...font(800), color: '#fff' },
 }));

@@ -7,6 +7,7 @@ import { Gradient } from '../../components/Gradient';
 import { Icon } from '../../components/Icon';
 import { BOTTLE, fmtL, fmtMl, GOAL_ML, greeting, SIP_ML, USER } from './model';
 import type { Hydration } from './useHydration';
+import { font } from '../../theme/fonts';
 
 export function Home({ h, onLog, onTap }: { h: Hydration; onLog: () => void; onTap: () => void }) {
   const insets = useSafeAreaInsets();
@@ -124,7 +125,7 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  avatarText: { color: '#fff', fontSize: 16, ...font(800) },
   avatarMenu: {
     position: 'absolute',
     right: -3,
@@ -138,7 +139,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   greet: { flex: 1, minWidth: 0 },
   greetSmall: { ...theme.type.small, color: theme.colors.ink, opacity: 0.75 },
-  greetName: { ...theme.type.title, color: theme.colors.ink },
+  greetName: { fontSize: 21, lineHeight: 26, ...font(800), color: theme.colors.ink },
   points: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -148,7 +149,7 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.pill,
     backgroundColor: 'rgba(255,255,255,.92)',
   },
-  pointsText: { fontSize: 12.5, fontWeight: '800', color: theme.colors.points },
+  pointsText: { fontSize: 12.5, ...font(800), color: theme.colors.points },
   bell: {
     width: 38,
     height: 38,
@@ -160,7 +161,7 @@ const styles = StyleSheet.create((theme) => ({
   },
   big: { alignItems: 'center', marginTop: 14 },
   bigNum: { ...theme.type.hero, color: theme.colors.deep },
-  bigGoal: { fontSize: 16, fontWeight: '800', letterSpacing: 0, color: theme.colors.ink3 },
+  bigGoal: { fontSize: 16, ...font(800), letterSpacing: 0, color: theme.colors.ink3 },
   bar: {
     width: 250,
     height: 8,
@@ -172,7 +173,7 @@ const styles = StyleSheet.create((theme) => ({
   barFill: { height: '100%', borderRadius: 4, overflow: 'hidden' },
   barFoot: { width: 250, flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
   barText: { ...theme.type.small, color: theme.colors.ink2 },
-  barStrong: { fontWeight: '900', color: theme.colors.deep },
+  barStrong: { ...font(800), color: theme.colors.deep },
   stage: { marginTop: 10 },
   paceRow: { alignItems: 'center', marginTop: 8 },
   pace: {
@@ -184,8 +185,8 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.pill,
     backgroundColor: 'rgba(255,255,255,.92)',
   },
-  paceText: { fontSize: 12.5, fontWeight: '700', color: theme.colors.ink },
-  paceStrong: { fontWeight: '900', color: theme.colors.deep },
+  paceText: { fontSize: 12.5, ...font(700), color: theme.colors.ink },
+  paceStrong: { ...font(800), color: theme.colors.deep },
   logBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -215,8 +216,8 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,.22)',
   },
-  logText: { fontSize: 16, fontWeight: '800', color: '#fff' },
-  logSmall: { fontSize: 12.5, fontWeight: '700', color: 'rgba(255,255,255,.85)' },
+  logText: { fontSize: 16, ...font(800), color: '#fff' },
+  logSmall: { fontSize: 12.5, ...font(700), color: 'rgba(255,255,255,.85)' },
   tapBtn: {
     width: 50,
     height: 50,
@@ -240,6 +241,6 @@ const styles = StyleSheet.create((theme) => ({
     borderColor: 'rgba(10,156,199,.45)',
     boxShadow: '0 8px 18px -14px rgba(10,143,191,0.9)',
   },
-  refillText: { fontSize: 14, fontWeight: '800', color: '#0A8FBF' },
+  refillText: { fontSize: 14, ...font(800), color: '#0A8FBF' },
   pressed: { opacity: 0.85, transform: [{ scale: 0.97 }] },
 }));

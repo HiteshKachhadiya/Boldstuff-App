@@ -11,11 +11,12 @@ export function Gradient({
   angle = 'vertical',
 }: {
   stops: [number, string][];
-  angle?: 'vertical' | 'diagonal';
+  angle?: 'vertical' | 'horizontal' | 'diagonal';
 }) {
   const id = `g${useId().replace(/:/g, '')}`;
   const [size, setSize] = useState({ w: 0, h: 0 });
-  const end = angle === 'vertical' ? { x2: '0', y2: '1' } : { x2: '1', y2: '1' };
+  const end =
+    angle === 'vertical' ? { x2: '0', y2: '1' } : angle === 'horizontal' ? { x2: '1', y2: '0' } : { x2: '1', y2: '1' };
   return (
     <View
       style={StyleSheet.absoluteFill}
