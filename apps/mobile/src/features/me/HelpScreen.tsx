@@ -4,10 +4,10 @@ import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
-import { AppText, Icon, ListGroup, ListItem, Screen, SectionLabel, Tile, type IconName } from '../../components';
+import { AppText, Icon, Screen, SectionLabel, type IconName } from '../../components';
 import { useSetting } from '../../data/config';
 import { DeleteAccountSheet } from './DeleteAccountSheet';
-import { BackBar } from './parts';
+import { BackBar, Group, Row } from './parts';
 
 type Faq = { q: string; a: string[]; link?: { label: string; href: Href } };
 
@@ -76,20 +76,23 @@ export function HelpScreen() {
             icon="mail"
             color="#0A9CC7"
             title="Email"
-            sub={email}
+            sub="Within a day"
             onPress={() => void Linking.openURL(`mailto:${email}?subject=${encodeURIComponent('Hydration Care help')}`)}
           />
         </View>
 
         <SectionLabel>Your account</SectionLabel>
-        <ListGroup>
-          <ListItem
-            left={<Tile icon="close" tone="bad" />}
+        <Group>
+          <Row
+            icon="close"
+            tint="red"
+            red
             title="Delete account"
-            subtitle="30 days to change your mind"
+            sub="30 days to change your mind"
             onPress={() => setDeleting(true)}
+            last
           />
-        </ListGroup>
+        </Group>
 
         <AppText variant="small" color="ink3" align="center" style={styles.foot}>
           Version 0.1.0 · Made in India

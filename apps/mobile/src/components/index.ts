@@ -11,3 +11,4 @@ export { Screen } from './Screen';
 export { Sheet } from './Sheet';
 export { Toast, type ToastMessage } from './Toast';
 export { type Tone } from './Tone';
+export { TopBar } from './TopBar';

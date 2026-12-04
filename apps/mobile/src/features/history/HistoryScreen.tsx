@@ -1,9 +1,9 @@
 // History tab (mockup "hist"): Day, Week and Month, from the sips saved on this phone.
-import { localDay, weekStart } from '@hc/shared';
+import { fmtL, localDay, weekStart } from '@hc/shared';
 import { useCallback, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, Share, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
-import { Screen, Segmented, Toast, type ToastMessage } from '../../components';
+import { AppText, Icon, Screen, Segmented, Toast, TopBar, type ToastMessage } from '../../components';
 import { addSip, removeSip, type StoredSip } from '../../data/sipStore';
 import { DayView } from './DayView';
 import { MonthView } from './MonthView';
@@ -40,9 +40,31 @@ export function HistoryScreen() {
     });
   };
 
+  const share = () => {
+    const ml = data.totals(today, today)[today] ?? 0;
+    void Share.share({
+      message: `Today I drank ${fmtL(ml)} of my ${fmtL(data.goalFor(today))} goal with Hydration Care by Boldstuff.`,
+    });
+  };
+
   return (
     <View style={styles.flex}>
-      <Screen title="History">
+      <Screen>
+        <TopBar
+          title="History"
+          back={false}
+          right={
+            <Pressable
+              onPress={share}
+              style={styles.shr}
+              accessibilityRole="button"
+              accessibilityLabel={`Share this ${tab}`}
+            >
+              <Icon name="share" size={15} color="#0A86B3" />
+              <AppText style={styles.shrText}>Share</AppText>
+            </Pressable>
+          }
+        />
         <Segmented
           options={[
             { value: 'day', label: 'Day' },
@@ -65,4 +87,17 @@ export function HistoryScreen() {
   );
 }
 
-const styles = StyleSheet.create({ flex: { flex: 1 } });
+const styles = StyleSheet.create((theme) => ({
+  flex: { flex: 1 },
+  shr: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    height: 34,
+    paddingHorizontal: 12,
+    borderRadius: 99,
+    backgroundColor: '#FFFFFF',
+    boxShadow: '0px 6px 14px -8px rgba(11,37,64,0.45)',
+  },
+  shrText: { color: '#0A86B3', fontSize: 12.5, ...theme.font(800) },
+}));

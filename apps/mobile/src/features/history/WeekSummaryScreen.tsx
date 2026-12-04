@@ -10,9 +10,9 @@ import {
   type WeekDayState,
 } from '@hc/shared';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
-import { AppText, Button, Gradient, Icon, Note, Screen, type IconName } from '../../components';
+import { AppText, Button, Gradient, Icon, Note, Screen, TopBar, type IconName } from '../../components';
 import { useProfile } from '../../data/profile';
 import { useHistory } from './useHistory';
 
@@ -31,7 +31,7 @@ export function WeekSummaryScreen() {
     const nextSunday = addDays(weekStart(data.today), 6);
     return (
       <Screen>
-        <TopBar onBack={back} />
+        <TopBar title="Your week" onBack={back} />
         <View style={styles.empty}>
           <View style={styles.emptyIcon}>
             <Icon name="history" size={28} color={theme.colors.accentDeep} />
@@ -63,7 +63,7 @@ export function WeekSummaryScreen() {
 
   return (
     <Screen>
-      <TopBar onBack={back} />
+      <TopBar title="Your week" onBack={back} />
 
       <View style={styles.hero}>
         <Gradient
@@ -159,28 +159,6 @@ export function WeekSummaryScreen() {
   );
 }
 
-function TopBar({ onBack }: { onBack: () => void }) {
-  const { theme } = useUnistyles();
-  return (
-    <View style={styles.top}>
-      <Pressable
-        onPress={onBack}
-        hitSlop={10}
-        accessibilityRole="button"
-        accessibilityLabel="Back"
-        style={styles.backBtn}
-      >
-        <View style={styles.flip}>
-          <Icon name="chevron" size={18} color={theme.colors.ink} />
-        </View>
-      </Pressable>
-      <AppText variant="h3" weight={800} accessibilityRole="header">
-        Your week
-      </AppText>
-    </View>
-  );
-}
-
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <View style={styles.stat}>
@@ -237,18 +215,6 @@ function Block({
 }
 
 const styles = StyleSheet.create((theme) => ({
-  top: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: theme.colors.surface,
-    borderWidth: 1,
-    borderColor: theme.colors.line,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  flip: { transform: [{ rotate: '180deg' }] },
   hero: { borderRadius: theme.radius.sheet, padding: 18, overflow: 'hidden' },
   heroRange: { color: '#9DC3D8' },
   heroText: { color: '#FFFFFF', marginTop: 6 },
