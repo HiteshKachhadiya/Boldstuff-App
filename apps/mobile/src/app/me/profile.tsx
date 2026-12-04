@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { ProfileScreen } from '../../features/me/ProfileScreen';
 
-export default function SprofScreen() {
-  return <ScreenStub id="sprof" />;
+export default function Route() {
+  return <ProfileScreen />;
 }

@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { MyGoalScreen } from '../../features/me/MyGoalScreen';
 
-export default function SgoalScreen() {
-  return <ScreenStub id="sgoal" />;
+export default function Route() {
+  return <MyGoalScreen />;
 }

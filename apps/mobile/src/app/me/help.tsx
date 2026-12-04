@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { HelpScreen } from '../../features/me/HelpScreen';
 
-export default function ShelpScreen() {
-  return <ScreenStub id="shelp" />;
+export default function Route() {
+  return <HelpScreen />;
 }

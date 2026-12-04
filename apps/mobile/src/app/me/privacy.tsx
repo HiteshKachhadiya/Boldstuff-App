@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { PrivacyScreen } from '../../features/me/PrivacyScreen';
 
-export default function SdataScreen() {
-  return <ScreenStub id="sdata" />;
+export default function Route() {
+  return <PrivacyScreen />;
 }

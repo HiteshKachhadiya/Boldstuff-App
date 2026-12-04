@@ -2,6 +2,7 @@
 // Runs after every change, when the network comes back, when the app comes to the front,
 // and on retry with growing waits (5 s, 10 s, 20 s ... up to 5 min) after a failure.
 import { useSyncExternalStore } from 'react';
+import { profileNeedsUpload, subscribeProfile, uploadProfile } from './profile';
 import { AppState } from 'react-native';
 import { addNetworkStateListener, getNetworkStateAsync } from 'expo-network';
 import * as store from './sipStore';
@@ -63,6 +64,7 @@ async function run() {
         store.markRejected(result.rejected.map((r) => ({ ...r, version: versions.get(r.id)! })));
         if (result.accepted.length + result.rejected.length === 0) break; // nothing moved: avoid a loop
       }
+      await uploadProfile();
     } while (again);
     failures = 0;
     set({ lastSyncAt: new Date().toISOString(), lastError: null });
@@ -99,6 +101,9 @@ export function startSync() {
   store.subscribe(() => {
     set({ pending: store.pendingCount() });
     requestSync();
+  });
+  subscribeProfile(() => {
+    if (profileNeedsUpload()) requestSync();
   });
 
   void getNetworkStateAsync().then((n) => set({ online: !!n.isConnected && n.isInternetReachable !== false }));

@@ -1,6 +1,6 @@
 // About you (mockup "about", business rules R-38): asked once after sign-in. Used only to set the
 // daily goal, which updates live at the bottom.
-import { AGE_RANGE, fmtMl, WEIGHT_RANGE, type Activity, type Condition, type Gender } from '@hc/shared';
+import { AGE_RANGE, fmtMl, WEIGHT_RANGE, type Activity, type Condition, type Gender, type Profile } from '@hc/shared';
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
@@ -15,26 +15,50 @@ const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.max(lo, M
 export function AboutScreen() {
   const p = useProfile();
   const { goalMl } = useGoal();
+
+  return (
+    <Screen title="A bit about you" subtitle="A few quick taps. Used only to set your daily water goal.">
+      <AboutFields p={p} set={setProfile} />
+
+      <Card style={styles.goal}>
+        <View style={styles.goalRow}>
+          <View style={styles.flex}>
+            <AppText variant="small" color="ink2">
+              Your goal
+            </AppText>
+            <AppText variant="h2">{fmtMl(goalMl)} ml</AppText>
+          </View>
+          <View style={styles.btn}>
+            <Button title="Continue" size="small" onPress={() => router.push('/setup/day')} />
+          </View>
+        </View>
+      </Card>
+    </Screen>
+  );
+}
+
+/** The About you fields, used by setup (saves as you go) and by Profile (saves on Save). */
+export function AboutFields({ p, set }: { p: Profile; set: (patch: Partial<Profile>) => void }) {
   const { settings } = useConfig();
   const plus = (k: 'goal.activityModerateMl' | 'goal.activityHighMl') => `+${String(settings[k])} ml`;
 
   const toggleCondition = (c: Condition | 'None') => {
-    if (c === 'None') return setProfile({ conditions: [] });
+    if (c === 'None') return set({ conditions: [] });
     const has = p.conditions.includes(c);
     let next = has ? p.conditions.filter((x) => x !== c) : [...p.conditions, c];
     // pregnancy and breastfeeding don't go together in the goal: keep the one just picked
     if (!has && c === 'Pregnancy') next = next.filter((x) => x !== 'Breastfeeding');
     if (!has && c === 'Breastfeeding') next = next.filter((x) => x !== 'Pregnancy');
-    setProfile({ conditions: next });
+    set({ conditions: next });
   };
 
   return (
-    <Screen title="A bit about you" subtitle="A few quick taps. Used only to set your daily water goal.">
+    <>
       <Card>
         <Input
           label="Your first name"
           value={p.name}
-          onChangeText={(name) => setProfile({ name })}
+          onChangeText={(name) => set({ name })}
           placeholder="e.g. Aarav"
           autoCapitalize="words"
           maxLength={40}
@@ -47,8 +71,8 @@ export function AboutScreen() {
           label="Age"
           value={String(p.age)}
           unit="years"
-          onMinus={() => setProfile({ age: clamp(p.age - 1, AGE_RANGE) })}
-          onPlus={() => setProfile({ age: clamp(p.age + 1, AGE_RANGE) })}
+          onMinus={() => set({ age: clamp(p.age - 1, AGE_RANGE) })}
+          onPlus={() => set({ age: clamp(p.age + 1, AGE_RANGE) })}
           minusLabel="Younger"
           plusLabel="Older"
         />
@@ -56,8 +80,8 @@ export function AboutScreen() {
           label="Weight"
           value={String(p.weightKg)}
           unit="kg"
-          onMinus={() => setProfile({ weightKg: clamp(p.weightKg - 1, WEIGHT_RANGE) })}
-          onPlus={() => setProfile({ weightKg: clamp(p.weightKg + 1, WEIGHT_RANGE) })}
+          onMinus={() => set({ weightKg: clamp(p.weightKg - 1, WEIGHT_RANGE) })}
+          onPlus={() => set({ weightKg: clamp(p.weightKg + 1, WEIGHT_RANGE) })}
           minusLabel="Lighter"
           plusLabel="Heavier"
         />
@@ -70,7 +94,7 @@ export function AboutScreen() {
             { value: 'Male', label: 'Male' },
           ]}
           isOn={(g) => p.gender === g}
-          onPress={(g) => setProfile({ gender: p.gender === g ? null : g })}
+          onPress={(g) => set({ gender: p.gender === g ? null : g })}
         />
       </Card>
 
@@ -82,7 +106,7 @@ export function AboutScreen() {
           { value: 'high', label: 'Very active', hint: plus('goal.activityHighMl') },
         ]}
         value={p.activity}
-        onChange={(activity) => setProfile({ activity })}
+        onChange={(activity) => set({ activity })}
       />
 
       <SectionLabel>Health</SectionLabel>
@@ -108,24 +132,12 @@ export function AboutScreen() {
       <SectionLabel>City</SectionLabel>
       <Input
         value={p.city}
-        onChangeText={(city) => setProfile({ city })}
+        onChangeText={(city) => set({ city })}
         placeholder="For hot-day goals, e.g. Ahmedabad"
         autoCapitalize="words"
         maxLength={60}
       />
-
-      <Card style={styles.goal}>
-        <View style={styles.goalRow}>
-          <View style={styles.flex}>
-            <AppText variant="small" color="ink2">
-              Your goal
-            </AppText>
-            <AppText variant="h2">{fmtMl(goalMl)} ml</AppText>
-          </View>
-          <Button title="Continue" size="small" onPress={() => router.push('/setup/day')} />
-        </View>
-      </Card>
-    </Screen>
+    </>
   );
 }
 
@@ -136,4 +148,5 @@ const styles = StyleSheet.create({
   mt12: { marginTop: 12 },
   goal: { marginTop: 20 },
   goalRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  btn: { width: 140 },
 });

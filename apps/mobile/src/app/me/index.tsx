@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { MeScreen } from '../../features/me/MeScreen';
 
-export default function MeScreen() {
-  return <ScreenStub id="me" />;
+export default function Route() {
+  return <MeScreen />;
 }

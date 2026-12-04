@@ -1,6 +1,6 @@
 // Your day (mockup "day", R-38): wake, first sip, home, bed and how often to sip. From these we
 // plan the sips and suggest a sip size; the goal card updates live.
-import { fmtClock, fmtMl, INTERVALS, lastSipMin, sipsTooFew, type Profile } from '@hc/shared';
+import { fmtClock, fmtMl, INTERVALS, lastSipMin, sipsTooFew, suggestedSip, type Profile } from '@hc/shared';
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
@@ -21,53 +21,16 @@ const intervalLabel = (m: number) =>
 export function DayScreen() {
   const p = useProfile();
   const { goalMl, sipMl, slots } = useGoal();
-  const shift = (key: (typeof TIMES)[number]['key'], d: number) =>
-    setProfile({ [key]: wrap(p[key] + d) } as Partial<Profile>);
-  const suggested = p.sipMl === null ? sipMl : null;
 
   return (
     <Screen title="Roughly, how does your day go?" subtitle="Ballpark is fine. You can change it any time.">
-      <Card>
-        {TIMES.map((t) => (
-          <Stepper
-            key={t.key}
-            label={t.label}
-            value={fmtClock(p[t.key])}
-            onMinus={() => shift(t.key, -15)}
-            onPlus={() => shift(t.key, 15)}
-            minusLabel={`${t.label} 15 minutes earlier`}
-            plusLabel={`${t.label} 15 minutes later`}
-          />
-        ))}
-      </Card>
-
-      <SectionLabel>How often do you want to sip?</SectionLabel>
-      <Chips<number>
-        options={INTERVALS.map((m) => ({ value: m, label: intervalLabel(m) }))}
-        isOn={(m) => p.intervalMin === m}
-        onPress={(intervalMin) => setProfile({ intervalMin })}
-      />
-
-      <SectionLabel>How much is one sip?</SectionLabel>
-      <Chips<number>
-        options={[
-          { value: 0, label: `${suggested ?? sipMl} ml`, hint: 'Suggested' },
-          { value: 150, label: '150 ml', hint: 'Small' },
-          { value: 200, label: '200 ml', hint: 'Medium' },
-          { value: 250, label: '250 ml', hint: 'Large' },
-        ]}
-        isOn={(v) => (v === 0 ? p.sipMl === null : p.sipMl === v)}
-        onPress={(v) => setProfile({ sipMl: v === 0 ? null : v })}
-      />
-      <AppText variant="small" color="ink3" style={styles.mt6}>
-        Each bottle tap adds this much.
-      </AppText>
+      <DayFields p={p} set={setProfile} autoSipMl={suggestedSip(goalMl, slots)} />
 
       <Card style={styles.goal}>
         <AppText variant="label">Your daily goal</AppText>
         <AppText variant="hero">{fmtMl(goalMl)} ml</AppText>
         <AppText variant="body" color="ink2">
-          {`${slots} sips of ${sipMl} ml, from ${fmtClock(p.firstSipMin)} to ${fmtClock(lastSipMin(p))}. The last one is an hour before bed.`}
+          {`${slots} sips of ${sipMl} ml, from ${fmtClock(p.firstSipMin)} to ${fmtClock(lastSipMin(p))}. The last one is at least an hour before bed.`}
         </AppText>
       </Card>
       {sipsTooFew(p, goalMl) ? (
@@ -89,6 +52,59 @@ export function DayScreen() {
         <Button title="Looks good" onPress={() => router.push('/setup/how-tapping-works')} />
       </View>
     </Screen>
+  );
+}
+
+/** Times, sip gap and sip size: used by setup and by Day & sleep. */
+export function DayFields({
+  p,
+  set,
+  autoSipMl,
+}: {
+  p: Profile;
+  set: (patch: Partial<Profile>) => void;
+  /** the sip size we'd suggest for this goal and plan */
+  autoSipMl: number;
+}) {
+  const shift = (key: (typeof TIMES)[number]['key'], d: number) => set({ [key]: wrap(p[key] + d) } as Partial<Profile>);
+  return (
+    <>
+      <Card>
+        {TIMES.map((t) => (
+          <Stepper
+            key={t.key}
+            label={t.label}
+            value={fmtClock(p[t.key])}
+            onMinus={() => shift(t.key, -15)}
+            onPlus={() => shift(t.key, 15)}
+            minusLabel={`${t.label} 15 minutes earlier`}
+            plusLabel={`${t.label} 15 minutes later`}
+          />
+        ))}
+      </Card>
+
+      <SectionLabel>How often do you want to sip?</SectionLabel>
+      <Chips<number>
+        options={INTERVALS.map((m) => ({ value: m, label: intervalLabel(m) }))}
+        isOn={(m) => p.intervalMin === m}
+        onPress={(intervalMin) => set({ intervalMin })}
+      />
+
+      <SectionLabel>How much is one sip?</SectionLabel>
+      <Chips<number>
+        options={[
+          { value: 0, label: `${autoSipMl} ml`, hint: 'Suggested' },
+          { value: 150, label: '150 ml', hint: 'Small' },
+          { value: 200, label: '200 ml', hint: 'Medium' },
+          { value: 250, label: '250 ml', hint: 'Large' },
+        ]}
+        isOn={(v) => (v === 0 ? p.sipMl === null : p.sipMl === v)}
+        onPress={(v) => set({ sipMl: v === 0 ? null : v })}
+      />
+      <AppText variant="small" color="ink3" style={styles.mt6}>
+        Each bottle tap adds this much.
+      </AppText>
+    </>
   );
 }
 

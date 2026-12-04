@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { DaySleepScreen } from '../../features/me/DaySleepScreen';
 
-export default function SdayScreen() {
-  return <ScreenStub id="sday" />;
+export default function Route() {
+  return <DaySleepScreen />;
 }
