@@ -41,6 +41,9 @@ importers:
       '@hc/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@supabase/supabase-js':
+        specifier: 2.120.0
+        version: 2.120.0
       '@tailwindcss/vite':
         specifier: ~4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))

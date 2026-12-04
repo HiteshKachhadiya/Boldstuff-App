@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { adminStore, currentAdmin } from '@/data/adminStore';
+import { adminStore } from '@/data/adminStore';
 import { useSettings } from '@/data/useAdmin';
 import { PageTitle } from '@/layout/AppShell';
 
@@ -32,6 +32,7 @@ export function SettingsPage() {
   const saved = useSettings();
   const [draft, setDraft] = useState<Draft>({});
   const [message, setMessage] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const value = (k: SettingKey) => draft[k] ?? String(saved[k]);
   const problems = Object.fromEntries(
@@ -40,13 +41,19 @@ export function SettingsPage() {
   const changed = (Object.keys(draft) as SettingKey[]).filter((k) => parse(k, value(k)) !== saved[k]);
   const blocked = changed.some((k) => problems[k]);
 
-  function save() {
+  async function save() {
     const changes = Object.fromEntries(changed.map((k) => [k, parse(k, value(k))]));
-    const entries = adminStore.saveSettings(changes, currentAdmin);
-    setDraft({});
-    setMessage(
-      `Saved ${entries.length} ${entries.length === 1 ? 'change' : 'changes'}. The app picks them up on next open.`,
-    );
+    setSaving(true);
+    setMessage(null);
+    try {
+      const n = await adminStore.saveSettings(changes);
+      setDraft({});
+      setMessage(`Saved ${n} ${n === 1 ? 'change' : 'changes'}. The app picks them up on next open.`);
+    } catch (e) {
+      setMessage(`Not saved: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setSaving(false);
+    }
   }
 
   const groups = Object.keys(SETTING_GROUPS) as SettingGroup[];
@@ -105,13 +112,19 @@ export function SettingsPage() {
       </div>
 
       <div className="bg-background/90 sticky bottom-0 mt-6 flex items-center gap-3 border-t py-4 backdrop-blur">
-        <Button onClick={save} disabled={!changed.length || blocked}>
-          Save {changed.length ? `${changed.length} ${changed.length === 1 ? 'change' : 'changes'}` : ''}
+        <Button onClick={() => void save()} disabled={!changed.length || blocked || saving}>
+          {saving
+            ? 'Saving…'
+            : `Save ${changed.length ? `${changed.length} ${changed.length === 1 ? 'change' : 'changes'}` : ''}`}
         </Button>
         <Button variant="ghost" onClick={() => setDraft({})} disabled={!Object.keys(draft).length}>
           Discard
         </Button>
-        {message && <Badge variant="good">{message}</Badge>}
+        {message && (
+          <Badge variant={message.startsWith('Not saved') ? 'warn' : 'good'} role="status">
+            {message}
+          </Badge>
+        )}
       </div>
     </>
   );

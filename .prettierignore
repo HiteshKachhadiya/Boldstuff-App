@@ -10,3 +10,4 @@ pnpm-lock.yaml
 **/.expo/
 **/dist/
 .gstack/
+supabase/config.jsonc

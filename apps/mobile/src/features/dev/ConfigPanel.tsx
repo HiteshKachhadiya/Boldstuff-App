@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 import { AppText, Button, Card, Pill, Switch } from '../../components';
 import { devAdmin, refreshConfig, setEntitlement, useConfig, useUnlocked } from '../../data/config';
+import { supabase } from '../../data/supabase';
 
 const SHOWN: FeatureKey[] = ['tapToLog', 'points', 'family', 'friendsLeaderboard'];
 const time = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString() : 'never');
@@ -29,7 +30,10 @@ export function ConfigPanel() {
       <View style={styles.table}>
         <Stat label="Downloaded" value={time(c.fetchedAt)} />
         <Stat label="Admin last changed" value={time(c.updatedAt || null)} />
-        <Stat label="Free months (app / admin)" value={`${String(freeMonthsApp)} / ${String(freeMonthsServer)}`} />
+        <Stat
+          label={supabase ? 'Free months' : 'Free months (app / admin)'}
+          value={supabase ? String(freeMonthsApp) : `${String(freeMonthsApp)} / ${String(freeMonthsServer)}`}
+        />
       </View>
 
       <Row label="This user has Premium">
@@ -46,13 +50,14 @@ export function ConfigPanel() {
       </Row>
 
       <AppText variant="label" style={styles.head}>
-        Admin: Premium only?
+        {supabase ? 'Premium only? (change in the admin panel)' : 'Admin: Premium only?'}
       </AppText>
       {SHOWN.map((k) => (
         <FeatureRow
           key={k}
           feature={k}
-          adminPremium={server.features[k]}
+          adminPremium={supabase ? c.features[k] : server.features[k]}
+          readOnly={!!supabase}
           appPremium={c.features[k]}
           onChange={(v) => {
             devAdmin.setFeature(k, v);
@@ -62,15 +67,17 @@ export function ConfigPanel() {
       ))}
 
       <View style={styles.buttons}>
-        <Button
-          title={`Admin: free months ${String(freeMonthsServer)} → ${Number(freeMonthsServer) === 6 ? 8 : 6}`}
-          size="small"
-          variant="secondary"
-          onPress={() => {
-            devAdmin.setSetting('premium.freeMonthsPerBottle', Number(freeMonthsServer) === 6 ? 8 : 6);
-            reread();
-          }}
-        />
+        {supabase ? null : (
+          <Button
+            title={`Admin: free months ${String(freeMonthsServer)} → ${Number(freeMonthsServer) === 6 ? 8 : 6}`}
+            size="small"
+            variant="secondary"
+            onPress={() => {
+              devAdmin.setSetting('premium.freeMonthsPerBottle', Number(freeMonthsServer) === 6 ? 8 : 6);
+              reread();
+            }}
+          />
+        )}
         <Button title="Download now (like reopening the app)" size="small" onPress={() => void refreshConfig()} />
       </View>
     </Card>
@@ -82,11 +89,13 @@ function FeatureRow({
   adminPremium,
   appPremium,
   onChange,
+  readOnly,
 }: {
   feature: FeatureKey;
   adminPremium: boolean;
   appPremium: boolean;
   onChange: (v: boolean) => void;
+  readOnly?: boolean;
 }) {
   const unlocked = useUnlocked(feature);
   return (
@@ -96,7 +105,8 @@ function FeatureRow({
     >
       <Switch
         value={adminPremium}
-        onChange={onChange}
+        onChange={readOnly ? () => {} : onChange}
+        disabled={readOnly}
         accessibilityLabel={`${FEATURES[feature].label}: Premium only`}
       />
     </Row>

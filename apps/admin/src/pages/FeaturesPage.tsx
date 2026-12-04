@@ -2,12 +2,27 @@ import { FEATURES, type FeatureKey } from '@hc/shared';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
-import { adminStore, currentAdmin } from '@/data/adminStore';
+import { useState } from 'react';
+import { adminStore } from '@/data/adminStore';
 import { useFeatures } from '@/data/useAdmin';
 import { PageTitle } from '@/layout/AppShell';
 
 export function FeaturesPage() {
   const tiers = useFeatures();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<FeatureKey | null>(null);
+
+  async function change(k: FeatureKey, premium: boolean) {
+    setError(null);
+    setBusy(k);
+    try {
+      await adminStore.setFeature(k, premium);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(null);
+    }
+  }
   const keys = Object.keys(FEATURES) as FeatureKey[];
   const premiumCount = keys.filter((k) => tiers[k]).length;
 
@@ -16,6 +31,11 @@ export function FeaturesPage() {
       <PageTitle title="Free / Premium">
         Turn a switch on to make that feature Premium only. Each change is saved at once and logged.
       </PageTitle>
+      {error ? (
+        <p role="alert" className="text-destructive mb-4 text-sm font-semibold">
+          Not saved: {error}
+        </p>
+      ) : null}
       <Card className="py-2">
         <CardContent className="divide-y px-0">
           {keys.map((k) => {
@@ -31,7 +51,8 @@ export function FeaturesPage() {
                 <Switch
                   id={id}
                   checked={tiers[k]}
-                  onCheckedChange={(v) => adminStore.setFeature(k, v, currentAdmin)}
+                  disabled={busy !== null}
+                  onCheckedChange={(v) => void change(k, v)}
                   aria-label={`${FEATURES[k].label}: Premium only`}
                 />
               </div>
