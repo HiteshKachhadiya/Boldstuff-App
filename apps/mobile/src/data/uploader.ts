@@ -3,6 +3,7 @@
 import { localDay, sipProblem, type SipLog } from '@hc/shared';
 import { getNetworkStateAsync } from 'expo-network';
 import { db } from './db';
+import { ensureUser, supabase } from './supabase';
 
 export type UploadResult = {
   /** ids the server now has (new, already known, or deletion applied) */
@@ -72,6 +73,56 @@ export function devServerStats(day: string): DevServerStats {
   for (const r of rows) {
     retries += r.received - 1;
     if (r.deleted || localDay(new Date(r.at)) !== day) continue;
+    sips++;
+    ml += r.ml;
+  }
+  return { sips, ml, retries };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Supabase: the real server. sync_sips() applies the same rules and is safe to retry.
+// ---------------------------------------------------------------------------------------------
+export const supabaseUploader: Uploader = async (sips) => {
+  if (!supabase) throw new Error('Supabase is not set up');
+  if (devServer.failUploads) throw new Error('server error (simulated)');
+  await ensureUser();
+  const { data, error } = await supabase.rpc('sync_sips', {
+    items: sips.map((s) => ({
+      id: s.id,
+      ml: s.ml,
+      source: s.source,
+      bottleId: s.bottleId,
+      at: s.at,
+      deleted: !!s.deleted,
+    })),
+  });
+  if (error) throw new Error(error.message);
+  // dev switch: Supabase saved them but the phone "never heard back", so it must send them again
+  if (devServer.loseReplies) throw new Error('reply lost (simulated)');
+  const r = data as { accepted?: string[]; rejected?: { id: string; reason: string }[] } | null;
+  return { accepted: r?.accepted ?? [], rejected: r?.rejected ?? [] };
+};
+
+/** What Supabase has for this phone's user on a local day (dev panel). Row-level security
+ * means this only ever sees the signed-in user's own sips. */
+export async function supabaseStats(day: string): Promise<DevServerStats> {
+  if (!supabase) throw new Error('Supabase is not set up');
+  await ensureUser();
+  const [y, m, d] = day.split('-').map(Number);
+  const from = new Date(y!, m! - 1, d!);
+  const to = new Date(y!, m! - 1, d! + 1);
+  const { data, error } = await supabase
+    .from('sip_logs')
+    .select('ml, deleted, received')
+    .gte('at', from.toISOString())
+    .lt('at', to.toISOString());
+  if (error) throw new Error(error.message);
+  let sips = 0;
+  let ml = 0;
+  let retries = 0;
+  for (const r of data as { ml: number; deleted: boolean; received: number }[]) {
+    retries += r.received - 1;
+    if (r.deleted) continue;
     sips++;
     ml += r.ml;
   }

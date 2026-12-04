@@ -1,23 +1,46 @@
 // Dev gallery panel for the milestone 0 check "offline sips upload correctly".
-// Shows the phone's sips next to what the (stand-in) server has, with buttons to cause the cases.
+// Shows the phone's sips next to what the server has (Supabase when set up, else the stand-in),
+// with buttons to cause the cases.
 import { localDay } from '@hc/shared';
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 import { AppText, Button, Card, Pill, Switch } from '../../components';
 import { addSip, getRevision, pendingCount, removeSip, sipsForDay, subscribe, totalForDay } from '../../data/sipStore';
 import { requestSync, useSyncStatus } from '../../data/sync';
-import { devServer, devServerStats } from '../../data/uploader';
+import { supabase } from '../../data/supabase';
+import { devServer, devServerStats, supabaseStats, type DevServerStats } from '../../data/uploader';
 
 export function SyncPanel() {
-  useSyncExternalStore(subscribe, getRevision);
+  const revision = useSyncExternalStore(subscribe, getRevision);
   const sync = useSyncStatus();
+  const [remote, setRemote] = useState<DevServerStats | null>(null);
+  const [remoteError, setRemoteError] = useState<string | null>(null);
+  const [tick, setTick] = useState(0);
   const [fail, setFail] = useState(devServer.failUploads);
   const [lose, setLose] = useState(devServer.loseReplies);
   const [, refresh] = useState(0);
   const day = localDay();
   const phone = { sips: sipsForDay(day).length, ml: totalForDay(day) };
-  const server = devServerStats(day);
+  // Supabase: read again after each sync and each change on the phone
+  useEffect(() => {
+    if (!supabase) return;
+    let live = true;
+    supabaseStats(day).then(
+      (s) => {
+        if (!live) return;
+        setRemote(s);
+        setRemoteError(null);
+      },
+      (e: unknown) => {
+        if (live) setRemoteError(e instanceof Error ? e.message : String(e));
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [day, revision, sync.lastSyncAt, sync.syncing, tick]);
+  const server = supabase ? (remote ?? { sips: 0, ml: 0, retries: 0 }) : devServerStats(day);
   const match = phone.ml === server.ml && phone.sips === server.sips && pendingCount() === 0;
 
   return (
@@ -26,6 +49,7 @@ export function SyncPanel() {
         <Pill label={sync.online ? 'Online' : 'Offline'} tone={sync.online ? 'good' : 'warn'} />
         <Pill label={sync.syncing ? 'Syncing…' : `${sync.pending} waiting`} tone={sync.pending ? 'warn' : 'neutral'} />
         <Pill label={match ? 'Phone = server' : 'Not equal yet'} tone={match ? 'good' : 'bad'} />
+        <Pill label={supabase ? 'Server: Supabase' : 'Server: stand-in'} tone={supabase ? 'good' : 'neutral'} />
       </View>
 
       <View style={styles.table}>
@@ -34,6 +58,7 @@ export function SyncPanel() {
         <Stat label="Retries the server ignored" value={String(server.retries)} />
         <Stat label="Last sync" value={sync.lastSyncAt ? new Date(sync.lastSyncAt).toLocaleTimeString() : 'never'} />
         {sync.lastError ? <Stat label="Last error" value={sync.lastError} /> : null}
+        {remoteError ? <Stat label="Reading Supabase" value={remoteError} /> : null}
       </View>
 
       <View style={styles.buttons}>
@@ -60,6 +85,7 @@ export function SyncPanel() {
           onPress={() => {
             requestSync();
             refresh((n) => n + 1);
+            setTick((n) => n + 1);
           }}
         />
       </View>

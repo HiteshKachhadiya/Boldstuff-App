@@ -5,7 +5,8 @@ import { useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
 import { addNetworkStateListener, getNetworkStateAsync } from 'expo-network';
 import * as store from './sipStore';
-import { devUploader, type Uploader } from './uploader';
+import { supabase } from './supabase';
+import { devUploader, supabaseUploader, type Uploader } from './uploader';
 
 export type SyncStatus = {
   online: boolean;
@@ -19,7 +20,7 @@ const BATCH = 50;
 const FIRST_RETRY_MS = 5_000;
 const MAX_RETRY_MS = 5 * 60_000;
 
-let uploader: Uploader = devUploader;
+let uploader: Uploader = supabase ? supabaseUploader : devUploader;
 let status: SyncStatus = { online: true, syncing: false, pending: 0, lastSyncAt: null, lastError: null };
 const listeners = new Set<() => void>();
 let running = false;

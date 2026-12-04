@@ -13,3 +13,4 @@ apps/mobile/android/
 .env.*
 !.env.example
 compact-instructions.txt
+supabase/.temp/
