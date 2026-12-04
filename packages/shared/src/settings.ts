@@ -245,6 +245,7 @@ export const FEATURES = {
   manualLog: { label: 'Add water by hand', premium: false },
   extraReminders: { label: 'More than 2 reminders', premium: true },
   smartReminders: { label: 'Smart and hot-day reminders', premium: true },
+  timeTargets: { label: 'More than 2 time targets', premium: true },
   points: { label: 'Points and rewards', premium: true },
   learnFull: { label: 'All Learn cards', premium: true },
   family: { label: 'Family (join and create)', premium: true },

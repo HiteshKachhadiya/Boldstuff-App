@@ -1,5 +1,3 @@
-import { ScreenStub } from '../navigation/ScreenStub';
+import { TargetsScreen } from '../features/targets/TargetsScreen';
 
-export default function TargetsScreen() {
-  return <ScreenStub id="targets" />;
-}
+export default TargetsScreen;

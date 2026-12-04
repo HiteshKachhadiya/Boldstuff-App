@@ -9,3 +9,4 @@ export * from './learnCards';
 export * from './weekSummary';
 export * from './refillCheck';
 export * from './reminders';
+export * from './timeTargets';
