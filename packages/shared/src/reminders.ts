@@ -15,6 +15,8 @@ export type ReminderPrefs = {
   sip: boolean;
   weekly: boolean;
   weekend: WeekendMode;
+  /** which days get sip reminders, Monday first (mockup "Which days do you want reminders?") */
+  days: boolean[];
   /** Free: the two reminder times, minutes after midnight */
   freeTimes: [number, number];
   /** when "Not now" was last tapped (ISO), so we ask again at most once a week */
@@ -26,6 +28,7 @@ export const DEFAULT_REMINDER_PREFS: ReminderPrefs = {
   sip: true,
   weekly: true,
   weekend: 'same',
+  days: [true, true, true, true, true, true, true],
   freeTimes: [11 * 60, 16 * 60],
   askedAt: null,
 };
@@ -74,7 +77,8 @@ export function planReminders(i: {
   for (let d = 0; d < (i.days ?? 2); d++) {
     const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
     const weekend = day.getDay() === 0 || day.getDay() === 6;
-    if (prefs.sip && !(weekend && prefs.weekend === 'off')) {
+    const dayOn = prefs.days?.[(day.getDay() + 6) % 7] ?? true;
+    if (prefs.sip && dayOn && !(weekend && prefs.weekend === 'off')) {
       const shift = weekend && prefs.weekend === 'later' ? WEEKEND_LATER_MIN : 0;
       const times = premium ? slots : [...prefs.freeTimes].sort((a, b) => a - b).slice(0, FREE_REMINDER_TIMES);
       for (const [k, t0] of times.entries()) {

@@ -10,10 +10,12 @@ import {
   type WeekDayState,
 } from '@hc/shared';
 import { router, useLocalSearchParams } from 'expo-router';
-import { View } from 'react-native';
+import { Pressable, Share, View } from 'react-native';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { AppText, Button, Gradient, Icon, Note, Screen, TopBar, type IconName } from '../../components';
 import { useProfile } from '../../data/profile';
+import { openCard } from '../learn/parts';
 import { useHistory } from './useHistory';
 
 export function WeekSummaryScreen() {
@@ -73,6 +75,15 @@ export function WeekSummaryScreen() {
             [0.75, '#0B2540'],
           ]}
         />
+        <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
+          <Defs>
+            <RadialGradient id="wkglow" cx="100%" cy="0%" rx="110%" ry="80%">
+              <Stop offset="0" stopColor="#22C4EE" stopOpacity={0.5} />
+              <Stop offset="0.6" stopColor="#22C4EE" stopOpacity={0} />
+            </RadialGradient>
+          </Defs>
+          <Rect width="100%" height="100%" fill="url(#wkglow)" />
+        </Svg>
         <AppText variant="label" weight={800} style={styles.heroRange}>
           {`WEEK OF ${range.toUpperCase()}`}
         </AppText>
@@ -119,7 +130,7 @@ export function WeekSummaryScreen() {
 
       {w.pattern ? (
         <Block
-          icon="history"
+          icon="clock"
           kicker="ONE PATTERN"
           color="#B45309"
           bg="#FFF6E5"
@@ -145,6 +156,7 @@ export function WeekSummaryScreen() {
         title={w.tip.title}
         body={w.tip.body}
         source={w.tip.source}
+        onRead={() => openCard(w.tip)}
       />
       <Block icon="star" kicker="NEXT WEEK" color="#6D28D9" bg="#F3EEFF" title={w.next} />
 
@@ -153,7 +165,17 @@ export function WeekSummaryScreen() {
       ) : null}
 
       <View style={styles.buttons}>
-        <Button title="See full history" variant="secondary" onPress={() => router.replace('/history')} />
+        <Button
+          title="Share my week"
+          onPress={() =>
+            void Share.share({
+              message: w.few
+                ? `My week with Hydration Care: ${w.logged} day${w.logged === 1 ? '' : 's'} logged.`
+                : `My week with Hydration Care: ${w.met} of 7 days on goal, ${w.averageMl ? fmtL(w.averageMl) : '–'} a day on average.`,
+            })
+          }
+        />
+        <Button title="See full history" variant="ghost" onPress={() => router.replace('/history')} />
       </View>
     </Screen>
   );
@@ -180,6 +202,7 @@ function Block({
   title,
   body,
   source,
+  onRead,
 }: {
   icon: IconName;
   kicker: string;
@@ -188,9 +211,17 @@ function Block({
   title: string;
   body?: string;
   source?: string;
+  onRead?: () => void;
 }) {
   return (
-    <View style={[styles.block, { backgroundColor: bg }]}>
+    <View style={styles.block}>
+      <Gradient
+        angle="diagonal"
+        stops={[
+          [0, bg],
+          [0.7, '#FFFFFF'],
+        ]}
+      />
       <View style={styles.kicker}>
         <Icon name={icon} size={14} color={color} />
         <AppText variant="small" weight={800} style={{ color, letterSpacing: 0.6 }}>
@@ -206,9 +237,14 @@ function Block({
         </AppText>
       ) : null}
       {source ? (
-        <AppText variant="small" color="ink3" weight={700} style={styles.blockBody}>
-          {source}
-        </AppText>
+        <View style={styles.src}>
+          <AppText style={styles.srcText}>{source}</AppText>
+          {onRead ? (
+            <Pressable onPress={onRead} accessibilityRole="link" accessibilityLabel={`Read: ${title}`} hitSlop={8}>
+              <AppText style={styles.read}>Read ›</AppText>
+            </Pressable>
+          ) : null}
+        </View>
       ) : null}
     </View>
   );
@@ -245,11 +281,21 @@ const styles = StyleSheet.create((theme) => ({
     borderColor: theme.colors.line,
     gap: 2,
   },
-  block: { marginTop: 12, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: theme.colors.line },
+  block: {
+    marginTop: 12,
+    padding: 14,
+    borderRadius: 20,
+    overflow: 'hidden',
+    backgroundColor: '#FFFFFF',
+    boxShadow: '0px 10px 24px -18px rgba(11,37,64,0.45)',
+  },
+  src: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 },
+  srcText: { flex: 1, color: theme.colors.ink3, fontSize: 11, ...theme.font(700) },
+  read: { color: theme.colors.accent, fontSize: 12.5, ...theme.font(800) },
   kicker: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   blockTitle: { marginTop: 6 },
   blockBody: { marginTop: 3 },
-  buttons: { marginTop: 16 },
+  buttons: { marginTop: 16, gap: 4 },
   empty: { alignItems: 'center', gap: 12, marginTop: 40 },
   emptyIcon: {
     width: 64,

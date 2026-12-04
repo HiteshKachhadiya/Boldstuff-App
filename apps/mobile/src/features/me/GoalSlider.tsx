@@ -16,6 +16,7 @@ export function GoalSlider({
   suggested,
   onChange,
   onCommit,
+  dark,
 }: {
   value: number;
   min: number;
@@ -23,6 +24,8 @@ export function GoalSlider({
   suggested: number;
   onChange: (ml: number) => void;
   onCommit: (ml: number) => void;
+  /** white-on-navy look for the goal card in setup (mockup .goalcard .gc-rg) */
+  dark?: boolean;
 }) {
   const [w, setW] = useState(0);
   const span = max - min;
@@ -54,14 +57,21 @@ export function GoalSlider({
             onCommit(Math.max(min, Math.min(max, value + (e.nativeEvent.actionName === 'increment' ? STEP : -STEP))))
           }
         >
-          <View style={styles.track}>
+          <View style={[styles.track, dark && styles.trackDark]}>
             <View style={[styles.fill, { width: `${p * 100}%` }]}>
               <Gradient
                 angle="horizontal"
-                stops={[
-                  [0, '#0A9CC7'],
-                  [1, '#22D3F5'],
-                ]}
+                stops={
+                  dark
+                    ? [
+                        [0, '#FDE68A'],
+                        [1, '#F5C94A'],
+                      ]
+                    : [
+                        [0, '#0A9CC7'],
+                        [1, '#22D3F5'],
+                      ]
+                }
               />
             </View>
           </View>
@@ -72,16 +82,16 @@ export function GoalSlider({
             accessibilityRole="button"
             accessibilityLabel="Back to suggested"
           >
-            <AppText style={styles.mkText}>SUGGESTED</AppText>
-            <View style={styles.mkLine} />
+            <AppText style={[styles.mkText, dark && styles.white]}>SUGGESTED</AppText>
+            <View style={[styles.mkLine, dark && styles.mkLineDark]} />
           </Pressable>
-          <View style={[styles.thumb, { left: p * w - 15 }]} pointerEvents="none" />
+          <View style={[styles.thumb, dark && styles.thumbDark, { left: p * w - 15 }]} pointerEvents="none" />
         </View>
       </GestureDetector>
       <View style={styles.labels}>
-        <AppText style={styles.lbl}>{`${(min / 1000).toFixed(1)} L`}</AppText>
-        <AppText style={styles.lbl}>Drag to change</AppText>
-        <AppText style={styles.lbl}>{`${+(max / 1000).toFixed(1)} L`}</AppText>
+        <AppText style={[styles.lbl, dark && styles.lblDark]}>{`${(min / 1000).toFixed(1)} L`}</AppText>
+        <AppText style={[styles.lbl, dark && styles.lblDark]}>Drag to change</AppText>
+        <AppText style={[styles.lbl, dark && styles.lblDark]}>{`${+(max / 1000).toFixed(1)} L`}</AppText>
       </View>
     </View>
   );
@@ -108,4 +118,9 @@ const styles = StyleSheet.create((theme) => ({
   mkLine: { width: 2, height: 24, marginTop: 1, borderRadius: 2, backgroundColor: '#12A150' },
   labels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, marginHorizontal: 4 },
   lbl: { color: theme.colors.ink3, fontSize: 11, ...theme.font(700) },
+  trackDark: { backgroundColor: 'rgba(255,255,255,0.2)' },
+  thumbDark: { borderColor: '#1E3FA8', borderWidth: 8, boxShadow: '0px 4px 12px rgba(5,15,50,0.55)' },
+  mkLineDark: { backgroundColor: '#FFFFFF' },
+  white: { color: '#FFFFFF' },
+  lblDark: { color: 'rgba(255,255,255,0.85)' },
 }));
