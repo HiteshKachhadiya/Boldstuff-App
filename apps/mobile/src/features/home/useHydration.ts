@@ -1,42 +1,108 @@
-import { useCallback, useState, useSyncExternalStore } from 'react';
+// Today's progress and logging, from the sips saved on this phone (they upload in the background).
+// Rules come from @hc/shared and their numbers from admin settings (data/config.ts).
+import { repeatWaitMs, safetyCheck, type SafetyCheck, type SipSource } from '@hc/shared';
 import * as Haptics from 'expo-haptics';
-import { addSip as storeSip, getRevision, subscribe, totalForDay } from '../../data/sipStore';
-import { BOTTLE, GOAL_ML, SIP_ML } from './model';
+import { useCallback, useSyncExternalStore } from 'react';
+import { bottleLevel, refill, stillHasWater, tapSip, untapSip, useBottle, type BottleLevel } from '../../data/bottle';
+import { getConfig } from '../../data/config';
+import { useGoal } from '../../data/profile';
+import {
+  addSip as storeSip,
+  getRevision,
+  recentSipTimes,
+  removeSip,
+  sipsForDay,
+  sipsSince,
+  subscribe,
+  totalForDay,
+  type StoredSip,
+} from '../../data/sipStore';
+
+export type LogResult = { ok: true; sip: StoredSip; safety: SafetyCheck } | { ok: false; waitMs: number };
 
 export type Hydration = {
   loggedMl: number;
-  bottleLeftMl: number;
+  goalMl: number;
+  suggestedMl: number;
+  sipMl: number;
   pct: number;
   sipsToGo: number;
-  addSip: (ml: number, source?: 'tap' | 'manual') => void;
-  refill: () => void;
+  today: StoredSip[];
+  /** the rolling safety check right now (shown on Home while it lasts) */
+  safety: SafetyCheck;
+  bottleLeftMl: number;
+  bottle: BottleLevel;
+  addSip: (ml: number, source?: SipSource) => LogResult;
+  undoAdd: (sip: StoredSip) => void;
+  remove: (sip: StoredSip) => void;
+  undoRemove: (sip: StoredSip) => void;
+  refill: (fill: 'full' | 'half') => void;
+  stillHasWater: () => void;
 };
 
-/** Today's progress, from the sips saved on this phone (they upload in the background). */
+const startOfToday = () => {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+};
+
+/** Sips the safety check needs: today, and the last 3 hours (which may start yesterday). */
+function safetyNow(goalMl: number): SafetyCheck {
+  const now = new Date();
+  const from = new Date(Math.min(startOfToday().getTime(), now.getTime() - 3 * 3_600_000));
+  return safetyCheck(sipsSince(from.toISOString()), now, getConfig().settings, goalMl);
+}
+
 export function useHydration(): Hydration {
   useSyncExternalStore(subscribe, getRevision); // re-render when a sip is added or removed
+  const { goalMl, suggestedMl, sipMl } = useGoal();
+  const bottle = useBottle();
   const loggedMl = totalForDay();
+  const today = sipsForDay();
 
-  // Bottle level is kept in memory until the bottle model arrives (milestone 4).
-  const [bottleLeftMl, setLeft] = useState(() =>
-    Math.max(0, BOTTLE.capacityMl - Math.min(BOTTLE.capacityMl, loggedMl)),
+  const addSip = useCallback(
+    (ml: number, source: SipSource = 'manual'): LogResult => {
+      const wait = repeatWaitMs(recentSipTimes(2), new Date(), getConfig().settings);
+      if (wait > 0) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+        return { ok: false, waitMs: wait };
+      }
+      const sip = storeSip(ml, source);
+      if (source === 'tap') tapSip(sip.ml); // water added by hand may be from a glass: bottle unchanged
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+      return { ok: true, sip, safety: safetyNow(goalMl) };
+    },
+    [goalMl],
   );
 
-  const addSip = useCallback((ml: number, source: 'tap' | 'manual' = 'manual') => {
-    storeSip(ml, source);
-    setLeft((v) => Math.max(0, v - ml));
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+  const undoAdd = useCallback((sip: StoredSip) => {
+    removeSip(sip.id);
+    if (sip.source === 'tap') untapSip(sip.ml);
   }, []);
 
-  const refill = useCallback(() => setLeft(BOTTLE.capacityMl), []);
+  const remove = useCallback((sip: StoredSip) => removeSip(sip.id), []);
+  // put it back as a new sip at the same time (the old one may already be a deletion on its way up)
+  const undoRemove = useCallback((sip: StoredSip) => {
+    storeSip(sip.ml, sip.source, sip.bottleId, new Date(sip.at));
+  }, []);
 
-  const left = Math.max(0, GOAL_ML - loggedMl);
+  const left = Math.max(0, goalMl - loggedMl);
   return {
     loggedMl,
-    bottleLeftMl,
-    pct: Math.min(100, Math.round((loggedMl / GOAL_ML) * 100)),
-    sipsToGo: Math.ceil(left / SIP_ML),
+    goalMl,
+    suggestedMl,
+    sipMl,
+    pct: Math.min(100, Math.round((loggedMl / goalMl) * 100)),
+    sipsToGo: Math.ceil(left / sipMl),
+    today,
+    safety: safetyNow(goalMl),
+    bottleLeftMl: bottle.leftMl,
+    bottle: bottleLevel(bottle.leftMl, sipMl),
     addSip,
+    undoAdd,
+    remove,
+    undoRemove,
     refill,
+    stillHasWater: () => stillHasWater(sipMl),
   };
 }

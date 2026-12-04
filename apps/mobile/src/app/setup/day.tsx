@@ -1,5 +1,3 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { DayScreen } from '../../features/setup/DayScreen';
 
-export default function DayScreen() {
-  return <ScreenStub id="day" />;
-}
+export default DayScreen;

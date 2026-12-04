@@ -6,11 +6,36 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { BottleStage } from './BottleStage';
 import { Gradient } from '../../components/Gradient';
 import { Icon } from '../../components/Icon';
-import { BOTTLE, fmtL, fmtMl, GOAL_ML, greeting, SIP_ML, USER } from './model';
+import { SAFETY_TEXT } from '@hc/shared';
+import { Note } from '../../components/Card';
+import { BOTTLE, fmtL, fmtMl, greeting, USER } from './model';
+import type { StoredSip } from '../../data/sipStore';
 import type { Hydration } from './useHydration';
 import { font } from '../../theme/fonts';
 
-export function Home({ h, onLog, onTap }: { h: Hydration; onLog: () => void; onTap: () => void }) {
+export function Home({
+  h,
+  name,
+  onLog,
+  onTap,
+  onGoal,
+  onRefill,
+  onRemove,
+  waitSec,
+  tapLocked = false,
+}: {
+  h: Hydration;
+  name: string;
+  onLog: () => void;
+  onTap: () => void;
+  onGoal: () => void;
+  onRefill: () => void;
+  onRemove: (sip: StoredSip) => void;
+  /** seconds until the next sip can be logged (45-second rule), or 0 */
+  waitSec: number;
+  /** tap-to-log is Premium (set in admin): show a small lock and open Premium on press */
+  tapLocked?: boolean;
+}) {
   const insets = useSafeAreaInsets();
   const { theme } = useUnistyles();
 
@@ -21,14 +46,14 @@ export function Home({ h, onLog, onTap }: { h: Hydration; onLog: () => void; onT
 
         <View style={styles.header}>
           <Pressable style={styles.avatar} accessibilityLabel="Open menu" onPress={() => router.push('/me')}>
-            <Text style={styles.avatarText}>{USER.firstName[0]}</Text>
+            <Text style={styles.avatarText}>{(name || '?')[0]!.toUpperCase()}</Text>
             <View style={styles.avatarMenu}>
               <Icon name="menu" size={9} color={theme.colors.ink} stroke={3} />
             </View>
           </Pressable>
           <View style={styles.greet}>
             <Text style={styles.greetSmall}>{greeting()}</Text>
-            <Text style={styles.greetName}>{USER.firstName}</Text>
+            <Text style={styles.greetName}>{name || 'there'}</Text>
           </View>
           <Pressable
             style={styles.points}
@@ -44,10 +69,16 @@ export function Home({ h, onLog, onTap }: { h: Hydration; onLog: () => void; onT
         </View>
 
         <View style={styles.big}>
-          <Text style={styles.bigNum}>
-            {fmtMl(h.loggedMl)}
-            <Text style={styles.bigGoal}> / {fmtMl(GOAL_ML)} ml</Text>
-          </Text>
+          <Pressable
+            onPress={onGoal}
+            accessibilityRole="button"
+            accessibilityLabel={`${fmtMl(h.loggedMl)} of ${fmtMl(h.goalMl)} ml. Change daily goal`}
+          >
+            <Text style={styles.bigNum}>
+              {fmtMl(h.loggedMl)}
+              <Text style={styles.bigGoal}> / {fmtMl(h.goalMl)} ml</Text>
+            </Text>
+          </Pressable>
           <View style={styles.bar}>
             <View style={[styles.barFill, { width: `${h.pct}%` }]}>
               <Gradient stops={theme.gradients.bar} angle="diagonal" />
@@ -86,31 +117,101 @@ export function Home({ h, onLog, onTap }: { h: Hydration; onLog: () => void; onT
             <Icon name="drop" size={20} color="#fff" />
           </View>
           <Text style={styles.logText}>Log water</Text>
-          <Text style={styles.logSmall}>{SIP_ML} ml</Text>
+          <Text style={styles.logSmall}>{h.sipMl} ml</Text>
         </Pressable>
         <Pressable
           style={({ pressed }) => [styles.tapBtn, pressed && styles.pressed]}
           onPress={onTap}
-          accessibilityLabel="Tap your bottle"
+          accessibilityLabel={tapLocked ? 'Tap your bottle (Premium)' : 'Tap your bottle'}
         >
           <Icon name="nfc" size={22} color={theme.colors.accentDeep} />
+          {tapLocked ? (
+            <View style={styles.tapLock}>
+              <Icon name="lock" size={10} color={theme.colors.premInk} stroke={2.6} />
+            </View>
+          ) : null}
         </Pressable>
       </View>
 
-      {/* Mockup shows Refill only when the bottle is nearly empty; for the bake-off it shows whenever the bottle is not full */}
-      {h.bottleLeftMl < BOTTLE.capacityMl ? (
+      {waitSec > 0 ? (
+        <View style={styles.waitRow} accessibilityLiveRegion="polite">
+          <Text style={styles.waitText}>
+            Two sips logged back to back. Next sip in <Text style={styles.waitStrong}>{waitSec} s</Text>
+          </Text>
+        </View>
+      ) : null}
+
+      <View style={styles.cards}>
+        {h.safety.level !== 'ok' ? (
+          <Note tone={h.safety.level === 'gentle' ? 'neutral' : 'warn'} icon="info">
+            {`${SAFETY_TEXT[h.safety.level].title}. ${SAFETY_TEXT[h.safety.level].body}`}
+          </Note>
+        ) : null}
+        {h.bottle === 'empty' ? (
+          <View style={styles.bottleCard}>
+            <Text style={styles.cardTitle}>Is your bottle empty?</Text>
+            <Text style={styles.cardBody}>Sips keep counting either way.</Text>
+            <View style={styles.cardButtons}>
+              <Pressable style={[styles.cardBtn, styles.cardBtnOn]} onPress={onRefill} accessibilityRole="button">
+                <Text style={[styles.cardBtnText, styles.cardBtnTextOn]}>I refilled it</Text>
+              </Pressable>
+              <Pressable style={styles.cardBtn} onPress={h.stillHasWater} accessibilityRole="button">
+                <Text style={styles.cardBtnText}>Still has water</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : h.bottle === 'low' ? (
+          <Note icon="drop">About one sip left. Refill when you are near water, then tap Refill so we keep count.</Note>
+        ) : null}
+      </View>
+
+      {h.bottleLeftMl < BOTTLE.capacityMl && h.bottle !== 'empty' ? (
         <Pressable
           style={({ pressed }) => [styles.refill, pressed && styles.pressed]}
-          onPress={h.refill}
+          onPress={onRefill}
           accessibilityRole="button"
         >
           <Icon name="undo" size={15} color="#0A8FBF" stroke={2.4} />
           <Text style={styles.refillText}>Refill</Text>
         </Pressable>
       ) : null}
+
+      <View style={styles.today}>
+        <Text style={styles.todayLabel}>TODAY</Text>
+        {h.today.length === 0 ? (
+          <Text style={styles.empty}>No sips yet today. Log your first one above.</Text>
+        ) : (
+          <View style={styles.list}>
+            {h.today.map((s, i) => (
+              <View key={s.id} style={[styles.item, i > 0 && styles.itemLine]}>
+                <View style={styles.itemIcon}>
+                  <Icon name={s.source === 'tap' ? 'nfc' : 'drop'} size={16} color={theme.colors.accentDeep} />
+                </View>
+                <View style={styles.itemText}>
+                  <Text style={styles.itemMl}>{s.ml} ml</Text>
+                  <Text style={styles.itemSub}>
+                    {timeOf(s.at)} · {s.source === 'tap' ? 'Bottle tap' : 'Added by hand'}
+                  </Text>
+                </View>
+                <Pressable
+                  onPress={() => onRemove(s)}
+                  hitSlop={10}
+                  style={styles.itemRemove}
+                  accessibilityLabel={`Remove ${s.ml} ml at ${timeOf(s.at)}`}
+                >
+                  <Icon name="close" size={16} color={theme.colors.ink3} />
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
     </ScrollView>
   );
 }
+
+const timeOf = (iso: string) =>
+  new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
 
 const styles = StyleSheet.create((theme) => ({
   screen: { flex: 1, backgroundColor: theme.colors.bg },
@@ -231,6 +332,19 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: 'center',
     backgroundColor: theme.colors.accentSoft,
   },
+  tapLock: {
+    position: 'absolute',
+    top: -2,
+    right: -2,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFE08A',
+    borderWidth: 2,
+    borderColor: theme.colors.surface,
+  },
   refill: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -247,5 +361,54 @@ const styles = StyleSheet.create((theme) => ({
     boxShadow: '0 8px 18px -14px rgba(10,143,191,0.9)',
   },
   refillText: { fontSize: 14, ...font(800), color: '#0A8FBF' },
+  waitRow: { alignItems: 'center', marginTop: 12, paddingHorizontal: 22 },
+  waitText: { ...theme.type.small, color: theme.colors.ink2, textAlign: 'center' },
+  waitStrong: { ...font(800), color: theme.colors.deep },
+  cards: { paddingHorizontal: 22, marginTop: 14, gap: 10 },
+  bottleCard: {
+    padding: 16,
+    borderRadius: theme.radius.lg,
+    backgroundColor: theme.colors.surface,
+    borderWidth: 1,
+    borderColor: theme.colors.line,
+  },
+  cardTitle: { ...theme.type.h3, color: theme.colors.ink },
+  cardBody: { ...theme.type.small, color: theme.colors.ink2, marginTop: 2 },
+  cardButtons: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  cardBtn: {
+    flex: 1,
+    height: 42,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.surface2,
+  },
+  cardBtnOn: { backgroundColor: theme.colors.accentDeep },
+  cardBtnText: { fontSize: 14, ...font(800), color: theme.colors.ink },
+  cardBtnTextOn: { color: '#fff' },
+  today: { paddingHorizontal: 22, marginTop: 22 },
+  todayLabel: { ...theme.type.label, color: theme.colors.ink3, marginBottom: 8, marginLeft: 4 },
+  empty: { ...theme.type.small, color: theme.colors.ink3, marginLeft: 4 },
+  list: {
+    borderRadius: theme.radius.group,
+    backgroundColor: theme.colors.surface,
+    borderWidth: 1,
+    borderColor: theme.colors.line,
+    overflow: 'hidden',
+  },
+  item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14 },
+  itemLine: { borderTopWidth: 1, borderTopColor: theme.colors.line },
+  itemIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.accentSoft,
+  },
+  itemText: { flex: 1 },
+  itemMl: { fontSize: 15, ...font(800), color: theme.colors.ink },
+  itemSub: { ...theme.type.small, color: theme.colors.ink3 },
+  itemRemove: { padding: 6 },
   pressed: { opacity: 0.85, transform: [{ scale: 0.97 }] },
 }));

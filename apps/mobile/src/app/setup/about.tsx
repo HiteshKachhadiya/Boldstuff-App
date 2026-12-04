@@ -1,5 +1,3 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { AboutScreen } from '../../features/setup/AboutScreen';
 
-export default function AboutScreen() {
-  return <ScreenStub id="about" />;
-}
+export default AboutScreen;

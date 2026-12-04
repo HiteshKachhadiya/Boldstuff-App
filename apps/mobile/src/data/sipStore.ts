@@ -98,6 +98,24 @@ export function sipsForDay(day: string = localDay()): StoredSip[] {
     .map(toSip);
 }
 
+/** Times of the latest sips, newest first (for the repeat-tap wait). */
+export function recentSipTimes(limit = 2): Date[] {
+  return db()
+    .getAllSync<{ at: string }>(
+      "SELECT at FROM sips WHERE deleted = 0 AND status != 'rejected' ORDER BY at DESC LIMIT ?",
+      [limit],
+    )
+    .map((r) => new Date(r.at));
+}
+
+/** Sips at or after a time (for the rolling safety limits). */
+export function sipsSince(iso: string): { ml: number; at: string }[] {
+  return db().getAllSync<{ ml: number; at: string }>(
+    "SELECT ml, at FROM sips WHERE at >= ? AND deleted = 0 AND status != 'rejected'",
+    [iso],
+  );
+}
+
 export function pendingCount(): number {
   return db().getFirstSync<{ n: number }>("SELECT COUNT(*) AS n FROM sips WHERE status = 'pending'")?.n ?? 0;
 }
