@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { ReminderSettingsScreen } from '../../features/reminders/SettingsScreen';
 
-export default function RsettingsScreen() {
-  return <ScreenStub id="rsettings" />;
+export default function Route() {
+  return <ReminderSettingsScreen />;
 }

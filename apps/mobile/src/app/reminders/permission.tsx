@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { PermissionScreen } from '../../features/reminders/PermissionScreen';
 
-export default function RpermScreen() {
-  return <ScreenStub id="rperm" />;
+export default function Route() {
+  return <PermissionScreen />;
 }

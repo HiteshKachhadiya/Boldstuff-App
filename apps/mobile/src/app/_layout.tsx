@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { startConfig } from '../data/config';
+import { startReminders } from '../data/reminders';
 import { startSync } from '../data/sync';
 import { FONT_FILES } from '../theme/fonts';
 
@@ -13,6 +14,7 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_FILES);
   useEffect(() => startSync(), []); // upload any sips saved while offline
   useEffect(() => startConfig(), []); // latest admin settings and Free/Premium switches
+  useEffect(() => startReminders(), []); // schedule the next two days of reminders
   if (!fontsLoaded && !fontError) return null;
 
   return (

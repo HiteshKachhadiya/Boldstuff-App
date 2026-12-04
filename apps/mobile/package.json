@@ -12,6 +12,7 @@
   "dependencies": {
     "@expo-google-fonts/manrope": "0.4.3",
     "@hc/shared": "workspace:*",
+    "@notifee/react-native": "9.1.8",
     "@react-native/normalize-colors": "0.88.1",
     "@supabase/supabase-js": "2.120.0",
     "expo": "~58.1.0",

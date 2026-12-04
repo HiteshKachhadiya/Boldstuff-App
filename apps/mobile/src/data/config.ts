@@ -175,7 +175,7 @@ export function setEntitlement(e: Entitlement) {
 
 // ---- reading it
 
-const subscribe = (fn: () => void) => {
+export const subscribeConfig = (fn: () => void) => {
   listeners.add(fn);
   return () => {
     listeners.delete(fn);
@@ -184,7 +184,7 @@ const subscribe = (fn: () => void) => {
 const snapshot = () => state;
 
 export const getConfig = () => state;
-export const useConfig = () => useSyncExternalStore(subscribe, snapshot);
+export const useConfig = () => useSyncExternalStore(subscribeConfig, snapshot);
 
 export function useSetting<K extends SettingKey>(key: K): SettingValues[K] {
   return useConfig().settings[key];

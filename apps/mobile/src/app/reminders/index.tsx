@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { InboxScreen } from '../../features/reminders/InboxScreen';
 
-export default function RinboxScreen() {
-  return <ScreenStub id="rinbox" />;
+export default function Route() {
+  return <InboxScreen />;
 }
