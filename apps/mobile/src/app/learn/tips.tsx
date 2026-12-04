@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { TipsScreen } from '../../features/learn/TipsScreen';
 
-export default function LtipsScreen() {
-  return <ScreenStub id="ltips" />;
+export default function Route() {
+  return <TipsScreen />;
 }

@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { LearnScreen } from '../../features/learn/LearnScreen';
 
-export default function LearnScreen() {
-  return <ScreenStub id="learn" />;
+export default function Route() {
+  return <LearnScreen />;
 }

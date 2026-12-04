@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../../navigation/ScreenStub';
+import { MythFactScreen } from '../../../features/learn/MythFactScreen';
 
-export default function LstoryScreen() {
-  return <ScreenStub id="lstory" />;
+export default function Route() {
+  return <MythFactScreen />;
 }

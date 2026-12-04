@@ -223,7 +223,7 @@ export const SCREENS = {
   lcard: {
     title: 'Learn card',
     path: '/learn/[id]',
-    params: { id: 'how-much-water' },
+    params: { id: 's1' },
     area: 'Learn',
     mockup: 'lcard',
     milestone: 10,
@@ -233,9 +233,9 @@ export const SCREENS = {
   ltips: { title: 'Tips: habit kit', path: '/learn/tips', area: 'Learn', mockup: 'ltips', milestone: 10 },
   layu: { title: 'Ayurveda: then & now', path: '/learn/ayurveda', area: 'Learn', mockup: 'layu', milestone: 10 },
   lstory: {
-    title: 'Learn story',
+    title: 'Myth or Fact',
     path: '/learn/story/[id]',
-    params: { id: 'morning-water' },
+    params: { id: 'mf' },
     area: 'Learn',
     mockup: 'lstory',
     milestone: 10,

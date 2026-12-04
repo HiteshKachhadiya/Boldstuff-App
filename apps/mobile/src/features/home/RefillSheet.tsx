@@ -1,5 +1,5 @@
 // Refill (R-32): one question, how much was left before refilling (pre-picked from our estimate),
-// then Full or Half. The answer will feed the refill check (R-33) in a later step.
+// then Full or Half. The answer feeds the refill check (R-33).
 import { useState } from 'react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';

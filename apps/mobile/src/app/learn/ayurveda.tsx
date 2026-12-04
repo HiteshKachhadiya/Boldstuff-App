@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { AyurvedaScreen } from '../../features/learn/AyurvedaScreen';
 
-export default function LayuScreen() {
-  return <ScreenStub id="layu" />;
+export default function Route() {
+  return <AyurvedaScreen />;
 }

@@ -1,17 +1,35 @@
-import { goalAdjFor, type SipSource } from '@hc/shared';
+import { correctionSips, goalAdjFor, localDay, type RefillCheck, type SipSource } from '@hc/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { Toast, useGate, type ToastMessage } from '../../components';
 import { useConfig } from '../../data/config';
 import { recordDayGoal } from '../../data/history';
 import { setProfile, useProfile } from '../../data/profile';
-import type { StoredSip } from '../../data/sipStore';
+import { addSip as storeSip, removeSip, sipsForDay, type StoredSip } from '../../data/sipStore';
 import { GoalSheet } from './GoalSheet';
 import { Home } from './Home';
+import { RefillCheckSheet } from './RefillCheckSheet';
 import { RefillSheet } from './RefillSheet';
 import { SipSheet } from './SipSheet';
 import { useHydration } from './useHydration';
 
 let toastId = 0;
+
+/**
+ * Correct today's total after a refill check: add the missed water as sips of 50 to 250 ml, or take
+ * off today's latest bottle taps until the gap is covered (never more than the gap).
+ */
+function applyCorrection(gapMl: number) {
+  if (gapMl > 0) {
+    for (const ml of correctionSips(gapMl)) storeSip(ml, 'manual');
+    return;
+  }
+  let left = -gapMl;
+  for (const s of sipsForDay(localDay())) {
+    if (s.source !== 'tap' || s.ml > left) continue;
+    removeSip(s.id);
+    left -= s.ml;
+  }
+}
 
 export function HomeScreen() {
   const h = useHydration();
@@ -19,6 +37,7 @@ export function HomeScreen() {
   const { settings } = useConfig();
   const [sheet, setSheet] = useState<'sip' | 'refill' | 'goal' | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [check, setCheck] = useState<RefillCheck | null>(null);
   const [waitUntil, setWaitUntil] = useState(0);
   const [now, setNow] = useState(() => Date.now());
   const close = useCallback(() => setSheet(null), []);
@@ -92,10 +111,23 @@ export function HomeScreen() {
         open={sheet === 'refill'}
         leftMl={h.bottleLeftMl}
         onClose={close}
-        onRefill={(fill) => {
-          h.refill(fill);
+        onRefill={(fill, before) => {
+          const c = h.refill(fill, before);
           close();
-          setToast({ id: ++toastId, title: fill === 'full' ? 'Bottle refilled' : 'Bottle half full', icon: 'drop' });
+          if (c) setCheck(c);
+          else
+            setToast({ id: ++toastId, title: fill === 'full' ? 'Bottle refilled' : 'Bottle half full', icon: 'drop' });
+        }}
+      />
+      <RefillCheckSheet
+        check={check}
+        sipMl={h.sipMl}
+        onClose={() => setCheck(null)}
+        onApply={(fixTotal, fixSip) => {
+          if (check && fixTotal) applyCorrection(check.gapMl);
+          if (check && fixSip) setProfile({ sipMl: check.realSipMl });
+          setCheck(null);
+          setToast({ id: ++toastId, title: 'Updated', body: 'Thanks, your numbers are closer now', icon: 'check' });
         }}
       />
       <GoalSheet

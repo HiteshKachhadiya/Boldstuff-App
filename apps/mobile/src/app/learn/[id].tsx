@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { CardScreen } from '../../features/learn/CardScreen';
 
-export default function LcardScreen() {
-  return <ScreenStub id="lcard" />;
+export default function Route() {
+  return <CardScreen />;
 }

@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { ScienceScreen } from '../../features/learn/ScienceScreen';
 
-export default function LsciScreen() {
-  return <ScreenStub id="lsci" />;
+export default function Route() {
+  return <ScienceScreen />;
 }

@@ -1,9 +1,18 @@
 // Today's progress and logging, from the sips saved on this phone (they upload in the background).
 // Rules come from @hc/shared and their numbers from admin settings (data/config.ts).
-import { repeatWaitMs, safetyCheck, type SafetyCheck, type SipSource } from '@hc/shared';
+import { repeatWaitMs, safetyCheck, type SafetyCheck, type SipSource, type RefillCheck } from '@hc/shared';
 import * as Haptics from 'expo-haptics';
 import { useCallback, useSyncExternalStore } from 'react';
-import { bottleLevel, refill, stillHasWater, tapSip, untapSip, useBottle, type BottleLevel } from '../../data/bottle';
+import {
+  bottleLevel,
+  refill,
+  stillHasWater,
+  tapSip,
+  untapSip,
+  useBottle,
+  type BottleLevel,
+  type LeftBefore,
+} from '../../data/bottle';
 import { getConfig } from '../../data/config';
 import { useGoal } from '../../data/profile';
 import {
@@ -36,7 +45,8 @@ export type Hydration = {
   undoAdd: (sip: StoredSip) => void;
   remove: (sip: StoredSip) => void;
   undoRemove: (sip: StoredSip) => void;
-  refill: (fill: 'full' | 'half') => void;
+  /** refill and run the refill check (R-33): returns a correction to offer, or null */
+  refill: (fill: 'full' | 'half', before: LeftBefore) => RefillCheck | null;
   stillHasWater: () => void;
 };
 
@@ -102,7 +112,7 @@ export function useHydration(): Hydration {
     undoAdd,
     remove,
     undoRemove,
-    refill,
+    refill: (fill, before) => refill(fill, before, sipMl),
     stillHasWater: () => stillHasWater(sipMl),
   };
 }

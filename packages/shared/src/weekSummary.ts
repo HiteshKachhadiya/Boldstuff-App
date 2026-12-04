@@ -2,7 +2,8 @@
 // what went well, one tip from the Learn cards and one small goal for next week. Never asks for
 // more than the goal, and with a health condition it never pushes to drink more.
 import { addDays, CLOSE_PCT, weekDays } from './history';
-import { LEARN_CARDS, type LearnCard } from './learnCards';
+import type { LearnCard } from './learn';
+import { LEARN_CARDS } from './learnCards';
 
 /** met = goal reached, part = 75%+, miss = some water, none = nothing logged (or before the first day) */
 export type WeekDayState = 'met' | 'part' | 'miss' | 'none';
