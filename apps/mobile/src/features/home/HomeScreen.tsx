@@ -2,6 +2,7 @@ import { goalAdjFor, type SipSource } from '@hc/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { Toast, useGate, type ToastMessage } from '../../components';
 import { useConfig } from '../../data/config';
+import { recordDayGoal } from '../../data/history';
 import { setProfile, useProfile } from '../../data/profile';
 import type { StoredSip } from '../../data/sipStore';
 import { GoalSheet } from './GoalSheet';
@@ -23,6 +24,9 @@ export function HomeScreen() {
   const close = useCallback(() => setSheet(null), []);
   const hideToast = useCallback(() => setToast(null), []);
   const tap = useGate('tapToLog'); // Premium by default; the switch is in admin
+
+  // History judges each day against the goal it had: remember today's
+  useEffect(() => recordDayGoal(h.goalMl), [h.goalMl]);
 
   // live counter for the 45-second rule
   useEffect(() => {

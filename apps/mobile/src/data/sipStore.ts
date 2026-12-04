@@ -167,3 +167,42 @@ export function markFailed(ids: string[], error: string) {
       d.runSync('UPDATE sips SET attempts = attempts + 1, last_error = ? WHERE id = ?', [error, id]);
   });
 }
+
+// ---- dev only: sample history for testing History without waiting weeks.
+// Kept on this phone only: marked as already on the server, so they never upload, and tagged
+// with a bottle id so they can be cleared again.
+export const DEMO_BOTTLE = 'demo-history';
+
+export function devAddDemoHistory(days = 21, now: Date = new Date()) {
+  const d = db();
+  d.withTransactionSync(() => {
+    for (let back = 1; back <= days; back++) {
+      // a mix of met, close and missed days, with quieter afternoons on some weekdays
+      const pattern = [1, 1, 0.8, 1.05, 0.6, 1, 0.9][back % 7]!;
+      const target = Math.round((2650 * pattern) / 10) * 10;
+      let left = target;
+      for (let minute = 7 * 60 + 30; left > 0 && minute < 22 * 60; minute += 55 + ((back * 13) % 30)) {
+        if (back % 3 === 0 && minute >= 840 && minute < 1020) continue; // quiet afternoon
+        const ml = Math.min(left, 190 + ((minute + back) % 4) * 20);
+        left -= ml;
+        const at = new Date(now);
+        at.setDate(at.getDate() - back);
+        at.setHours(Math.floor(minute / 60), minute % 60, 0, 0);
+        d.runSync(
+          "INSERT INTO sips (id, ml, source, bottle_id, at, day, status, on_server) VALUES (?, ?, ?, ?, ?, ?, 'synced', 1)",
+          [randomUUID(), Math.max(50, ml), back % 2 ? 'tap' : 'manual', DEMO_BOTTLE, at.toISOString(), localDay(at)],
+        );
+      }
+    }
+  });
+  changed();
+}
+
+export function devClearDemoHistory() {
+  db().runSync('DELETE FROM sips WHERE bottle_id = ?', [DEMO_BOTTLE]);
+  changed();
+}
+
+export function devDemoCount(): number {
+  return db().getFirstSync<{ n: number }>('SELECT COUNT(*) AS n FROM sips WHERE bottle_id = ?', [DEMO_BOTTLE])?.n ?? 0;
+}

@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { HistoryScreen } from '../../features/history/HistoryScreen';
 
-export default function HistScreen() {
-  return <ScreenStub id="hist" />;
+export default function HistoryTab() {
+  return <HistoryScreen />;
 }

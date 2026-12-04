@@ -1,5 +1,5 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { WeekSummaryScreen } from '../../features/history/WeekSummaryScreen';
 
-export default function WsumScreen() {
-  return <ScreenStub id="wsum" />;
+export default function WeekSummaryRoute() {
+  return <WeekSummaryScreen />;
 }

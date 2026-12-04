@@ -22,6 +22,7 @@ import {
 } from '../components';
 import { ConfigPanel } from '../features/dev/ConfigPanel';
 import { SyncPanel } from '../features/dev/SyncPanel';
+import { HistoryDemoPanel } from '../features/dev/HistoryDemoPanel';
 import { hrefFor } from '../navigation/ScreenStub';
 import { SCREENS, type ScreenId } from '../navigation/screens';
 
@@ -42,6 +43,9 @@ export default function DevGallery() {
 
       <SectionLabel>Offline sync check</SectionLabel>
       <SyncPanel />
+
+      <SectionLabel>History test data</SectionLabel>
+      <HistoryDemoPanel />
 
       <SectionLabel>{`All screens (${Object.keys(SCREENS).length})`}</SectionLabel>
       <ListGroup>
