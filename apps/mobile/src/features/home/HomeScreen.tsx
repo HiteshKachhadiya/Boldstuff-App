@@ -12,7 +12,7 @@ export function HomeScreen() {
   return (
     <>
       {/* "Tap your bottle" stands in for an NFC tap until milestone 2: logs one sip of the bottle's sip size */}
-      <Home h={h} onLog={() => setSheet(true)} onTap={() => h.addSip(SIP_ML)} />
+      <Home h={h} onLog={() => setSheet(true)} onTap={() => h.addSip(SIP_ML, 'tap')} />
       <SipSheet open={sheet} onClose={close} onAdd={h.addSip} />
     </>
   );

@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import * as Haptics from 'expo-haptics';
+import { addSip as storeSip, getRevision, subscribe, totalForDay } from '../../data/sipStore';
 import { BOTTLE, GOAL_ML, SIP_ML } from './model';
 
 export type Hydration = {
@@ -7,17 +8,22 @@ export type Hydration = {
   bottleLeftMl: number;
   pct: number;
   sipsToGo: number;
-  addSip: (ml: number) => void;
+  addSip: (ml: number, source?: 'tap' | 'manual') => void;
   refill: () => void;
 };
 
-/** Today's progress. Starts mid-afternoon so the screen looks like the mockup. */
+/** Today's progress, from the sips saved on this phone (they upload in the background). */
 export function useHydration(): Hydration {
-  const [loggedMl, setLogged] = useState(1260);
-  const [bottleLeftMl, setLeft] = useState(1680);
+  useSyncExternalStore(subscribe, getRevision); // re-render when a sip is added or removed
+  const loggedMl = totalForDay();
 
-  const addSip = useCallback((ml: number) => {
-    setLogged((v) => v + ml);
+  // Bottle level is kept in memory until the bottle model arrives (milestone 4).
+  const [bottleLeftMl, setLeft] = useState(() =>
+    Math.max(0, BOTTLE.capacityMl - Math.min(BOTTLE.capacityMl, loggedMl)),
+  );
+
+  const addSip = useCallback((ml: number, source: 'tap' | 'manual' = 'manual') => {
+    storeSip(ml, source);
     setLeft((v) => Math.max(0, v - ml));
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   }, []);
