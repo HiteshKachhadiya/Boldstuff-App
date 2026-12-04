@@ -4,16 +4,20 @@ import { learnOfType } from '@hc/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
 import { AppText, Gradient, Icon } from '../../components';
 import { markRead, setHelp, useLearn } from '../../data/learn';
 import { LAB_C, LAB_I, LAB_SHORT, mix, sentences, tint } from './art';
+import { LAB_ART, LabArt, useRingSpin } from './LabArt';
 import { Marked, RoundButton, shareCard } from './MythFactScreen';
 
 const CARDS = learnOfType('sci');
 
 export function ScienceScreen() {
+  const ring = useRingSpin();
+  const ringStyle = useAnimatedStyle(() => ({ transform: [{ rotate: `${ring.get() * 360}deg` }] }));
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { read, help } = useLearn();
@@ -92,7 +96,7 @@ export function ScienceScreen() {
         <View style={[styles.card, { borderColor: tint(col, 22), boxShadow: `0px 22px 40px -28px ${col}` }]}>
           <View style={styles.dishWrap}>
             <View style={[styles.ring2, { borderColor: tint(col, 35) }]} />
-            <View style={[styles.ring1, { borderColor: tint(col, 35) }]} />
+            <Animated.View style={[styles.ring1, { borderColor: tint(col, 35) }, ringStyle]} />
             <View style={[styles.dish, { backgroundColor: col, boxShadow: `0px 16px 28px -14px ${col}` }]}>
               <Gradient
                 angle="diagonal"
@@ -101,7 +105,7 @@ export function ScienceScreen() {
                   [1, col],
                 ]}
               />
-              <AppText style={styles.dishEmoji}>{LAB_I[i % LAB_I.length]}</AppText>
+              <LabArt key={c.id} art={LAB_ART[c.id] ?? 'fill'} />
             </View>
           </View>
           <View style={[styles.tag, { backgroundColor: t }]}>
@@ -249,7 +253,6 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  dishEmoji: { fontSize: 64, lineHeight: 78 },
   tag: { marginTop: 24, paddingVertical: 4, paddingHorizontal: 10, borderRadius: 99 },
   tagText: { fontSize: 11.5, letterSpacing: 0.7, ...theme.font(800) },
   num: { fontSize: 42, lineHeight: 46, letterSpacing: -1.2, marginTop: 8, textAlign: 'center', ...theme.font(800) },
