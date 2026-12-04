@@ -20,6 +20,7 @@ import {
   Switch,
   Tile,
 } from '../components';
+import { ConfigPanel } from '../features/dev/ConfigPanel';
 import { SyncPanel } from '../features/dev/SyncPanel';
 import { hrefFor } from '../navigation/ScreenStub';
 import { SCREENS, type ScreenId } from '../navigation/screens';
@@ -36,6 +37,9 @@ export default function DevGallery() {
 
   return (
     <Screen title="Components" subtitle="Base components from the final mockup.">
+      <SectionLabel>Admin settings check</SectionLabel>
+      <ConfigPanel />
+
       <SectionLabel>Offline sync check</SectionLabel>
       <SyncPanel />
 

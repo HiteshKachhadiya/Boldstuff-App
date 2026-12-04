@@ -16,6 +16,8 @@ export type SettingDef = {
 };
 
 export const SETTING_GROUPS = {
+  goal: 'Daily goal',
+  safety: 'Logging and safety limits',
   premium: 'Premium and free months',
   points: 'Points and coupons',
   support: 'Help and support',
@@ -23,6 +25,117 @@ export const SETTING_GROUPS = {
 export type SettingGroup = keyof typeof SETTING_GROUPS;
 
 export const SETTINGS = {
+  // Goal and safety numbers: research report §3-4 and business rules R-27/R-28/R-36.
+  // To be signed off by a nutritionist; changeable here without an app update.
+  'goal.minMl': {
+    group: 'goal',
+    label: 'Lowest daily goal',
+    type: 'int',
+    default: 1800,
+    min: 1000,
+    max: 3000,
+    unit: 'ml',
+  },
+  'goal.maxMl': {
+    group: 'goal',
+    label: 'Highest daily goal',
+    type: 'int',
+    default: 4000,
+    min: 2500,
+    max: 6000,
+    unit: 'ml',
+  },
+  'goal.activityModerateMl': {
+    group: 'goal',
+    label: 'Extra for "somewhat active"',
+    type: 'int',
+    default: 350,
+    min: 0,
+    max: 1500,
+    unit: 'ml',
+  },
+  'goal.activityHighMl': {
+    group: 'goal',
+    label: 'Extra for "very active"',
+    type: 'int',
+    default: 700,
+    min: 0,
+    max: 2000,
+    unit: 'ml',
+  },
+  'goal.pregnancyMl': {
+    group: 'goal',
+    label: 'Extra in pregnancy',
+    type: 'int',
+    default: 300,
+    min: 0,
+    max: 1000,
+    unit: 'ml',
+  },
+  'goal.breastfeedingMl': {
+    group: 'goal',
+    label: 'Extra while breastfeeding',
+    type: 'int',
+    default: 700,
+    min: 0,
+    max: 1500,
+    unit: 'ml',
+  },
+  'safety.repeatGapSeconds': {
+    group: 'safety',
+    label: 'Wait before a third quick sip',
+    help: 'Two sips back to back are fine; a third within this time of the second waits.',
+    type: 'int',
+    default: 45,
+    min: 0,
+    max: 600,
+    unit: 'seconds',
+  },
+  'safety.noPoints10MinMl': {
+    group: 'safety',
+    label: 'In 10 minutes, over this: saved, no points',
+    type: 'int',
+    default: 500,
+    min: 100,
+    max: 3000,
+    unit: 'ml',
+  },
+  'safety.gentle30MinMl': {
+    group: 'safety',
+    label: 'In 30 minutes, over this: gentle note',
+    type: 'int',
+    default: 750,
+    min: 100,
+    max: 3000,
+    unit: 'ml',
+  },
+  'safety.caution60MinMl': {
+    group: 'safety',
+    label: 'In 1 hour, over this: caution',
+    type: 'int',
+    default: 1000,
+    min: 200,
+    max: 4000,
+    unit: 'ml',
+  },
+  'safety.strong3HourMl': {
+    group: 'safety',
+    label: 'In 3 hours, over this: stronger caution',
+    type: 'int',
+    default: 2000,
+    min: 500,
+    max: 6000,
+    unit: 'ml',
+  },
+  'safety.pointsCapPct': {
+    group: 'safety',
+    label: 'No points above this share of the daily goal',
+    type: 'int',
+    default: 150,
+    min: 100,
+    max: 300,
+    unit: '%',
+  },
   'premium.freeMonthsPerBottle': {
     group: 'premium',
     label: 'Free Premium months for a new bottle',
@@ -146,4 +259,56 @@ export type FeatureTiers = Record<FeatureKey, boolean>; // true = Premium only
 
 export function defaultFeatureTiers(): FeatureTiers {
   return Object.fromEntries(Object.entries(FEATURES).map(([k, f]) => [k, f.premium])) as FeatureTiers;
+}
+
+// ---- Who has Premium, and the one shared "is this feature unlocked?" check
+
+export type Entitlement = {
+  /** end of paid or free Premium months (ISO time), or null if none */
+  premiumUntil: string | null;
+  lifetime: boolean;
+};
+
+export const NO_PREMIUM: Entitlement = { premiumUntil: null, lifetime: false };
+
+export function hasPremium(e: Entitlement, now: Date = new Date()): boolean {
+  return e.lifetime || (e.premiumUntil !== null && new Date(e.premiumUntil).getTime() > now.getTime());
+}
+
+/** Every screen and the server use this: a Free feature is always unlocked, a Premium one needs Premium. */
+export function isUnlocked(feature: FeatureKey, tiers: FeatureTiers, e: Entitlement, now: Date = new Date()): boolean {
+  return !tiers[feature] || hasPremium(e, now);
+}
+
+// ---- What the app downloads at start (settings + Free/Premium switches)
+
+export type AppConfig = {
+  settings: SettingValues;
+  features: FeatureTiers;
+  /** when admin last changed anything (ISO time) */
+  updatedAt: string;
+};
+
+/**
+ * Merge what the server sent over the defaults: unknown keys are dropped, missing or invalid values
+ * fall back to the default. So an older app never breaks on a newer server, and the reverse.
+ */
+export function mergeConfig(raw: {
+  settings?: Record<string, unknown>;
+  features?: Record<string, unknown>;
+  updatedAt?: unknown;
+}): AppConfig {
+  const settings = defaultSettings();
+  for (const k of SETTING_KEYS) {
+    const v = raw.settings?.[k];
+    if ((typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') && !settingProblem(k, v)) {
+      settings[k] = v;
+    }
+  }
+  const features = defaultFeatureTiers();
+  for (const k of Object.keys(features) as FeatureKey[]) {
+    const v = raw.features?.[k];
+    if (typeof v === 'boolean') features[k] = v;
+  }
+  return { settings, features, updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : '' };
 }

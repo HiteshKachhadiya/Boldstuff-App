@@ -3,8 +3,9 @@
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
-import { AppText, Button, Card, ListGroup, ListItem, Note, Pill, Screen, SectionLabel } from '../components';
-import { nextOf, screen, type ScreenId } from './screens';
+import type { ReactNode } from 'react';
+import { AppText, Button, Card, ListGroup, ListItem, Locked, Note, Pill, Screen, SectionLabel } from '../components';
+import { nextOf, screen, type ScreenId, type ScreenInfo } from './screens';
 
 export function hrefFor(id: ScreenId): Href {
   const s = screen(id);
@@ -24,37 +25,39 @@ export function ScreenStub({ id }: { id: ScreenId }) {
         <Pill label={`Milestone ${s.milestone}`} tone="neutral" />
       </View>
 
-      <Card style={styles.card}>
-        <AppText variant="small" color="ink2">
-          Placeholder. Design: mockup screen “{s.mockup}”, built in milestone {s.milestone}.
-        </AppText>
-        <AppText variant="small" color="ink3" style={styles.path}>
-          {s.path}
-          {shownParams.length ? `  ·  ${shownParams.map(([k, v]) => `${k}=${String(v)}`).join(', ')}` : ''}
-        </AppText>
-      </Card>
+      <Gate feature={s.feature}>
+        <Card style={styles.card}>
+          <AppText variant="small" color="ink2">
+            Placeholder. Design: mockup screen “{s.mockup}”, built in milestone {s.milestone}.
+          </AppText>
+          <AppText variant="small" color="ink3" style={styles.path}>
+            {s.path}
+            {shownParams.length ? `  ·  ${shownParams.map(([k, v]) => `${k}=${String(v)}`).join(', ')}` : ''}
+          </AppText>
+        </Card>
 
-      {s.note ? (
-        <View style={styles.note}>
-          <Note>{s.note}</Note>
-        </View>
-      ) : null}
+        {s.note ? (
+          <View style={styles.note}>
+            <Note>{s.note}</Note>
+          </View>
+        ) : null}
 
-      {next.length ? (
-        <>
-          <SectionLabel>Leads to</SectionLabel>
-          <ListGroup>
-            {next.map((n) => (
-              <ListItem
-                key={n}
-                title={screen(n).title}
-                subtitle={screen(n).path}
-                onPress={() => router.push(hrefFor(n))}
-              />
-            ))}
-          </ListGroup>
-        </>
-      ) : null}
+        {next.length ? (
+          <>
+            <SectionLabel>Leads to</SectionLabel>
+            <ListGroup>
+              {next.map((n) => (
+                <ListItem
+                  key={n}
+                  title={screen(n).title}
+                  subtitle={screen(n).path}
+                  onPress={() => router.push(hrefFor(n))}
+                />
+              ))}
+            </ListGroup>
+          </>
+        ) : null}
+      </Gate>
 
       <View style={styles.back}>
         <Button
@@ -65,6 +68,10 @@ export function ScreenStub({ id }: { id: ScreenId }) {
       </View>
     </Screen>
   );
+}
+
+function Gate({ feature, children }: { feature?: ScreenInfo['feature']; children: ReactNode }) {
+  return feature ? <Locked feature={feature}>{children}</Locked> : <>{children}</>;
 }
 
 const styles = StyleSheet.create({

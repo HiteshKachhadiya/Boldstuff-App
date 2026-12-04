@@ -31,6 +31,11 @@ const MIGRATIONS: string[] = [
      deleted INTEGER NOT NULL DEFAULT 0,
      received INTEGER NOT NULL DEFAULT 1  -- how many times this id arrived (retries)
    );`,
+  // 3: small values kept between app starts (cached admin settings, Premium status)
+  `CREATE TABLE kv (
+     key TEXT PRIMARY KEY NOT NULL,
+     value TEXT NOT NULL
+   );`,
 ];
 
 function migrate(db: SQLiteDatabase) {
@@ -45,6 +50,23 @@ function migrate(db: SQLiteDatabase) {
 }
 
 let instance: SQLiteDatabase | null = null;
+
+export function kvGet<T>(key: string): T | null {
+  const row = db().getFirstSync<{ value: string }>('SELECT value FROM kv WHERE key = ?', [key]);
+  if (!row) return null;
+  try {
+    return JSON.parse(row.value) as T;
+  } catch {
+    return null;
+  }
+}
+
+export function kvSet(key: string, value: unknown) {
+  db().runSync('INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', [
+    key,
+    JSON.stringify(value),
+  ]);
+}
 
 export function db(): SQLiteDatabase {
   if (!instance) {

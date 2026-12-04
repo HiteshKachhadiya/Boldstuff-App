@@ -54,7 +54,8 @@ export function SettingsPage() {
   return (
     <>
       <PageTitle title="Settings">
-        Values the app reads from the server. The numbers are the founder&apos;s answers of 3 Dec 2026.
+        Values the app reads from the server. Defaults: the founder&apos;s answers (3 Dec 2026), the business rules and
+        the water research report. Goal and safety numbers await the nutritionist&apos;s sign-off.
       </PageTitle>
 
       <div className="space-y-6">

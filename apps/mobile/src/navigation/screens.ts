@@ -9,6 +9,8 @@
 //   wgh     home-screen widget, wgl lock-screen widget: native widgets (milestone 10)
 //   wgw     smartwatch: Phase 2, after launch
 
+import type { FeatureKey } from '@hc/shared';
+
 export type ScreenInfo = {
   title: string;
   path: string;
@@ -19,6 +21,8 @@ export type ScreenInfo = {
   milestone: number;
   next?: readonly string[];
   note?: string;
+  /** a Premium-switchable feature: the screen shows locked when the user can't use it */
+  feature?: FeatureKey;
 };
 
 export const SCREENS = {
@@ -212,6 +216,7 @@ export const SCREENS = {
     mockup: 'wallet',
     milestone: 8,
     next: ['shop'],
+    feature: 'points',
   },
 
   // ---- learn and share
@@ -246,8 +251,16 @@ export const SCREENS = {
     mockup: 'fam',
     milestone: 10,
     next: ['fjoin', 'fmem', 'fshare'],
+    feature: 'family',
   },
-  fjoin: { title: 'Join a family', path: '/family/join', area: 'Family & friends', mockup: 'fjoin', milestone: 10 },
+  fjoin: {
+    title: 'Join a family',
+    path: '/family/join',
+    area: 'Family & friends',
+    mockup: 'fjoin',
+    milestone: 10,
+    feature: 'family',
+  },
   fmem: {
     title: 'Family member',
     path: '/family/[id]',
@@ -255,8 +268,16 @@ export const SCREENS = {
     area: 'Family & friends',
     mockup: 'fmem',
     milestone: 10,
+    feature: 'family',
   },
-  fshare: { title: 'What I share', path: '/family/sharing', area: 'Family & friends', mockup: 'fshare', milestone: 10 },
+  fshare: {
+    title: 'What I share',
+    path: '/family/sharing',
+    area: 'Family & friends',
+    mockup: 'fshare',
+    milestone: 10,
+    feature: 'family',
+  },
   lb: {
     title: 'Friends leaderboard',
     path: '/leaderboard',
@@ -264,6 +285,7 @@ export const SCREENS = {
     mockup: 'lb',
     milestone: 10,
     next: ['lbjoin', 'lbres'],
+    feature: 'friendsLeaderboard',
   },
   lbjoin: {
     title: 'Join leaderboard',
@@ -271,6 +293,7 @@ export const SCREENS = {
     area: 'Family & friends',
     mockup: 'lbjoin',
     milestone: 10,
+    feature: 'friendsLeaderboard',
   },
   lbres: {
     title: 'Week result',
@@ -279,6 +302,7 @@ export const SCREENS = {
     mockup: 'lbres',
     milestone: 10,
     next: ['lb', 'chal'],
+    feature: 'friendsLeaderboard',
   },
 
   // ---- shop
