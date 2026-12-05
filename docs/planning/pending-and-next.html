@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydration Care: blockers, decisions and what's next</title>
+<style>
+  body { margin: 0; background: #F3F7FA; color: #0B2540; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #5B7083; margin: 0 0 24px; }
+  h2 { font-size: 19px; margin: 32px 0 6px; }
+  h3 { font-size: 15px; margin: 20px 0 8px; color: #3A5368; text-transform: uppercase; letter-spacing: .06em; }
+  p.note { color: #5B7083; margin: 6px 0 0; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(11,37,64,.08); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E6EDF2; vertical-align: top; }
+  th { background: #EAF3F8; font-size: 13px; color: #3A5368; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: #8DA0B2; width: 32px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+  .t-founder { background: #FFF3D1; color: #8A5A07; }
+  .t-you { background: #E3F6FC; color: #075E7E; }
+  .t-ops { background: #EEE8FD; color: #5B3BB5; }
+  .t-hitesh { background: #E3F6EA; color: #11713B; }
+  .start { background: #FFF4DC; border-radius: 12px; padding: 10px 14px; margin-top: 10px; color: #8A5A07; }
+  ol { background: #fff; border-radius: 12px; padding: 14px 14px 14px 36px; box-shadow: 0 1px 3px rgba(11,37,64,.08); margin: 0; }
+  ol li { margin: 4px 0; }
+  code { background: #EAF0F4; padding: 1px 5px; border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Hydration Care: blockers, decisions and what's next</h1>
+<p class="sub">Updated 5 Dec 2026. Branch <code>app-dev</code>. Progress per task is on <a href="app-milestones.html">the milestones page</a>.</p>
+
+<h2>1. Blockers: what I need before I can build more</h2>
+
+<h3>Accounts (company email, not a personal one)</h3>
+<table>
+<tr><th>#</th><th>What</th><th>Who</th><th>Cost</th><th>Unblocks</th></tr>
+<tr><td>1</td><td><b>Apple Developer</b> account, as an organisation (D-U-N-S can take 1 to 2 weeks)</td><td><span class="tag t-founder">Founder</span></td><td>$99 a year</td><td>iPhone builds, TestFlight, App Store, App Attest check, in-app purchase</td></tr>
+<tr><td>2</td><td><b>Google Play Console</b> account, as an organisation</td><td><span class="tag t-founder">Founder</span></td><td>$25 once</td><td>Play Integrity check, Play testing, in-app purchase</td></tr>
+<tr><td>3</td><td><b>Message Central</b> account, with the DLT template for the login code</td><td><span class="tag t-ops">Ops</span></td><td>Per SMS</td><td>Phone sign-in, and everything after it: claiming a bottle, family, friends, delete account</td></tr>
+<tr><td>4</td><td><b>Supabase test project</b> <code>hydration-care-test</code> in Mumbai</td><td><span class="tag t-hitesh">Hitesh</span></td><td>Free</td><td>Testing without touching dev data. Or Hitesh makes Gopi an Admin.</td></tr>
+<tr><td>5</td><td><b>Cloudflare</b> account</td><td><span class="tag t-you">You</span></td><td>Free</td><td>Admin panel online behind a sign-in, and tap.boldstuff.in for bottle links</td></tr>
+<tr><td>6</td><td><b>Sentry</b> account</td><td><span class="tag t-you">You</span></td><td>Free tier</td><td>Crash reports</td></tr>
+<tr><td>7</td><td><b>PostHog</b> account (pick the EU data region)</td><td><span class="tag t-you">You</span></td><td>Free tier</td><td>Analytics</td></tr>
+<tr><td>8</td><td><b>RevenueCat</b> account</td><td><span class="tag t-you">You</span></td><td>Free to start</td><td>Premium purchases (Yearly and Lifetime)</td></tr>
+</table>
+<div class="start">Start 1 and 2 first: Apple and Google take days to approve. Then 3, because sign-in unblocks the most.</div>
+
+<h3>Things in hand, and access</h3>
+<table>
+<tr><th>#</th><th>What</th><th>Unblocks</th></tr>
+<tr><td>9</td><td>A <b>Boldstuff bottle or a few blank NFC tags</b> (NTAG215 or similar)</td><td>Bottle taps, the tap link, the claim flow</td></tr>
+<tr><td>10</td><td>An <b>iPhone</b> with a cable, connected to this Mac</td><td>Testing on a real iPhone</td></tr>
+<tr><td>11</td><td><b>Shopflo</b>: merchant dashboard access, or their developer docs and a contact</td><td>Shop checkout inside the app</td></tr>
+<tr><td>12</td><td><b>Shopify Admin API</b> access, including discount codes</td><td>Shop products and stock, points coupons</td></tr>
+<tr><td>13</td><td><b>OpenWeatherMap</b> commercial-use terms confirmed</td><td>Hot-day reminders</td></tr>
+</table>
+
+<h2>2. Decisions</h2>
+
+<h3>For the founder</h3>
+<table>
+<tr><th>#</th><th>Question</th><th>Read more</th></tr>
+<tr><td>14</td><td>Store prices: are 3 or 4 fixed price options per plan enough, given the App Store and Play Store rules on changing prices?</td><td><a href="../founder/admin-effort-list.md">admin-effort-list.md</a></td></tr>
+<tr><td>15</td><td>Which "change it from admin" items that take a lot of extra work make the launch (every screen's text, per-group values, full reports)?</td><td><a href="../founder/admin-effort-list.md">admin-effort-list.md</a></td></tr>
+<tr><td>16</td><td>Nutritionist sign-off on the goal and safety numbers (already in admin, using the research report's values)</td><td><a href="../research/water-intake-research-report.html">research report</a></td></tr>
+<tr><td>17</td><td>Amazon Seller Support's written OK for the app-only brochure, before printing</td><td></td></tr>
+</table>
+
+<h3>For you (quick yes or no)</h3>
+<table>
+<tr><th>#</th><th>Question</th></tr>
+<tr><td>18</td><td>Commit and push the updated milestones page and this page to <code>app-dev</code>?</td></tr>
+<tr><td>19</td><td>Change the milestones line "35 / 30 ml per kg" to the formula the app actually uses (from the final mockup and the research report)?</td></tr>
+<tr><td>20</td><td>Bring <code>main</code> up to date with <code>app-dev</code>? (<code>main</code> is still at <code>7cbf003</code>)</td></tr>
+<tr><td>21</td><td>Hindi and Gujarati: is there someone who can check the translations? If not, the app stays English-only at launch.</td></tr>
+</table>
+
+<h3>Dev side (no rush)</h3>
+<table>
+<tr><th>#</th><th>Decision</th><th>My suggestion</th><th>Needed by</th></tr>
+<tr><td>22</td><td>Production hosting: Supabase Pro or our own server</td><td>Supabase Pro (backups and monitoring included)</td><td>Before launch</td></tr>
+<tr><td>23</td><td>Automatic tests: Jest for the rules, Maestro for tapping through screens</td><td>Yes</td><td>Now, before more features</td></tr>
+<tr><td>24</td><td>Home-screen widget approach</td><td>Decide at milestone 10</td><td>Milestone 10</td></tr>
+<tr><td>25</td><td>EAS Build (Expo's cloud builds)</td><td>Set up together with the Apple account</td><td>First iPhone or shared build</td></tr>
+</table>
+<p class="note">Already decided: Unistyles 3 for styling, app ID <code>in.boldstuff.hydrationcare</code>, Notifee for reminders (archived by its makers; recheck at each Expo upgrade).</p>
+
+<h2>3. What I can build now, without anyone</h2>
+<ol>
+<li><b>Finish Time targets:</b> reminders during a window when you're behind, and the Time targets card and markers on Home.</li>
+<li><b>Streaks, challenges and badges:</b> the personal, free parts.</li>
+<li><b>Automatic tests:</b> Jest and Maestro (decision 23).</li>
+<li><b>Launch cleanup:</b> remove Notifee's extra Android permissions before the Play Store submission.</li>
+</ol>
+</main>
+</body>
+</html>
