@@ -4,7 +4,7 @@ import { Toast, useGate, type ToastMessage } from '../../components';
 import { useConfig } from '../../data/config';
 import { recordDayGoal } from '../../data/history';
 import { setProfile, useProfile } from '../../data/profile';
-import { addSip as storeSip, removeSip, sipsForDay, type StoredSip } from '../../data/sipStore';
+import { addSip as storeSip, removeSip, sipsForDay } from '../../data/sipStore';
 import { GoalSheet } from './GoalSheet';
 import { Home } from './Home';
 import { RefillCheckSheet } from './RefillCheckSheet';
@@ -78,20 +78,6 @@ export function HomeScreen() {
     [h],
   );
 
-  const remove = useCallback(
-    (sip: StoredSip) => {
-      h.remove(sip);
-      setToast({
-        id: ++toastId,
-        title: 'Sip removed',
-        body: `${sip.ml} ml taken off today`,
-        icon: 'undo',
-        onUndo: () => h.undoRemove(sip),
-      });
-    },
-    [h],
-  );
-
   return (
     <>
       {/* "Tap your bottle" stands in for an NFC tap until milestone 2: logs one sip of the bottle's sip size */}
@@ -103,7 +89,6 @@ export function HomeScreen() {
         tapLocked={!tap.unlocked}
         onGoal={() => setSheet('goal')}
         onRefill={() => setSheet('refill')}
-        onRemove={remove}
         waitSec={waitSec}
       />
       <SipSheet open={sheet === 'sip'} onClose={close} onAdd={(ml) => log(ml, 'manual')} />

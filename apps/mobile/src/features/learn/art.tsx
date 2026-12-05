@@ -91,6 +91,22 @@ export const MF_ART: [string, string, string][] = [
   ['👵', '🫗', '#A21CAF'],
 ];
 
+/** mockup MF_ART background gradients (150deg), one per myth-or-fact card */
+export const MF_GRAD: [string, string, string][] = [
+  ['#1E1B4B', '#4338CA', '#6366F1'],
+  ['#3B1F0E', '#7C4A21', '#B7793F'],
+  ['#7C2D12', '#C2410C', '#F97316'],
+  ['#713F12', '#A16207', '#EAB308'],
+  ['#082F49', '#0369A1', '#0EA5E9'],
+  ['#042F2E', '#0F766E', '#14B8A6'],
+  ['#4C0519', '#BE123C', '#FB7185'],
+  ['#083344', '#0E7490', '#67E8F9'],
+  ['#0F172A', '#334155', '#64748B'],
+  ['#3B0764', '#7E22CE', '#C084FC'],
+  ['#052E16', '#15803D', '#4ADE80'],
+  ['#4A044E', '#A21CAF', '#E879F9'],
+];
+
 /** CSS color-mix(in srgb, hex pct%, #fff) */
 export function tint(hex: string, pct: number): string {
   const n = parseInt(hex.slice(1), 16);

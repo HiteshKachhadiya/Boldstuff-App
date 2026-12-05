@@ -3,13 +3,16 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
-import { BottleStage } from './BottleStage';
+import { BottleStage, type BottleTime } from './BottleStage';
+import { HomeCards } from './HomeCards';
 import { Gradient } from '../../components/Gradient';
 import { Icon } from '../../components/Icon';
-import { SAFETY_TEXT } from '@hc/shared';
+import { lastSipMin, SAFETY_TEXT } from '@hc/shared';
+import { useEffect, useState } from 'react';
+import { useBottle } from '../../data/bottle';
+import { useProfile } from '../../data/profile';
 import { Note } from '../../components/Card';
 import { BOTTLE, fmtL, fmtMl, greeting, USER } from './model';
-import type { StoredSip } from '../../data/sipStore';
 import type { Hydration } from './useHydration';
 import { font } from '../../theme/fonts';
 
@@ -20,7 +23,6 @@ export function Home({
   onTap,
   onGoal,
   onRefill,
-  onRemove,
   waitSec,
   tapLocked = false,
 }: {
@@ -30,7 +32,6 @@ export function Home({
   onTap: () => void;
   onGoal: () => void;
   onRefill: () => void;
-  onRemove: (sip: StoredSip) => void;
   /** seconds until the next sip can be logged (45-second rule), or 0 */
   waitSec: number;
   /** tap-to-log is Premium (set in admin): show a small lock and open Premium on press */
@@ -38,6 +39,36 @@ export function Home({
 }) {
   const insets = useSafeAreaInsets();
   const { theme } = useUnistyles();
+  const p = useProfile();
+  const bottle = useBottle();
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(t);
+  }, []);
+
+  // Time marks beside the bottle (mockup hvD): a full bottle lasts capacity / pace, where pace is the
+  // daily goal spread from the first sip to the last; it starts at the last refill today, or the first sip.
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const a = p.firstSipMin;
+  const z = lastSipMin(p);
+  const rate = h.goalMl / Math.max(1, z - a);
+  const refilled = bottle.refilledAt ? new Date(bottle.refilledAt) : null;
+  const t0 =
+    refilled && refilled.toDateString() === now.toDateString() ? refilled.getHours() * 60 + refilled.getMinutes() : a;
+  const dur = BOTTLE.capacityMl / rate;
+  const expMl = Math.max(0, Math.min(1, 1 - (nowMin - t0) / dur)) * BOTTLE.capacityMl;
+  const time: BottleTime = {
+    t0,
+    dur,
+    now: nowMin,
+    pace: h.bottleLeftMl > expMl + h.sipMl * 0.75 ? 'behind' : h.bottleLeftMl < expMl - h.sipMl * 0.75 ? 'ahead' : 'on',
+  };
+  // behind the day's plan by at least one sip (mockup lnToday): Learn shows the kidneys card
+  const slotsPassed =
+    nowMin < a ? 0 : Math.min(Math.floor((nowMin - a) / p.intervalMin) + 1, Math.floor((z - a) / p.intervalMin) + 1);
+  const plannedMl = Math.min(h.goalMl, slotsPassed * (h.goalMl / Math.max(1, Math.floor((z - a) / p.intervalMin) + 1)));
+  const behind = plannedMl - h.loggedMl >= h.sipMl;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
@@ -93,7 +124,7 @@ export function Home({
         </View>
 
         <View style={styles.stage}>
-          <BottleStage leftMl={h.bottleLeftMl} height={320} />
+          <BottleStage leftMl={h.bottleLeftMl} height={320} time={time} />
         </View>
 
         <View style={styles.paceRow}>
@@ -176,42 +207,10 @@ export function Home({
         </Pressable>
       ) : null}
 
-      <View style={styles.today}>
-        <Text style={styles.todayLabel}>TODAY</Text>
-        {h.today.length === 0 ? (
-          <Text style={styles.empty}>No sips yet today. Log your first one above.</Text>
-        ) : (
-          <View style={styles.list}>
-            {h.today.map((s, i) => (
-              <View key={s.id} style={[styles.item, i > 0 && styles.itemLine]}>
-                <View style={styles.itemIcon}>
-                  <Icon name={s.source === 'tap' ? 'nfc' : 'drop'} size={16} color={theme.colors.accentDeep} />
-                </View>
-                <View style={styles.itemText}>
-                  <Text style={styles.itemMl}>{s.ml} ml</Text>
-                  <Text style={styles.itemSub}>
-                    {timeOf(s.at)} · {s.source === 'tap' ? 'Bottle tap' : 'Added by hand'}
-                  </Text>
-                </View>
-                <Pressable
-                  onPress={() => onRemove(s)}
-                  hitSlop={10}
-                  style={styles.itemRemove}
-                  accessibilityLabel={`Remove ${s.ml} ml at ${timeOf(s.at)}`}
-                >
-                  <Icon name="close" size={16} color={theme.colors.ink3} />
-                </Pressable>
-              </View>
-            ))}
-          </View>
-        )}
-      </View>
+      <HomeCards today={h.today} goalMl={h.goalMl} loggedMl={h.loggedMl} pct={h.pct} behind={behind} now={now} />
     </ScrollView>
   );
 }
-
-const timeOf = (iso: string) =>
-  new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
 
 const styles = StyleSheet.create((theme) => ({
   screen: { flex: 1, backgroundColor: theme.colors.bg },
