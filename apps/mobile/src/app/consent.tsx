@@ -1,5 +1,3 @@
-import { ScreenStub } from '../navigation/ScreenStub';
+import { ConsentScreen } from '../features/onboarding/ConsentScreen';
 
-export default function ConsentScreen() {
-  return <ScreenStub id="consent" />;
-}
+export default ConsentScreen;

@@ -20,6 +20,7 @@ import {
   Switch,
   Tile,
 } from '../components';
+import { resetSignIn } from '../data/auth';
 import { ConfigPanel } from '../features/dev/ConfigPanel';
 import { SyncPanel } from '../features/dev/SyncPanel';
 import { HistoryDemoPanel } from '../features/dev/HistoryDemoPanel';
@@ -38,6 +39,16 @@ export default function DevGallery() {
 
   return (
     <Screen title="Components" subtitle="Base components from the final mockup.">
+      <SectionLabel>Sign-in check</SectionLabel>
+      <Button
+        title="Start setup again"
+        variant="secondary"
+        onPress={() => {
+          resetSignIn(); // sips and the profile stay
+          router.replace('/welcome');
+        }}
+      />
+
       <SectionLabel>Admin settings check</SectionLabel>
       <ConfigPanel />
 

@@ -1,7 +1,8 @@
 // The 5 main tabs from the final mockup: Home, History, Challenges, Shop, Learn.
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { useUnistyles } from 'react-native-unistyles';
 import { Icon, type IconName } from '../../components/Icon';
+import { useAuth } from '../../data/auth';
 import { font } from '../../theme/fonts';
 
 const TABS: { name: string; title: string; icon: IconName }[] = [
@@ -14,6 +15,9 @@ const TABS: { name: string; title: string; icon: IconName }[] = [
 
 export default function TabsLayout() {
   const { theme } = useUnistyles();
+  const auth = useAuth();
+  // first run: welcome, sign in, consent and setup before Home
+  if (!auth.onboarded) return <Redirect href="/welcome" />;
   return (
     <Tabs
       screenOptions={{

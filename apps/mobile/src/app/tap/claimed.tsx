@@ -1,5 +1,3 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { ClaimedScreen } from '../../features/onboarding/ClaimedScreen';
 
-export default function ClaimedScreen() {
-  return <ScreenStub id="claimed" />;
-}
+export default ClaimedScreen;

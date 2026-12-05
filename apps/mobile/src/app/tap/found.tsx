@@ -1,5 +1,3 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { FoundScreen } from '../../features/onboarding/FoundScreen';
 
-export default function FoundScreen() {
-  return <ScreenStub id="found" />;
-}
+export default FoundScreen;

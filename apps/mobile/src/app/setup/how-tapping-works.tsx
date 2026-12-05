@@ -1,5 +1,3 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { ReadyScreen } from '../../features/onboarding/ReadyScreen';
 
-export default function ReadyScreen() {
-  return <ScreenStub id="ready" />;
-}
+export default ReadyScreen;
