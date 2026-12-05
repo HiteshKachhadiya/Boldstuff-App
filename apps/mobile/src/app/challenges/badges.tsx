@@ -1,5 +1,3 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { BadgesScreen } from '../../features/challenges/BadgesScreen';
 
-export default function BadgesScreen() {
-  return <ScreenStub id="badges" />;
-}
+export default BadgesScreen;

@@ -1,7 +1,7 @@
 // Water left in the bottle (business rules R-30 to R-34). The tag can't measure water, so this is
 // an estimate: the bottle starts full, each tap takes one sip out, adding by hand doesn't (it may
 // be from a glass). Logging is never blocked by it.
-import { refillCheck, type LeftBefore, type RefillCheck } from '@hc/shared';
+import { localDay, refillCheck, type LeftBefore, type RefillCheck } from '@hc/shared';
 import { useSyncExternalStore } from 'react';
 import { kvGet, kvSet } from './db';
 
@@ -78,6 +78,8 @@ export function refill(fill: 'full' | 'half', before: LeftBefore, sipMl: number)
   });
   const ml = fill === 'full' ? capacity : Math.round(capacity / 2);
   set({ leftMl: ml, refilledAt: new Date().toISOString(), tapsSinceRefill: 0, startMl: ml, tappedMl: 0 });
+  // the Refill Pro badge counts refills: keep the last few dates
+  kvSet(REFILLS_KEY, [...refillDates(), localDay()].slice(-20));
   return check;
 }
 
@@ -110,3 +112,7 @@ const snap = () => {
 };
 export const useBottle = () => useSyncExternalStore(subscribe, snap);
 export const bottleCapacity = () => capacity;
+
+const REFILLS_KEY = 'refill_dates';
+/** Days of the most recent refills, oldest first. */
+export const refillDates = () => kvGet<string[]>(REFILLS_KEY) ?? [];

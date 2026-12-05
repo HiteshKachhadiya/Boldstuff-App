@@ -1,5 +1,3 @@
-import { ScreenStub } from '../../navigation/ScreenStub';
+import { ChallengeDetail } from '../../features/challenges/ChallengeDetail';
 
-export default function ChaldScreen() {
-  return <ScreenStub id="chald" />;
-}
+export default ChallengeDetail;
